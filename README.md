@@ -14,7 +14,7 @@
 | 기능 | 설명 |
 |---|---|
 | AI 음성 안내 | 37초 한국어 여성 음성(`voice-guide.mp3`)으로 12월 3종 핵심 비교 + 제휴카드 절약 포인트를 페이지 상단에서 바로 재생 |
-| 조건 대화 | 사용 장소 · 인원 · 기존 제품 · 관리 방식(셀프/방문) · 약정 기간 · 예산을 빠른 선택 버튼으로 확인 |
+| 조건 대화 | 물 기능 → 관심 브랜드 → 사용 장소 · 인원 · 기존 제품(쓰던 브랜드) · 관리 방식(셀프/방문) · 약정 기간 · 예산을 빠른 선택 버튼으로 확인 |
 | 실시간 계산 | 고른 조건으로 세 제품의 **월 렌탈료·약정 총액**을 즉시 계산해 1순위 추천 + 2순위 대안 제시 |
 | 자유 질문 | 설치비·위약금·제휴카드·약정 비교·타사보상·크기·A/S 등 키워드에 즉시 답변 (규칙 엔진) |
 | 무료 해피콜 신청 | 이름·연락처·설치지역·통화 가능 시간 + 개인정보 동의를 받아 **구글 폼으로 즉시 저장** |
@@ -38,25 +38,26 @@ worker.js           (선택) LLM 자유 대화 — Cloudflare Workers용
 ---
 
 ## 3. 배포
+### 3-1. Cloudflare Pages (현재 운영 중)
 
-### 3-1. GitHub Pages (현재 사용 중)
+- 주소: **https://klovica-rental.pages.dev**
+- 프로젝트명: `klovica-rental` (Cloudflare 계정 `4c93aa463fd34dc2aad3909502864fcb`)
+- 배포 방식: Direct Upload API 3단계
+  1. `GET /accounts/{acc}/pages/projects/klovica-rental/upload-token` → 짧은 수명의 JWT
+  2. `POST /pages/assets/upload` (JWT) — 각 파일을 `{key: blake3(내용+확장자)[:32], value: base64, metadata:{contentType}, base64:true}` 로 등록
+  3. `POST /accounts/{acc}/pages/projects/klovica-rental/deployments` — `manifest`(`{"/index.html": "<key>", ...}`)만 multipart로 전송
+  - ⚠️ manifest만 보내고 파일 내용을 먼저 등록하지 않으면 "success"를 반환하면서 모든 경로가 404/500이 됩니다(이번에 실제로 겪음).
+  - 이 3단계를 실행하는 헬퍼 스크립트는 작업 환경의 `scripts/deploy_pages.py`에 있습니다(토큰은 `CLOUDFLARE_API_TOKEN` 환경변수, 저장소에는 포함하지 않음).
 
-```bash
-git clone https://github.com/finnishway0108-afk/pedalnote-rental.git
-# index.html 등을 수정한 뒤
-git add -A && git commit -m "가격/문구 수정" && git push
-```
+### 3-2. GitHub Pages
 
-- 주소: `https://finnishway0108-afk.github.io/pedalnote-rental/`
-- Settings → Pages → Source: `Deploy from a branch` / Branch: `main` / 폴더: `/ (root)`
-- 반영까지 보통 1~2분. `.nojekyll` 파일이 있어 Jekyll 처리를 건너뜁니다.
+- 저장소: https://github.com/finnishway0108-afk/Klovica-rental
+- Settings → Pages → Source `Deploy from a branch` → `main` / `/ (root)` 를 켜면 `https://finnishway0108-afk.github.io/Klovica-rental/` 로도 서비스됩니다. (계정 권한 문제로 현재는 꺼져 있어 Cloudflare Pages를 씁니다.)
 
-### 3-2. Vercel / Cloudflare Pages
+### 3-3. Vercel / Netlify
 
-- **Vercel**: 저장소를 Import → Framework `Other` → Build 없음 → Output `.` → Deploy. `api/chat.js`가 자동으로 `/api/chat`이 됩니다.
-- **Cloudflare Pages**: 저장소 연결 → Build command 비움 → Output directory `/`. 자유 대화까지 쓰려면 `worker.js`를 Worker로 배포하고 `index.html`의 `fetch('api/chat')`을 그 주소로 바꾸거나 `functions/api/chat.js`로 옮깁니다.
-
-어느 쪽이든 정적 파일만으로 대화·계산·신청 접수가 모두 동작합니다(LLM은 선택).
+- **Vercel**: 저장소 Import → Framework `Other` → Output `.` → Deploy. `api/chat.js`가 `/api/chat`이 됩니다.
+- **Netlify**: `api/chat.js`를 `netlify/functions/chat.js`로 옮기고 `index.html`의 `LLM_ENDPOINT`를 `/.netlify/functions/chat`으로 바꿉니다.
 
 ---
 
@@ -122,8 +123,8 @@ plans: {
 
 ## 6. 자유 대화(LLM) 켜기
 
-1. Vercel이면 Project → Settings → Environment Variables 에 `OPENAI_API_KEY` 추가 (선택: `OPENAI_MODEL`, 기본 `gpt-4o-mini`)
-2. 페이지는 자유 입력이 규칙에 걸리지 않을 때만 `/api/chat`을 호출합니다. 키가 없으면 `503`이 떨어지고 **자동으로 규칙 엔진 답변**으로 돌아갑니다. 방문자에게 오류가 보이지 않습니다.
+1. 현재 프론트엔드는 `WORKER_URL`(=`https://rental-ai-concierge.finnishway0108.workers.dev/`)로 자유 대화를 요청합니다. 이 Worker에 `OPENAI_API_KEY`가 들어가면 자동으로 켜집니다.
+2. Worker가 없거나 키가 없으면 `503`이 떨어지고 **자동으로 규칙 엔진 답변**으로 돌아갑니다. 방문자에게 오류가 보이지 않습니다.
 3. 프롬프트에는 이 앱의 요금표가 들어 있고, 표에 없는 값(설치비·위약금·소음 등)은 만들지 않도록 지시해 두었습니다. 금액을 바꾸면 `api/chat.js`·`worker.js`의 `PRICE_SHEET`도 함께 고치세요.
 
 ---
