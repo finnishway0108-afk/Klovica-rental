@@ -104,7 +104,7 @@
   .lst{display:flex;flex-direction:column;margin-top:6px}
   .lrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line2)}
   .lrow:last-child{border-bottom:0;padding-bottom:2px}
-  .lrow .nm{min-width:0}
+  .lrow .nm{flex:1;min-width:0}
   .lrow .nm b{display:block;font-size:13px;letter-spacing:-.02em}
   .lrow .nm b .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;font-weight:600;color:var(--sub);white-space:nowrap}
   .lrow .nm small{display:block;font-size:11px;color:var(--sub);margin-top:1px}
@@ -213,6 +213,27 @@
   .done p{font-size:13.5px;color:#455666;margin:0 0 12px;line-height:1.6}
   .done .sum{background:#f7fafb;border-radius:12px;padding:10px 12px;font-size:12.5px;text-align:left;color:#3f4f5e;margin-bottom:12px}
   .done a{color:var(--brand-d);font-size:12px;word-break:break-all}
+  /* ── 제품 사진 · 확대 보기 ── */
+  .thumb{width:42px;height:42px;flex:none;border-radius:10px;background:linear-gradient(160deg,#fbfdfe,#e9f1f6);object-fit:contain;padding:2px;cursor:zoom-in;border:1px solid #e6eef4;mix-blend-mode:multiply}
+  .shot{display:block;width:100%;border:1px solid #e6eef4;padding:0;background:linear-gradient(160deg,#fbfdfe 0%,#e7f0f5 100%);border-radius:13px;overflow:hidden;cursor:zoom-in;position:relative;margin-top:10px}
+  .shot img{width:100%;height:212px;object-fit:contain;display:block;padding:8px 10px;mix-blend-mode:multiply}
+  .shot .zoom{position:absolute;right:8px;bottom:8px;font-size:10.5px;font-weight:800;color:var(--brand-d);background:rgba(255,255,255,.94);border-radius:999px;padding:3px 8px;box-shadow:0 1px 5px rgba(20,32,43,.14)}
+  .shotcap{display:block;font-size:11px;color:var(--sub);margin-top:6px;text-align:center}
+  .shotrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .shotrow .shot{margin-top:0}
+  .shotrow .shot img{height:142px;padding:6px}
+  .lrow .thumb{width:38px;height:38px}
+  .lb{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(8,16,24,.9);padding:18px}
+  .lb.on{display:flex}
+  .lb figure{margin:0;width:100%;max-width:min(94vw,520px);text-align:center}
+  .lb img{width:100%;max-height:72dvh;object-fit:contain;background:#fff;border-radius:16px;padding:10px;display:block}
+  .lb figcaption{color:#fff;font-size:12px;margin-top:10px;opacity:.85;line-height:1.5}
+  .lb figcaption b{display:block;font-size:14.5px;opacity:1;margin-bottom:2px}
+  .lb .x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:17px;cursor:pointer;line-height:1}
+  .lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+  .lb .nav.prev{left:10px} .lb .nav.next{right:10px}
+  .lb .nav[hidden]{display:none}
+
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -223,7 +244,7 @@
     <img src="assets/logo-192.png" alt="클로비카">
     <div class="t">
       <b>클로비카 가전렌탈 상담</b>
-      <span>청라·검암 · 정수기 렌탈 실시간 비교</span>
+      <span>청라·검암 · 생활가전 렌탈 맞춤 비교</span>
     </div>
     <div class="live"><i></i>AI 상담중</div>
   </header>
@@ -239,12 +260,12 @@
         <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
       </button>
       <div class="vinfo">
-        <b id="vTitle">40초로 듣는 12월 조건</b>
+        <b id="vTitle">30초로 듣는 12월 조건</b>
         <span id="vSub">얼음정수기 3종 월 요금·총액·카드 할인</span>
       </div>
     </div>
     <div class="bar" id="bar" role="slider" aria-label="재생 위치" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
-    <div class="vtime"><span id="tCur">0:00</span><span id="tDur">0:37</span></div>
+    <div class="vtime"><span id="tCur">0:00</span><span id="tDur">0:33</span></div>
     <audio id="audio" src="voice-guide.mp3" preload="metadata"></audio>
   </section>
 
@@ -263,6 +284,17 @@
       2026년 12월 기준 금액(VAT 포함) · 프로모션에 따라 달라질 수 있습니다
     </div>
   </div>
+</div>
+
+<!-- 제품 사진 확대 보기 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="제품 사진 크게 보기">
+  <button class="x" id="lbClose" type="button" aria-label="닫기">✕</button>
+  <button class="nav prev" id="lbPrev" type="button" aria-label="이전 사진">‹</button>
+  <button class="nav next" id="lbNext" type="button" aria-label="다음 사진">›</button>
+  <figure>
+    <img id="lbImg" src="assets/logo-512.png" alt="제품 사진">
+    <figcaption><b id="lbTitle"></b><span id="lbSub"></span></figcaption>
+  </figure>
 </div>
 
 <!-- 신청 모달 -->
@@ -296,7 +328,7 @@
       </div>
       <div class="field">
         <label for="fQ">궁금한 점 (선택)</label>
-        <textarea id="fQ" placeholder="예: 지금 쓰는 정수기 위약금도 같이 확인해 주세요"></textarea>
+        <textarea id="fQ" placeholder="예: 지금 쓰는 제품 위약금도 같이 확인해 주세요"></textarea>
       </div>
 
       <div class="consent">
@@ -348,6 +380,7 @@
 const MODELS = [
   {
     id:'cuckoo', brand:'쿠쿠', name:'제로100 슬림 플러스', model:'CP-AHS101H',
+    img:'assets/products/cuckoo-cp-ahs101h.jpg',
     size:'230×480×460㎜', features:['얼음·냉수·온수·정수','살균 시스템','타사 보상 가능'],
     promo:'3년 6개월 반값 · 5년 9개월 · 6년 12개월 · 7년 15개월 반값',
     extra:'일시불 2,850,000원(관리 없음) 선택 가능',
@@ -368,6 +401,7 @@ const MODELS = [
   },
   {
     id:'sk', brand:'SK매직', name:'MEGA ICE 얼음냉온정수기', model:'WPU-IAC506S',
+    img:'assets/products/sk-wpu-iac506s.png',
     size:'240×505×492㎜', features:['얼음·냉수·온수·정수','아이스룸 살균 + 스테인리스 직수관','타사 보상 가능'],
     promo:'5년 6개월 반값 · 6·7년 12개월 반값',
     extra:'3년 약정은 프로모션 없이 정상가로 진행',
@@ -388,6 +422,7 @@ const MODELS = [
   },
   {
     id:'lg', brand:'LG전자', name:'퓨리케어 오브제컬렉션 얼음정수기', model:'WD722R',
+    img:'assets/products/lg-wd722r.jpg',
     size:'240×465×497㎜', features:['얼음·냉수·온수·정수','풀터치 디스플레이','타사 보상 불가'],
     promo:'전 약정 6개월 반값(2~7회차)',
     extra:'방문 주기를 6개월로 고르면 5년 27,950원 · 6년 25,950원(첫 6개월 기준)',
@@ -424,6 +459,76 @@ const BRANDS = [
   { key:'chungho', label:'청호나이스',        form:'청호나이스' },
   { key:'unknown', label:'아직 못 정함',      form:'아직 모르겠어요 (추천받고 싶어요)' }
 ];
+/* 렌탈 품목(제품군) — 대화상 품목과 구글 폼 '관심 제품' 선택지를 따로 둡니다.
+   폼 선택지: 정수기 · 공기청정기 · 비데 · 연수기 · 기타 가전 → 폼에 없는 품목(매트리스·안마의자)은 '기타 가전'으로 전송하고,
+   정확한 품목은 문의 내용(궁금한 점)에 함께 적어 보냅니다. */
+const PRODUCTS = [
+  { key:'water', label:'💧 정수기',           form:'정수기',     name:'정수기' },
+  { key:'air',   label:'🌬️ 공기청정기',       form:'공기청정기', name:'공기청정기' },
+  { key:'bidet', label:'🚽 비데',             form:'비데',       name:'비데' },
+  { key:'bed',   label:'🛏️ 매트리스·프레임',  form:'기타 가전',  name:'매트리스·프레임' },
+  { key:'chair', label:'💆 안마의자',         form:'기타 가전',  name:'안마의자' },
+  { key:'etc',   label:'📦 기타 가전',        form:'기타 가전',  name:'기타 가전' }
+];
+const FORM_BRANDS = ['코웨이','LG전자','쿠쿠','청호나이스','교원웰스','SK매직','아직 모르겠어요 (추천받고 싶어요)'];
+const UNKNOWN_BRAND = '아직 모르겠어요 (추천받고 싶어요)';
+const BRAND_SETS = {
+  air: [
+    {key:'lg', label:'LG전자', form:'LG전자'},
+    {key:'samsung', label:'삼성전자', form:UNKNOWN_BRAND},
+    {key:'sk', label:'SK매직', form:'SK매직'},
+    {key:'coway', label:'코웨이', form:'코웨이'},
+    {key:'chungho', label:'청호나이스', form:'청호나이스'},
+    {key:'unknown', label:'아직 못 정함', form:UNKNOWN_BRAND}
+  ],
+  bidet: [
+    {key:'coway', label:'코웨이', form:'코웨이'},
+    {key:'novita', label:'노비타', form:UNKNOWN_BRAND},
+    {key:'hanssem', label:'한샘', form:UNKNOWN_BRAND},
+    {key:'lg', label:'LG전자', form:'LG전자'},
+    {key:'unknown', label:'아직 못 정함', form:UNKNOWN_BRAND}
+  ],
+  bed: [
+    {key:'sealy', label:'씰리', form:UNKNOWN_BRAND},
+    {key:'ace', label:'에이스침대', form:UNKNOWN_BRAND},
+    {key:'simons', label:'시몬스', form:UNKNOWN_BRAND},
+    {key:'tempur', label:'템퍼', form:UNKNOWN_BRAND},
+    {key:'unknown', label:'아직 못 정함', form:UNKNOWN_BRAND}
+  ],
+  chair: [
+    {key:'bodyfriend', label:'바디프랜드', form:UNKNOWN_BRAND},
+    {key:'huctec', label:'휴테크', form:UNKNOWN_BRAND},
+    {key:'jespa', label:'제스파', form:UNKNOWN_BRAND},
+    {key:'coway', label:'코웨이', form:'코웨이'},
+    {key:'unknown', label:'아직 못 정함', form:UNKNOWN_BRAND}
+  ],
+  etc: [
+    {key:'lg', label:'LG전자', form:'LG전자'},
+    {key:'cuckoo', label:'쿠쿠', form:'쿠쿠'},
+    {key:'sk', label:'SK매직', form:'SK매직'},
+    {key:'coway', label:'코웨이', form:'코웨이'},
+    {key:'chungho', label:'청호나이스', form:'청호나이스'},
+    {key:'unknown', label:'아직 못 정함', form:UNKNOWN_BRAND}
+  ]
+};
+const CAT_NOTES = {
+  air: '공기청정기는 <b>사용 면적(평형)</b>, 필터 구성(해파·탈취), 소음이 모델을 가릅니다.',
+  bidet: '비데는 <b>변기 형태(일반형·벽걸이)</b>와 전원 위치, 방수 등급을 확인해야 설치가 한 번에 끝납니다.',
+  bed: '매트리스는 <b>사이즈(SS·Q·K)</b>, 프레임 포함 여부, 케어(방문 세탁·살균) 주기가 조건을 가릅니다.',
+  chair: '안마의자는 <b>설치 공간(전개 시 여유 공간)</b>, 사용 인원, 코스 구성으로 모델이 갈립니다.',
+  etc: '품목이 정해지지 않으셨으면 <b>생활 패턴과 예산</b>을 기준으로 상담에서 맞춰 드립니다.'
+};
+
+/* 제품 디자인 사진 — 각 제조사 공식 제품 이미지 */
+const PHOTOS = {
+  cuckoo:    { img:'assets/products/cuckoo-cp-ahs101h.jpg', title:'쿠쿠 제로100 슬림 플러스',            sub:'CP-AHS101H · 230×480×460㎜ · 화이트/베이지/그레이/브라운' },
+  sk:        { img:'assets/products/sk-wpu-iac506s.png',    title:'SK매직 MEGA ICE 얼음정수기',          sub:'WPU-IAC506S · 240×505×492㎜ · 내추럴 화이트' },
+  lg:        { img:'assets/products/lg-wd722r.jpg',         title:'LG 퓨리케어 오브제컬렉션 얼음정수기',  sub:'WD722R · 240×465×497㎜ · 에센스 화이트' },
+  coway_ice: { img:'assets/products/coway-chpi7400n.png',   title:'코웨이 아이콘 얼음정수기',            sub:'CHPI-7400N · 240×473×465㎜ · 아이스 화이트' },
+  coway2:    { img:'assets/products/coway-chp7211n.png',    title:'코웨이 아이콘 정수기 2',              sub:'CHP-7211N · 180×340×385㎜ · 6가지 컬러' }
+};
+const PHOTO_ORDER = ['cuckoo','sk','lg','coway_ice','coway2'];
+
 const TERM_LABEL = {'36':'3년(36개월)','48':'4년(48개월)','60':'5년(60개월)','72':'6년(72개월)','84':'7년(84개월)'};
 const MANAGE_LABEL = {self:'셀프관리', visit:'방문관리', visit6:'방문관리(6개월 주기)'};
 
@@ -437,6 +542,13 @@ function planOf(m, mg, term){
   return {promo:p.promo||null, pm, reg:p.reg, months, total, now:p.promo||p.reg, mg, term, m};
 }
 function won(n){ return (n||0).toLocaleString('ko-KR') + '원'; }
+/* 받침에 따른 조사 선택 (은/는, 이/가) */
+function josa(word, withBatchim, without){
+  const s = String(word).replace(/<[^>]*>/g,'').trim();
+  const c = s.charCodeAt(s.length-1) || 0;
+  const has = (c >= 0xAC00 && c <= 0xD7A3) ? ((c - 0xAC00) % 28) !== 0 : false;
+  return has ? withBatchim : without;
+}
 function manwon(n){ return (n/10000).toLocaleString('ko-KR', {maximumFractionDigits:1}) + '만 원'; }
 
 /* 사용자가 고른 조건으로 후보 만들기 */
@@ -469,6 +581,7 @@ function inBudget(n, band){
    2. 대화 상태·흐름
    ═══════════════════════════════════════════════════════ */
 const state = {
+  productKey:null, productForm:null, productName:null, brandLabel:null,
   water:null, nonIce:false, brandKey:null, brandForm:null, currentBrand:null,
   place:null, people:null, existing:null, manage:null, term:null, budget:null, card:null,
   recommended:null, compareDone:false
@@ -550,13 +663,36 @@ function setChips(list){
 /* ── 첫 인사 ── */
 async function start(){
   await sleep(220);
-  bot('안녕하세요, <b>클로비카 가전렌탈 상담</b>입니다. 👋<br>2026년 12월 조건으로 정수기를 비교해 드려요. 얼음까지 나오는 <b>3종</b>은 요금을 바로 계산해 드리고, 그 밖의 모델은 상담으로 정확히 안내해 드립니다.');
+  bot('안녕하세요, <b>클로비카 가전렌탈 상담</b>입니다. 👋<br>정수기·공기청정기·비데·매트리스·안마의자까지, 2026년 12월 조건으로 맞춤 비교해 드려요. 얼음정수기 <b>3종</b>은 요금을 바로 계산해 드리고, 다른 품목은 상담으로 정확히 안내해 드립니다.');
   await typing(600);
-  bot('몇 가지만 고르시면 <b>월 렌탈료와 약정 총액</b>을 바로 계산해서, 조건에 맞는 모델을 골라 드립니다.<br><small>위쪽 ▶ 버튼을 누르면 40초 음성 요약도 들으실 수 있어요.</small>');
+  bot('품목을 고르시고 몇 가지만 답해 주시면 <b>월 렌탈료와 약정 총액</b>을 계산해 드리고, 제품 <b>디자인 사진</b>도 크게 보실 수 있어요.<br><small>위쪽 ▶ 버튼을 누르면 30초 음성 요약도 들으실 수 있어요.</small>');
   await typing(500);
   botCard(summaryCard());
   setTimeout(()=>{ chatEl.scrollTop = 0; }, 420);
-  askWater();
+  askProduct();
+}
+
+/* ── 0단계: 렌탈 품목(제품군) ── */
+async function askProduct(){
+  await typing(520);
+  bot('어떤 <b>생활가전 렌탈</b>을 알아보시나요?<br><small>정수기는 12월 조건 3종을 바로 비교해 드리고, 그 밖의 품목은 조건에 맞춰 상담으로 정확히 안내해 드립니다.</small>');
+  setChips(PRODUCTS.map(p=>[p.label, ()=>{ me(p.label); setProduct(p); }]));
+}
+
+function isWater(){ return !state.productKey || state.productKey === 'water'; }
+function brandListFor(){ return isWater() ? BRANDS : (BRAND_SETS[state.productKey] || BRAND_SETS.etc); }
+
+async function setProduct(p){
+  state.productKey = p.key; state.productForm = p.form; state.productName = p.name;
+  state.brandKey = null; state.brandForm = null; state.brandLabel = null;
+  await typing(430);
+  if(p.key === 'water'){
+    bot('<b>정수기</b>로 볼게요. 먼저 필요한 <b>물 기능</b>부터 고르시면 요금을 바로 계산해 드립니다.');
+    askWater();
+    return;
+  }
+  bot(p.name + ' 렌탈로 볼게요. ' + (CAT_NOTES[p.key] || '') + '<br><small>모델별 요금은 확인된 값만 말씀드리려고, 여기서는 조건을 정리해 상담으로 연결해 드립니다.</small>');
+  askBrandGeneric();
 }
 
 /* ── 1단계: 물 기능 (가장 먼저) ── */
@@ -605,7 +741,7 @@ async function askBrand(){
   bot('<b>관심 있는 브랜드</b>가 있으세요?<br><small>고르신 브랜드를 기준으로 비교해 드리고, 아직 모르시면 제가 조건에 맞춰 추천해 드립니다.</small>');
   setChips(BRANDS.map(b=>[b.label, ()=>{
     me(b.label);
-    state.brandKey = b.key; state.brandForm = b.form;
+    state.brandKey = b.key; state.brandForm = b.form; state.brandLabel = b.label;
     brandFeedback(b);
   }, b.key==='unknown' ? false : false]));
 }
@@ -632,14 +768,37 @@ async function brandFeedback(b){
   startFlow();
 }
 
+/* ── 정수기 외 품목: 관심 브랜드 ── */
+async function askBrandGeneric(){
+  const cat = state.productKey || 'etc';
+  await typing(500);
+  bot('<b>관심 있는 브랜드</b>가 있으세요?<br><small>고르신 브랜드를 기준으로 상담을 연결해 드리고, 아직 모르시면 조건에 맞춰 추천해 드립니다.</small>');
+  const list = BRAND_SETS[cat] || BRAND_SETS.etc;
+  setChips(list.map(b=>[b.label, ()=>{
+    me(b.label);
+    state.brandKey = b.key; state.brandForm = b.form; state.brandLabel = b.label;
+    brandFeedbackGeneric(b);
+  }]));
+}
+
+async function brandFeedbackGeneric(b){
+  await typing(440);
+  if(b.key === 'unknown'){
+    bot('그럼 조건에 맞춰 제가 골라 드릴게요. 몇 가지만 더 여쭤볼게요.');
+  } else {
+    bot('<b>' + b.label + '</b> 제품으로 상담을 준비할게요. 지금 같은 브랜드를 쓰고 계시면 재계약보다 <b>다른 브랜드로 옮기는 쪽</b>에 지원이 붙는 경우가 많아, 그것도 함께 비교해 드립니다.');
+  }
+  startFlow();
+}
+
 /* ── 기존 제품 사용 중이면 '지금 브랜드'를 묻는다 ── */
 async function afterFlow(){
   const owns = state.existing && state.existing !== '없어요 (처음 써요)' && state.existing !== '제품을 하나 더 놓고 싶어요';
   if(owns && !state.currentBrand){
     await typing(480);
     bot('지금 쓰고 계신 <b>브랜드</b>는 어디인가요?<br><small>같은 브랜드로 바꾸는 것보다 타사로 옮기는 쪽에 혜택이 붙는 경우가 많아서 여쭤봐요.</small>');
-    setChips(BRANDS.filter(b=>b.key!=='unknown').map(b=>[b.label, ()=>{
-      me(b.label); state.currentBrand = b.form; askManage();
+    setChips(brandListFor().filter(b=>b.key!=='unknown').map(b=>[b.label, ()=>{
+      me(b.label); state.currentBrand = b.label; state.currentBrandForm = b.form; askManage();
     }]).concat([['다른 브랜드예요', ()=>{ me('다른 브랜드'); state.currentBrand = '기타'; askManage(); }]]));
     return;
   }
@@ -654,21 +813,30 @@ function summaryCard(){
   }).filter(r=>r.p).sort((a,b)=>a.p.total-b.p.total);
   const lines = rows.map((r,i)=>{
     return '<div class="lrow' + (i===0?' best':'') + '">' +
-      '<div class="nm"><b>' + r.m.brand + '</b><small>' + MANAGE_LABEL[r.mg] + ' 기준</small></div>' +
+      '<img class="thumb" src="' + r.m.img + '" alt="' + r.m.brand + ' ' + r.m.name + ' 제품 사진" ' +
+        'onclick="openPhoto(\'' + r.m.id + '\')" loading="lazy">' +
+      '<div class="nm"><b>' + r.m.brand + '</b><small>' + MANAGE_LABEL[r.mg] + ' 기준 · ' + r.m.model + '</small></div>' +
       '<div class="amt"><b>' + won(r.p.now) + '</b><small>60개월 ' + won(r.p.total) + '</small></div></div>';
   }).join('');
   return '<div class="card">' +
-    '<div class="ch"><span class="pill">12월 요약</span><b>5년 약정 · 지금 월 렌탈료</b></div>' +
+    '<div class="ch"><span class="pill">12월 요약</span><b>얼음정수기 3종 · 5년 약정</b></div>' +
     '<div class="lst">' + lines + '</div>' +
-    '<div class="why">셀프관리가 가능한 쿠쿠·SK매직은 셀프 기준, LG전자는 방문관리 기준입니다. 모두 <b>첫 반년 안팎 반값</b> 프로모션이 붙은 금액이에요.</div>' +
+    '<div class="why">셀프관리가 가능한 쿠쿠·SK매직은 셀프 기준, LG전자는 방문관리 기준입니다. 모두 <b>첫 반년 안팎 반값</b> 프로모션이 붙은 금액이에요.<br>사진을 누르면 <b>제품 디자인을 크게</b> 볼 수 있어요.</div>' +
     '</div>';
 }
 
 /* ── 흐름 진행 ── */
+function flowAsk(q){
+  const p = state.productKey;
+  if(q.key === 'people' && p === 'bed') return '몇 분이 함께 쓰시나요?<br><small>매트리스 사이즈(SS·Q·K)와 프레임 포함 여부는 상담에서 함께 맞춰 드려요.</small>';
+  if(q.key === 'people' && p === 'air') return '몇 분이 함께 쓰시나요?<br><small>사용 면적(평형)도 상담에서 함께 확인해 드려요.</small>';
+  if(q.key === 'place' && p === 'bed') return '어느 공간에 두실 건가요?';
+  return q.ask;
+}
 function askNext(){
   const q = FLOW[stepIndex];
   if(!q){ afterFlow(); return; }
-  bot(q.ask);
+  bot(flowAsk(q));
   setChips(q.chips.map(([label, value, echo])=>[label, ()=>pick(q.key, value, label)]));
 }
 function pick(key, value, label){
@@ -681,10 +849,19 @@ function pick(key, value, label){
 
 async function askManage(){
   await typing(450);
-  bot('관리 방식은 어떻게 하시겠어요?<br><small>셀프관리는 필터를 받아 직접 갈고, 방문관리는 매니저가 주기적으로 방문합니다. 보통 셀프가 월 요금이 더 낮아요.</small>');
+  if(isWater()){
+    bot('관리 방식은 어떻게 하시겠어요?<br><small>셀프관리는 필터를 받아 직접 갈고, 방문관리는 매니저가 주기적으로 방문합니다. 보통 셀프가 월 요금이 더 낮아요.</small>');
+    setChips([
+      ['셀프관리 (필터 직접 교체)', ()=>{ me('셀프관리'); state.manage='self'; askTerm(); }],
+      ['방문관리 (매니저 방문)', ()=>{ me('방문관리'); state.manage='visit'; askTerm(); }],
+      ['둘 다 비교해 주세요', ()=>{ me('둘 다 비교'); state.manage=null; askTerm(); }]
+    ]);
+    return;
+  }
+  bot('관리(케어) 방식은 어떻게 하시겠어요?<br><small>셀프관리는 소모품을 받아 직접 케어하고, 방문관리는 기사가 주기적으로 방문해 점검합니다.</small>');
   setChips([
-    ['셀프관리 (필터 직접 교체)', ()=>{ me('셀프관리'); state.manage='self'; askTerm(); }],
-    ['방문관리 (매니저 방문)', ()=>{ me('방문관리'); state.manage='visit'; askTerm(); }],
+    ['셀프관리 (소모품 배송)', ()=>{ me('셀프관리'); state.manage='self'; askTerm(); }],
+    ['방문관리 (기사 방문)', ()=>{ me('방문관리'); state.manage='visit'; askTerm(); }],
     ['둘 다 비교해 주세요', ()=>{ me('둘 다 비교'); state.manage=null; askTerm(); }]
   ]);
 }
@@ -761,6 +938,10 @@ function recoText(r){
 
   const html = '<div class="card">' +
     '<div class="ch"><span class="pill">1순위 추천</span><b>' + m.brand + ' ' + m.name + '</b><span class="model">' + m.model + '</span></div>' +
+    '<button class="shot" type="button" onclick="openPhoto(\'' + m.id + '\')" aria-label="' + m.brand + ' 제품 사진 크게 보기">' +
+      '<img src="' + m.img + '" alt="' + m.brand + ' ' + m.name + ' 제품 사진">' +
+      '<span class="zoom">사진 크게 보기</span>' +
+    '</button>' +
     '<div class="pgrid">' +
       '<div class="pbox"><span class="k">지금 월 렌탈료</span><b>' + won(b.now) + '</b><small>' + priceLine + '</small></div>' +
       '<div class="pbox"><span class="k">' + b.months + '개월 총액</span><b>' + won(b.total) + '</b><small>카드 쓰면 약 ' + won(cardTotal) + '</small></div>' +
@@ -777,6 +958,7 @@ function recoText(r){
 }
 
 async function finish(){
+  if(!isWater()){ await finishGeneric(); return; }
   const noDataBrand = state.brandKey === 'coway' || state.brandKey === 'chungho';
   if(state.nonIce || noDataBrand){ await finishNonIce(); return; }
   await typing(700);
@@ -823,6 +1005,11 @@ async function finishNonIce(){
   ].map(([k,v])=>'<div class="lrow"><div class="nm"><b>' + k + '</b></div><div class="amt"><b style="font-size:13px">' + v + '</b></div></div>').join('');
   const card = '<div class="card">' +
     '<div class="ch"><span class="pill">1순위 브랜드</span><b>' + brandName + '</b><span class="model">' + w + '</span></div>' +
+    (brandName === '코웨이' ?
+      '<div class="shotrow">' +
+        '<button class="shot" type="button" onclick="openPhoto(\'coway_ice\')" aria-label="코웨이 아이콘 얼음정수기 사진 크게 보기"><img src="' + PHOTOS.coway_ice.img + '" alt="코웨이 아이콘 얼음정수기"><span class="zoom">크게 보기</span></button>' +
+        '<button class="shot" type="button" onclick="openPhoto(\'coway2\')" aria-label="코웨이 아이콘 정수기 2 사진 크게 보기"><img src="' + PHOTOS.coway2.img + '" alt="코웨이 아이콘 정수기 2"><span class="zoom">크게 보기</span></button>' +
+      '</div><span class="shotcap">코웨이 아이콘 얼음정수기 · 아이콘 정수기 2 디자인 (탭하면 크게)</span>' : '') +
     '<div class="lst">' + rows + '</div>' +
     '<div class="why">' + (brandName === '코웨이' ? '코웨이는 ' + w + ' 라인업이 가장 넓습니다.' : brandName + '은 ' + w + ' 모델을 상담에서 맞춰 드립니다.') + ' 모델별 월 요금·반값 프로모션은 확인된 값만 말씀드리려고 여기 적지 않았고, <b>상담에서 정확히 안내</b>해 드려요. 설치비·의무사용기간·해지 조건도 계약 전에 서면으로 확인해 드립니다.</div>' +
     (state.currentBrand && state.currentBrand === brandName
@@ -836,6 +1023,47 @@ async function finishNonIce(){
     ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true],
     ['얼음정수기 3종도 비교', ()=>{ me('얼음정수기 3종 비교'); state.nonIce=false; state.water=WATER.ice; state.waterKind='ice'; startFlow(); }],
     ['설치비·위약금 확인', ()=>{ me('설치비·위약금 확인'); contractFacts(); }]
+  ]);
+}
+
+/* ── 정수기 외 품목: 조건 요약 → 상담·자유 질문으로 연결 ── */
+async function finishGeneric(){
+  state.recommended = null;
+  const pName = state.productName || (PRODUCTS.find(p=>p.key===state.productKey)||{}).name || '생활가전';
+  const brandText = (state.brandKey && state.brandKey !== 'unknown')
+    ? (state.brandLabel || state.brandForm)
+    : (state.brandKey === 'unknown' ? '추천받기' : '상담에서 추천');
+  await typing(650);
+  bot('조건 확인했습니다. <b>' + pName + '</b>' + josa(pName,'은','는') + ' 모델별 요금이 확인된 값일 때만 숫자로 말씀드리려고, 여기서는 고르신 조건을 정리해 상담으로 이어 드릴게요.');
+  await typing(520);
+  const rows = [
+    ['렌탈 품목', pName],
+    ['관심 브랜드', brandText],
+    ['사용 장소', (state.place || '-').replace(' (집)','')],
+    ['함께 쓰는 인원', state.people || '-'],
+    ['기존 렌탈', state.existing || '-'],
+    ['관리 방식', state.manage ? MANAGE_LABEL[state.manage] : '상담으로 비교'],
+    ['약정 기간', state.term ? TERM_LABEL[state.term] : '상담 후 결정'],
+    ['희망 예산', (state.budget && state.budget !== 'unknown') ? state.budget : '상담으로 추천']
+  ].map(([k,v])=>'<div class="lrow"><div class="nm"><b>' + k + '</b></div><div class="amt"><b style="font-size:13px">' + v + '</b></div></div>').join('');
+  const card = '<div class="card">' +
+    '<div class="ch"><span class="pill">맞춤 상담</span><b>' + pName + ' 렌탈 상담</b></div>' +
+    '<div class="lst">' + rows + '</div>' +
+    '<div class="why">' + pName + josa(pName,'은','는') + ' 브랜드·모델·설치 환경에 따라 월 렌탈료와 프로모션이 달라서, 확인된 금액만 안내해 드리려고 여기 적지 않았습니다. <b>상담에서 조건에 맞는 모델과 요금을 확정</b>해 드리고, 설치비·의무사용기간·해지 조건도 서면으로 확인해 드립니다.</div>' +
+    (state.currentBrand && state.currentBrand === (state.brandLabel || state.brandForm)
+      ? '<div class="alt" style="border-left-color:#ffb340">지금 <b>' + state.currentBrand + '</b>를 쓰고 계시면 같은 브랜드 재계약은 전환 지원(타사 보상·위약금 대납·현금 지원)이 없어요. 다른 브랜드로 옮기실 때 혜택이 붙는 경우가 많으니 상담에서 함께 비교해 보시길 권합니다.</div>'
+      : '') +
+    (state.currentBrand && state.currentBrand !== '기타' && state.currentBrand !== (state.brandLabel || state.brandForm)
+      ? '<div class="alt">지금 <b>' + state.currentBrand + '</b>를 쓰고 계시면 <b>타사 전환 지원(위약금 보상·현금 지원)</b>이 붙는 경우가 있어 상담에서 함께 확인해 드립니다. 원하시는 모델의 <b>실제 제품 사진과 상세 스펙</b>도 상담 때 보내 드려요.</div>'
+      : '') +
+    '</div>';
+  botCard(card);
+  await typing(520);
+  bot('아래 <b>무료 해피콜 신청</b>을 누르시면 고르신 조건이 그대로 접수됩니다. 궁금한 점은 이 대화창에 바로 적어 주셔도 됩니다.');
+  setChips([
+    ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true],
+    ['설치비·위약금 확인', ()=>{ me('설치비·위약금 확인'); contractFacts(); }],
+    ['다른 품목도 비교', ()=>{ me('다른 품목 비교'); askProduct(); }]
   ]);
 }
 
@@ -863,6 +1091,11 @@ async function cardDetail(){
 /* ── 답변: 비교표 ── */
 async function compareTable(){
   await typing(520);
+  if(!isWater()){
+    bot('지금 보시는 <b>' + (state.productName || '생활가전') + '</b>' + josa(state.productName || '생활가전','은','는') + ' 모델별 요금이 확인된 값이 아니어서 표로 만들지 않았어요. 상담에서 브랜드별 모델과 요금을 <b>한 번에 비교한 표</b>로 보내 드리립니다.');
+    setChips(defaultChips());
+    return;
+  }
   const term = (state.recommended && state.recommended.term) || state.term || '60';
   bot('<b>' + TERM_LABEL[term] + '</b> 기준 3종 비교입니다. (VAT 포함, 2026년 12월)');
   await typing(400);
@@ -895,6 +1128,7 @@ function compareTableHtml(term){
       ? '월 ' + won(p.promo) + ' → ' + won(p.reg) + ' (' + p.pm + '개월)'
       : '월 ' + won(p.reg);
     return '<div class="lrow' + (p===best?' best':'') + '">' +
+      '<img class="thumb" src="' + p.m.img + '" alt="' + p.m.brand + ' 제품 사진" onclick="openPhoto(\'' + p.m.id + '\')" loading="lazy">' +
       '<div class="nm"><b>' + p.m.brand + ' <span class="mono">' + p.m.model + '</span></b><small>' + MANAGE_LABEL[p.mg] + ' · ' + monthLine + '</small></div>' +
       '<div class="amt"><b>' + won(p.total) + '</b><small>' + term + '개월 총액</small></div></div>';
   }).join('');
@@ -1075,7 +1309,7 @@ async function handleText(text){
       return;
     }
   }
-  if(changed){
+  if(changed && isWater()){
     const r = recommend();
     state.recommended = r.best;
     await typing(600);
@@ -1098,13 +1332,61 @@ async function handleText(text){
 }
 
 function defaultChips(){
+  if(!isWater()){
+    return [
+      ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true],
+      ['설치비·위약금', ()=>{ me('설치비·위약금 확인'); contractFacts(); }],
+      ['다른 품목도 비교', ()=>{ me('다른 품목 비교'); askProduct(); }],
+      ['상담 조건 다시 보기', ()=>{ me('상담 조건 다시 보기'); finishGeneric(); }]
+    ];
+  }
   return [
     ['제휴카드 할인 자세히', ()=>{ me('제휴카드 할인 자세히'); cardDetail(); }],
     ['3종 비교표 보기', ()=>{ me('3종 비교표 보기'); compareTable(); }],
+    ['제품 사진 크게 보기', ()=>{ me('제품 사진 보기'); openPhoto(state.recommended ? state.recommended.m.id : 'cuckoo'); }],
     ['설치비·위약금', ()=>{ me('설치비·위약금 확인'); contractFacts(); }],
     ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
   ];
 }
+
+/* ═══════════════════════════════════════════════════════
+   3-1. 제품 사진 크게 보기(라이트박스)
+   ═══════════════════════════════════════════════════════ */
+const lbEl = document.getElementById('lb');
+const lbImg = document.getElementById('lbImg');
+const lbTitleEl = document.getElementById('lbTitle');
+const lbSubEl = document.getElementById('lbSub');
+const lbPrev = document.getElementById('lbPrev');
+const lbNext = document.getElementById('lbNext');
+let lbIndex = 0;
+function renderLb(){
+  const p = PHOTOS[PHOTO_ORDER[lbIndex]];
+  if(!p) return;
+  lbImg.src = p.img;
+  lbImg.alt = p.title + ' 제품 사진';
+  lbTitleEl.textContent = p.title;
+  lbSubEl.textContent = p.sub + ' · 사진: 제조사 공식 이미지';
+  lbPrev.hidden = PHOTO_ORDER.length < 2;
+  lbNext.hidden = PHOTO_ORDER.length < 2;
+}
+function openPhoto(key){
+  const i = PHOTO_ORDER.indexOf(key);
+  lbIndex = i < 0 ? 0 : i;
+  renderLb();
+  lbEl.classList.add('on');
+}
+function closeLb(){ lbEl.classList.remove('on'); }
+function stepLb(d){ lbIndex = (lbIndex + d + PHOTO_ORDER.length) % PHOTO_ORDER.length; renderLb(); }
+document.getElementById('lbClose').onclick = closeLb;
+lbPrev.onclick = ()=>stepLb(-1);
+lbNext.onclick = ()=>stepLb(1);
+lbEl.addEventListener('click', e=>{ if(e.target === lbEl) closeLb(); });
+document.addEventListener('keydown', e=>{
+  if(!lbEl.classList.contains('on')) return;
+  if(e.key === 'Escape') closeLb();
+  else if(e.key === 'ArrowLeft') stepLb(-1);
+  else if(e.key === 'ArrowRight') stepLb(1);
+});
 
 /* ═══════════════════════════════════════════════════════
    4. 음성 안내 플레이어
@@ -1163,7 +1445,17 @@ function openModal(){
   const q = document.getElementById('fQ');
   if(!q.value){
     const w = WATER_SHORT[state.waterKind];
-    if(state.nonIce){
+    if(!isWater()){
+      const parts = ['AI 상담 요청: ' + (state.productName || '생활가전')];
+      if(state.brandKey && state.brandKey !== 'unknown') parts.push(state.brandLabel || state.brandForm);
+      const place = (state.place || '').replace(' (집)','');
+      if(place) parts.push(place);
+      if(state.people) parts.push(state.people);
+      if(state.manage) parts.push(MANAGE_LABEL[state.manage]);
+      if(state.term) parts.push(TERM_LABEL[state.term]);
+      if(state.budget && state.budget !== 'unknown') parts.push(state.budget);
+      q.value = parts.join(' · ');
+    } else if(state.nonIce){
       q.value = 'AI 상담 요청: 코웨이 1순위 · ' + (w || '정수기') +
         (state.term ? ' · ' + TERM_LABEL[state.term] : '') +
         (state.manage ? ' · ' + MANAGE_LABEL[state.manage] : '');
@@ -1205,10 +1497,11 @@ function buildPayload(){
   const payload = {};
   payload[ENTRY.place] = state.place || '가정 (집)';
   payload[ENTRY.people] = state.people || '';
-  payload[ENTRY.product] = '정수기';
-  if(state.water) payload[ENTRY.water] = [state.water];
+  payload[ENTRY.product] = state.productForm || '정수기';   /* 폼 선택지와 일치: 정수기·공기청정기·비데·기타 가전 등 */
+  if(isWater() && state.water) payload[ENTRY.water] = [state.water];
   let brandList;
-  if(state.brandKey && state.brandKey !== 'unknown') brandList = [state.brandForm];
+  if(state.brandKey && state.brandKey !== 'unknown' && state.brandForm && FORM_BRANDS.includes(state.brandForm)) brandList = [state.brandForm];
+  else if(!isWater()) brandList = [UNKNOWN_BRAND];
   else if(state.nonIce) brandList = ['코웨이'];
   else if(b) brandList = [b.m.brand];
   else brandList = MODELS.map(m=>m.brand);
