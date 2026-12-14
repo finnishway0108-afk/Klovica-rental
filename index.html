@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>클로비카 가전렌탈 상담 · 얼음정수기 3종 실시간 비교</title>
+<meta name="description" content="2026년 12월 기준 SK매직·LG전자·쿠쿠 얼음정수기 3종의 월 렌탈료와 약정 총액을 조건에 맞춰 바로 계산해 드립니다. 무료 해피콜 신청까지 한 번에.">
+<meta name="theme-color" content="#0d8a8c">
+<meta property="og:title" content="클로비카 가전렌탈 상담 · 얼음정수기 3종 실시간 비교">
+<meta property="og:description" content="가구 인원·관리 방식·약정 기간만 고르시면 월 렌탈료와 총액을 바로 계산해 드려요.">
+<meta property="og:image" content="assets/logo-512.png">
+<link rel="icon" href="assets/logo-192.png">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<style>
+  :root{
+    --ink:#14202b; --sub:#5f7183; --line:#e3eaf0; --line2:#eef3f7;
+    --brand:#0d8a8c; --brand-d:#0a6c6e; --brand-l:#e8f6f6; --brand-l2:#f3fbfb;
+    --warm:#fff6e8; --warm-l:#ffb340;
+    --bg:#eef2f5; --card:#ffffff; --shadow:0 6px 22px rgba(20,32,43,.07);
+    --r:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    font-size:15px; line-height:1.55; letter-spacing:-.01em;
+    display:flex; justify-content:center;
+    -webkit-text-size-adjust:100%;
+  }
+  .app{
+    width:100%; max-width:520px; height:100dvh; display:flex; flex-direction:column;
+    background:var(--card); box-shadow:0 0 0 1px rgba(20,32,43,.05), 0 18px 50px rgba(20,32,43,.10);
+    position:relative; overflow:hidden;
+  }
+  @media (min-width:640px){ body{padding:18px} .app{height:calc(100dvh - 36px); border-radius:26px} }
+
+  /* ── 상단 바 ── */
+  .topbar{
+    display:flex; align-items:center; gap:10px; padding:12px 16px;
+    border-bottom:1px solid var(--line2); background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(180%) blur(10px); z-index:5;
+  }
+  .topbar img{width:34px;height:34px;border-radius:11px;object-fit:cover;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .topbar .t{flex:1; min-width:0}
+  .topbar .t b{display:block;font-size:15px;letter-spacing:-.02em}
+  .topbar .t span{display:block;font-size:11.5px;color:var(--sub);margin-top:1px}
+  .live{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--brand-d);background:var(--brand-l);padding:5px 9px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .live i{width:6px;height:6px;border-radius:50%;background:var(--brand);animation:pulse 1.8s infinite}
+  @keyframes pulse{ 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.8)} }
+
+  /* ── 음성안내 카드 ── */
+  .voice{
+    margin:12px 14px 8px; padding:13px 14px; border-radius:16px;
+    background:linear-gradient(135deg,#0d8a8c 0%,#0a6c6e 55%,#0b5f66 100%);
+    color:#fff; box-shadow:0 8px 20px rgba(10,108,110,.22); flex:none;
+  }
+  .voice .vh{display:flex;align-items:center;gap:9px;font-size:12px;opacity:.92;font-weight:600}
+  .voice .vh svg{opacity:.9}
+  .voice .vrow{display:flex;align-items:center;gap:12px;margin-top:9px}
+  .play{
+    width:46px;height:46px;flex:none;border-radius:50%;border:0;cursor:pointer;
+    background:#fff; color:var(--brand-d); display:grid; place-items:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.18); transition:transform .12s;
+  }
+  .play:active{transform:scale(.94)}
+  .play svg{width:20px;height:20px;display:block}
+  .vinfo{flex:1;min-width:0}
+  .vinfo b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+  .vinfo span{display:block;font-size:11.5px;opacity:.85;margin-top:2px}
+  .bar{margin-top:9px;height:4px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;cursor:pointer}
+  .bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .12s linear}
+  .vtime{display:flex;justify-content:space-between;font-size:10.5px;opacity:.8;margin-top:5px;font-variant-numeric:tabular-nums}
+
+  /* ─ 대화 ── */
+  .chat{
+    flex:1; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+    padding:10px 14px 14px; display:flex; flex-direction:column; gap:11px; scroll-behavior:smooth;
+    background:linear-gradient(180deg,#f5f8fa 0%,#f2f6f9 100%);
+  }
+  .row{display:flex; gap:8px; align-items:flex-end; animation:rise .26s ease-out both; min-width:0}
+  .row > *{min-width:0}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .row.me{flex-direction:row-reverse}
+  .av{width:26px;height:26px;border-radius:9px;flex:none;object-fit:cover;margin-bottom:2px;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  .bubble{
+    max-width:min(84%,430px); padding:10px 13px; border-radius:16px;
+    background:#fff; color:var(--ink); font-size:14.5px; border:1px solid #e7eef4;
+    border-bottom-left-radius:5px; word-break:break-word;
+  }
+  .row.me .bubble{background:var(--brand);color:#fff;border-color:var(--brand);border-bottom-left-radius:16px;border-bottom-right-radius:5px}
+  .bubble p{margin:0 0 7px}
+  .bubble p:last-child{margin-bottom:0}
+  .bubble small{color:var(--sub);font-size:12px;display:block;line-height:1.5}
+  .row.me .bubble small{color:rgba(255,255,255,.8)}
+  .bubble b{font-weight:700}
+  .typing{display:flex;gap:4px;padding:13px 14px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#b9c6d2;animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.18s} .typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+  /* ── 카드형 답변 ── */
+  .card{background:#fff;border:1px solid #dee8ef;border-radius:15px;padding:13px;box-shadow:0 4px 16px rgba(20,32,43,.06);width:calc(100% - 34px);max-width:470px;box-sizing:border-box}
+  .lst{display:flex;flex-direction:column;margin-top:6px}
+  .lrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line2)}
+  .lrow:last-child{border-bottom:0;padding-bottom:2px}
+  .lrow .nm{min-width:0}
+  .lrow .nm b{display:block;font-size:13px;letter-spacing:-.02em}
+  .lrow .nm b .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;font-weight:600;color:var(--sub);white-space:nowrap}
+  .lrow .nm small{display:block;font-size:11px;color:var(--sub);margin-top:1px}
+  .lrow .amt{text-align:right;flex:none}
+  .lrow .amt b{display:block;font-size:14.5px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .lrow .amt small{display:block;font-size:11px;color:var(--sub);margin-top:1px;font-variant-numeric:tabular-nums}
+  .lrow.best .nm b,.lrow.best .amt b{color:var(--brand-d)}
+  .lrow.best .amt small{color:var(--brand-d);opacity:.85}
+  .card .ch{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .pill{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#fff;background:var(--brand);padding:3px 8px;border-radius:999px}
+  .pill.gray{background:#7b8b9a}
+  .card .ch b{font-size:15px}
+  .card .model{font-size:11.5px;color:var(--sub);background:#f4f7f9;padding:2px 7px;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .pbox{background:var(--brand-l2);border-radius:11px;padding:9px 10px}
+  .pbox .k{font-size:11px;color:var(--sub);font-weight:600}
+  .pbox b{display:block;font-size:17px;letter-spacing:-.03em;margin-top:1px;font-variant-numeric:tabular-nums}
+  .pbox small{font-size:10.5px;color:var(--sub);display:block;margin-top:2px;line-height:1.4}
+  .feats{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:5px}
+  .feats li{font-size:11.5px;color:var(--brand-d);background:var(--brand-l);padding:3px 8px;border-radius:999px}
+  .why{margin-top:10px;font-size:12.5px;color:#3f4f5e;background:#f4fafa;border-left:3px solid var(--brand);padding:8px 10px;border-radius:0 8px 8px 0;line-height:1.55}
+  .alt{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--sub)}
+  .alt b{color:var(--ink)}
+  .tblwrap{max-width:min(96%,480px);overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;font-size:12px;min-width:400px}
+  th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
+  th{background:#f7fafb;font-size:11px;color:var(--sub);font-weight:700}
+  td b{font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:0}
+  .best{color:var(--brand-d);font-weight:800}
+
+  /* ── 입력부 ── */
+  .dock{flex:none;border-top:1px solid var(--line2);background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:0 1px 8px;scrollbar-width:none;-ms-overflow-style:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;cursor:pointer;
+    transition:.15s; white-space:nowrap; font-family:inherit;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-d);background:var(--brand-l2)}
+  .chip:active{transform:scale(.97)}
+  .chip.cta{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 10px rgba(13,138,140,.3)}
+  .chip.cta:hover{background:var(--brand-d);color:#fff}
+  .composer{display:flex;gap:8px;align-items:center}
+  .composer input{
+    flex:1;height:44px;border:1px solid var(--line);border-radius:999px;padding:0 15px;
+    font-size:14.5px;font-family:inherit;background:#f7fafb;color:var(--ink);outline:none;min-width:0;
+  }
+  .composer input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(13,138,140,.12)}
+  .send{
+    width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--brand);color:#fff;
+    display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(13,138,140,.32)
+  }
+  .send:active{transform:scale(.94)}
+  .send svg{width:19px;height:19px}
+
+  .foot{padding:0 12px 10px;font-size:10px;color:#8a9aa8;line-height:1.5;text-align:center;letter-spacing:-.02em}
+  .foot b{color:#6b7c8b}
+
+  /* ── 모달 ── */
+  .modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(15,25,35,.5)}
+  .modal.on{display:flex}
+  .sheet{
+    width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;background:#fff;
+    border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+    animation:up .24s ease-out;
+  }
+  @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+  .sheet h2{font-size:17px;margin:0 0 3px;letter-spacing:-.02em}
+  .sheet .hint{font-size:12px;color:var(--sub);margin:0 0 12px}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:12.5px;font-weight:700;margin-bottom:5px}
+  .field label em{color:#e25c5c;font-style:normal;margin-left:2px}
+  .field input[type=text],.field input[type=tel],.field textarea{
+    width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:14.5px;
+    font-family:inherit;background:#f9fbfc;outline:none;color:var(--ink);
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(13,138,140,.12)}
+  .field textarea{resize:vertical;min-height:88px;line-height:1.5}
+  .opt{display:flex;flex-wrap:wrap;gap:6px}
+  .opt button{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:12.5px;
+    font-family:inherit;color:var(--ink);cursor:pointer;font-weight:600
+  }
+  .opt button[aria-pressed=true]{background:var(--brand-l);border-color:var(--brand);color:var(--brand-d)}
+  .consent{background:#f7fafb;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:11.5px;color:#4b5b6a;line-height:1.6;margin-bottom:9px}
+  .consent b{color:var(--ink)}
+  .consent details summary{cursor:pointer;font-weight:700;color:var(--brand-d);font-size:11.5px;margin-top:4px}
+  .check{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin-top:8px;cursor:pointer}
+  .check input{margin:2px 0 0;width:17px;height:17px;accent-color:var(--brand);flex:none}
+  .submit{
+    width:100%;height:50px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:15.5px;
+    font-weight:800;font-family:inherit;cursor:pointer;margin-top:6px;box-shadow:0 6px 18px rgba(13,138,140,.28)
+  }
+  .submit:disabled{background:#b9c6d2;box-shadow:none;cursor:default}
+  .submit:active:not(:disabled){transform:scale(.99)}
+  .close{position:absolute;right:14px;top:12px;border:0;background:#f1f5f8;width:32px;height:32px;border-radius:50%;cursor:pointer;color:var(--sub);font-size:16px;line-height:1}
+  .sheet{position:relative}
+  .err{color:#d14848;font-size:12px;margin-top:6px;display:none}
+  .err.on{display:block}
+  .done{text-align:center;padding:10px 4px 4px}
+  .done .ok{width:58px;height:58px;border-radius:50%;background:var(--brand-l);color:var(--brand);display:grid;place-items:center;margin:6px auto 12px}
+  .done h2{margin-bottom:6px}
+  .done p{font-size:13.5px;color:#455666;margin:0 0 12px;line-height:1.6}
+  .done .sum{background:#f7fafb;border-radius:12px;padding:10px 12px;font-size:12.5px;text-align:left;color:#3f4f5e;margin-bottom:12px}
+  .done a{color:var(--brand-d);font-size:12px;word-break:break-all}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <img src="assets/logo-192.png" alt="클로비카">
+    <div class="t">
+      <b>클로비카 가전렌탈 상담</b>
+      <span>청라·검암 · 얼음정수기 3종 실시간 비교</span>
+    </div>
+    <div class="live"><i></i>AI 상담중</div>
+  </header>
+
+  <!-- 음성안내 -->
+  <section class="voice" aria-label="AI 음성 안내">
+    <div class="vh">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      AI 음성 안내 · 12월 3종 핵심 비교
+    </div>
+    <div class="vrow">
+      <button class="play" id="playBtn" aria-label="음성 안내 재생">
+        <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </button>
+      <div class="vinfo">
+        <b id="vTitle">40초로 듣는 12월 조건</b>
+        <span id="vSub">얼음정수기 3종 월 요금·총액·카드 할인</span>
+      </div>
+    </div>
+    <div class="bar" id="bar" role="slider" aria-label="재생 위치" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
+    <div class="vtime"><span id="tCur">0:00</span><span id="tDur">0:37</span></div>
+    <audio id="audio" src="voice-guide.mp3" preload="metadata"></audio>
+  </section>
+
+  <main class="chat" id="chat" aria-live="polite"></main>
+
+  <div class="dock">
+    <div class="chips" id="chips"></div>
+    <form class="composer" id="composer">
+      <input id="input" type="text" autocomplete="off" placeholder="궁금한 점을 적어 주세요 (예: 3년이 나아요 5년이 나아요?)" aria-label="메시지 입력">
+      <button class="send" type="submit" aria-label="보내기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 14-7-5 14-3.5-5.5L5 12Z"/></svg>
+      </button>
+    </form>
+    <div class="foot">
+      <b>주식회사 클로비카</b> · 172-88-01296 · 인천 서해구 청라동<br>
+      2026년 12월 기준 금액(VAT 포함) · 프로모션에 따라 달라질 수 있습니다
+    </div>
+  </div>
+</div>
+
+<!-- 신청 모달 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet" id="sheet">
+    <button class="close" id="closeBtn" aria-label="닫기">✕</button>
+    <div id="formArea">
+      <h2 id="mTitle">무료 해피콜 신청</h2>
+      <p class="hint">상담은 무료입니다. 남겨 주신 번호로 상담 가능한 시간에 연락드려요.</p>
+
+      <div class="field">
+        <label for="fName">성함<em>*</em></label>
+        <input id="fName" type="text" inputmode="text" placeholder="홍길동" maxlength="20">
+      </div>
+      <div class="field">
+        <label for="fPhone">휴대폰 번호<em>*</em></label>
+        <input id="fPhone" type="tel" inputmode="numeric" placeholder="010-1234-5678" maxlength="20">
+      </div>
+      <div class="field">
+        <label for="fRegion">설치하실 지역<em>*</em></label>
+        <input id="fRegion" type="text" placeholder="인천 서해구 청라동" maxlength="40">
+      </div>
+      <div class="field">
+        <label>연락받기 편한 시간<em>*</em></label>
+        <div class="opt" id="timeOpts" role="group">
+          <button type="button" data-v="평일 오전">평일 오전</button>
+          <button type="button" data-v="평일 오후">평일 오후</button>
+          <button type="button" data-v="평일 저녁 (6~9시)">평일 저녁</button>
+          <button type="button" data-v="주말">주말</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fQ">궁금한 점 (선택)</label>
+        <textarea id="fQ" placeholder="예: 지금 쓰는 정수기 위약금도 같이 확인해 주세요"></textarea>
+      </div>
+
+      <div class="consent">
+        <b>[필수] 개인정보 수집·이용 동의</b><br>
+        · 처리자: 클로비카 (가전 렌탈 상담)<br>
+        · 목적: 상담 신청 접수, 상담 연락, 희망 제품·약정·렌탈료 안내<br>
+        · 항목: 이름, 휴대폰 번호, 설치 지역, 관심 제품·브랜드, 연락 희망 시간, (선택) 문의 내용·약정·관리 방식<br>
+        · 보유·이용 기간: 상담 종료일로부터 6개월 후 파기<br>
+        · 거부 권리: 동의를 거부하실 수 있으며, 거부 시 상담 신청이 접수되지 않습니다.<br>
+        · 국외 보관: 신청 내용은 상담 접수를 위해 Google LLC(미국) 클라우드에 전송·보관됩니다.<br>
+        · 만 14세 미만은 신청하실 수 없습니다.
+        <div class="check" style="margin-top:9px">
+          <input type="checkbox" id="c1">
+          <label for="c1" style="font-weight:600;margin:0">위 개인정보 수집·이용에 동의합니다. <em style="color:#e25c5c">*</em></label>
+        </div>
+      </div>
+
+      <div class="consent">
+        <b>[선택] 개인정보 제3자 제공 동의</b><br>
+        상담 후 렌탈 접수를 위해 렌탈 접수·관리 대행사와 고객님이 선택하신 렌탈사(코웨이·LG전자·쿠쿠홈시스·청호나이스·교원 중 해당 회사)에 이름·연락처·지역·관심 제품이 제공됩니다. 동의하지 않으셔도 상담은 받으실 수 있습니다.
+        <div class="check" style="margin-top:9px">
+          <input type="checkbox" id="c2">
+          <label for="c2" style="font-weight:600;margin:0">위 제3자 제공에 동의합니다. (선택)</label>
+        </div>
+      </div>
+
+      <div class="err" id="formErr"></div>
+      <button class="submit" id="submitBtn" type="button">신청 보내기</button>
+      <p class="hint" style="text-align:center;margin:8px 0 0;font-size:11px">광고성 정보 수신에는 동의하지 않은 것으로 접수됩니다.</p>
+    </div>
+
+    <div id="doneArea" class="done" hidden>
+      <div class="ok">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>
+      </div>
+      <h2>신청이 접수되었습니다</h2>
+      <p>상담 가능한 시간에 연락드릴게요.<br>아래 조건으로 접수되었습니다.</p>
+      <div class="sum" id="doneSum"></div>
+      <button class="submit" id="doneClose" type="button">확인</button>
+      <p class="hint" style="margin-top:10px;font-size:11px">잠시 뒤에도 연락이 없으면 <a id="prefillLink" href="#" target="_blank" rel="noopener">여기서 신청서를 직접 열어</a> 제출해 주세요.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   1. 2026년 12월 확정 조건 (요금은 VAT 포함, 월 렌탈료)
+   ═══════════════════════════════════════════════════════ */
+const MODELS = [
+  {
+    id:'cuckoo', brand:'쿠쿠', name:'제로100 슬림 플러스', model:'CP-AHS101H',
+    size:'230×480×460㎜', features:['얼음·냉수·온수·정수','살균 시스템','타사 보상 가능'],
+    promo:'3년 6개월 반값 · 5년 9개월 · 6년 12개월 · 7년 15개월 반값',
+    extra:'일시불 2,850,000원(관리 없음) 선택 가능',
+    plans:{
+      self:{label:'셀프관리 · 4개월 필터 발송 / 12개월 관리', terms:{
+        '36':{reg:50900},
+        '60':{reg:44900, promo:22450, pm:9},
+        '72':{reg:42900, promo:21450, pm:12},
+        '84':{reg:40900, promo:20450, pm:15}}},
+      visit:{label:'방문관리 · 4개월 방문', terms:{
+        '36':{reg:53900, promo:26950, pm:6},
+        '60':{reg:46900, promo:23450, pm:9},
+        '72':{reg:44900, promo:22450, pm:12},
+        '84':{reg:42900, promo:21450, pm:15}}}
+    },
+    card:{min:10000, max:20000,
+      detail:'쿠쿠 제휴카드 — 우리 1만/1.5만/2만(12월 프로모 30만↑2만) · 신한 1.3만~3만 · 삼성 7천~1.3만(프로모 1.7만) · 현대 8천~1.6만 · 롯데 8천~2.4만 · KB 렌탈II 1.2만~1.7만 · 하나 1.3만'}
+  },
+  {
+    id:'sk', brand:'SK매직', name:'MEGA ICE 얼음냉온정수기', model:'WPU-IAC506S',
+    size:'240×505×492㎜', features:['얼음·냉수·온수·정수','아이스룸 살균 + 스테인리스 직수관','타사 보상 가능'],
+    promo:'5년 6개월 반값 · 6·7년 12개월 반값',
+    extra:'3년 약정은 프로모션 없이 정상가로 진행',
+    plans:{
+      self:{label:'셀프관리 · 4개월 필터 발송 / 6개월 방문', terms:{
+        '36':{reg:55900},
+        '60':{reg:52900, promo:26450, pm:6},
+        '72':{reg:51900, promo:25950, pm:12},
+        '84':{reg:50900, promo:25450, pm:12}}},
+      visit:{label:'방문관리 · 4개월 방문', terms:{
+        '36':{reg:56900},
+        '60':{reg:53900, promo:26950, pm:6},
+        '72':{reg:51900, promo:25950, pm:12},
+        '84':{reg:51900, promo:25950, pm:12}}}
+    },
+    card:{min:10000, max:20000,
+      detail:'SK인텔릭스 제휴카드 — 우리 1만/1.5만/2만 · 하나 1.3만~2.5만 · 신한 1.2만~2.5만 · 롯데 8천~2.4만 · KB국민올림 1.1만~2만 · 현대 8천~1.6만 · 삼성 7천~1.3만'}
+  },
+  {
+    id:'lg', brand:'LG전자', name:'퓨리케어 오브제컬렉션 얼음정수기', model:'WD722R',
+    size:'240×465×497㎜', features:['얼음·냉수·온수·정수','풀터치 디스플레이','타사 보상 불가'],
+    promo:'전 약정 6개월 반값(2~7회차)',
+    extra:'방문 주기를 6개월로 고르면 5년 27,950원 · 6년 25,950원(첫 6개월 기준)',
+    plans:{
+      visit:{label:'방문관리 · 4개월 또는 6개월 주기', terms:{
+        '48':{reg:65900, promo:32950, pm:6},
+        '60':{reg:57900, promo:28950, pm:6},
+        '72':{reg:53900, promo:26950, pm:6}}},
+      visit6:{label:'방문관리 · 6개월 주기', terms:{
+        '60':{reg:55900, promo:27950, pm:6},
+        '72':{reg:51900, promo:25950, pm:6}}}
+    },
+    card:{min:10000, max:30000,
+      detail:'LG전자 제휴카드 — 신한 The구독케어 1.3만~3만 · 하나 1.3만~2만 · KB국민 1만(프로모 1.5만)/8만↑1.5만 · 롯데 1.3만(프로모 2만) · 우리 1만(프로모 1.6만) · 현대 8천~1.6만 · NH 1만'}
+  }
+];
+
+const TERMS = ['36','48','60','72','84'];
+const TERM_LABEL = {'36':'3년(36개월)','48':'4년(48개월)','60':'5년(60개월)','72':'6년(72개월)','84':'7년(84개월)'};
+const MANAGE_LABEL = {self:'셀프관리', visit:'방문관리', visit6:'방문관리(6개월 주기)'};
+
+/* ── 계산 ── */
+function planOf(m, mg, term){
+  const p = m.plans[mg] && m.plans[mg].terms[term];
+  if(!p) return null;
+  const months = +term;
+  const pm = p.promo ? (p.pm || 0) : 0;
+  const total = p.promo ? p.promo*pm + p.reg*(months-pm) : p.reg*months;
+  return {promo:p.promo||null, pm, reg:p.reg, months, total, now:p.promo||p.reg, mg, term, m};
+}
+function won(n){ return (n||0).toLocaleString('ko-KR') + '원'; }
+function manwon(n){ return (n/10000).toLocaleString('ko-KR', {maximumFractionDigits:1}) + '만 원'; }
+
+/* 사용자가 고른 조건으로 후보 만들기 */
+function candidates(term, manage){
+  const out = [];
+  MODELS.forEach(m=>{
+    const keys = manage ? [manage] : ['self','visit'];
+    keys.forEach(mg=>{
+      if(!m.plans[mg]) return;
+      const p = planOf(m, mg, term);
+      if(p) out.push(p);
+    });
+  });
+  return out.sort((a,b)=>a.total-b.total || a.now-b.now);
+}
+function budgetBand(n){
+  if(n < 20000) return '월 2만 원 미만';
+  if(n < 30000) return '월 2만~3만 원';
+  if(n < 40000) return '월 3만~4만 원';
+  if(n < 50000) return '월 4만~5만 원';
+  return '월 5만 원 이상';
+}
+function inBudget(n, band){
+  if(!band || band === 'unknown') return true;
+  if(band === '월 4만 원 이상') return true;   // 넉넉한 편으로 고른 경우
+  return budgetBand(n) === band;
+}
+
+/* ═══════════════════════════════════════════════════════
+   2. 대화 상태·흐름
+   ═══════════════════════════════════════════════════════ */
+const state = {
+  place:null, people:null, existing:null, manage:null, term:null, budget:null, card:null,
+  recommended:null, compareDone:false
+};
+const history = [];      // LLM용 대화 기록
+let stepIndex = 0;
+const chatEl = document.getElementById('chat');
+const chipsEl = document.getElementById('chips');
+
+const FLOW = [
+  { key:'place', ask:'어디에 놓으실 건가요?', chips:[
+      ['집에서 써요','가정 (집)','어디에 놓으실 건가요?'],
+      ['사무실·매장이에요','사무실·작업장','어디에 놓으실 건가요?'],
+      ['여러 명이 쓰는 곳','병원·학원·어린이집 등 여러 사람이 쓰는 곳','어디에 놓으실 건가요?']]},
+  { key:'people', ask:'몇 분이 함께 쓰시나요?', chips:[
+      ['1명','1명','몇 분이 함께 쓰시나요?'],
+      ['2~3명','2~3명','몇 분이 함께 쓰시나요?'],
+      ['4~5명','4~5명','몇 분이 함께 쓰시나요?'],
+      ['6명 이상','6~20명','몇 분이 함께 쓰시나요?']]},
+  { key:'existing', ask:'지금 쓰고 계신 렌탈 제품이 있나요?', chips:[
+      ['처음이에요','없어요 (처음 써요)','처음이에요'],
+      ['약정이 곧 끝나요','있어요, 약정이 곧 끝나요','약정이 곧 끝나요'],
+      ['바꾸고 싶어요','있어요, 약정 중이지만 바꾸고 싶어요 (위약금 확인 필요)','바꾸고 싶어요'],
+      ['하나 더 들일게요','제품을 하나 더 놓고 싶어요','하나 더']]}
+];
+
+/* ── 말풍선 ── */
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; }
+function scroll(){ requestAnimationFrame(()=>{ chatEl.scrollTop = chatEl.scrollHeight + 200; }); }
+function bot(html, cls){
+  const row = el('div','row');
+  row.appendChild(el('img','av')).src = 'assets/logo-192.png';
+  const b = el('div','bubble' + (cls?' '+cls:''), html);
+  row.appendChild(b); chatEl.appendChild(row); scroll(); return row;
+}
+function botCard(html){
+  const tpl = document.createElement('template');
+  tpl.innerHTML = String(html).trim();
+  const node = tpl.content.firstElementChild;
+  const row = el('div','row');
+  row.appendChild(el('img','av')).src = 'assets/logo-192.png';
+  row.appendChild(node); chatEl.appendChild(row);
+  requestAnimationFrame(()=>{
+    const h = row.getBoundingClientRect().height;
+    if(h > chatEl.clientHeight * 0.6){
+      const top = row.getBoundingClientRect().top - chatEl.getBoundingClientRect().top + chatEl.scrollTop;
+      chatEl.scrollTop = top - 8;   // 카드가 길면 카드 앞머리부터 보이게
+    } else {
+      scroll();
+    }
+  });
+  return row;
+}
+function me(text){
+  const row = el('div','row me');
+  row.appendChild(el('div','bubble', escapeHtml(text)));
+  chatEl.appendChild(row); scroll();
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+async function typing(ms=520){
+  const row = el('div','row');
+  row.appendChild(el('img','av')).src = 'assets/logo-192.png';
+  row.appendChild(el('div','bubble typing','<i></i><i></i><i></i>'));
+  chatEl.appendChild(row); scroll();
+  await sleep(ms);
+  row.remove();
+}
+function setChips(list){
+  chipsEl.innerHTML = '';
+  (list||[]).forEach(([label, onPick, cta])=>{
+    const b = el('button','chip'+(cta?' cta':''), escapeHtml(label));
+    b.type='button';
+    b.onclick = ()=> onPick();
+    chipsEl.appendChild(b);
+  });
+}
+
+/* ── 첫 인사 ── */
+async function start(){
+  await sleep(220);
+  bot('안녕하세요, <b>클로비카 가전렌탈 상담</b>입니다. 👋<br>2026년 12월 조건으로 <b>얼음정수기 3종</b>(쿠쿠 · SK매직 · LG전자)을 비교해 드려요.');
+  await typing(600);
+  bot('몇 가지만 고르시면 <b>월 렌탈료와 약정 총액</b>을 바로 계산해서, 조건에 맞는 모델을 골라 드립니다.<br><small>위쪽 ▶ 버튼을 누르면 40초 음성 요약도 들으실 수 있어요.</small>');
+  await typing(500);
+  botCard(summaryCard());
+  askNext();
+  // 첫 화면은 인사말부터 보이도록 둡니다.
+  setTimeout(()=>{ chatEl.scrollTop = 0; }, 420);
+}
+
+/* 12월 5년 기준 요약 카드 */
+function summaryCard(){
+  const rows = MODELS.map(m=>{
+    const mg = m.plans.self ? 'self' : 'visit';
+    return {m, mg, p: planOf(m, mg, '60')};
+  }).filter(r=>r.p).sort((a,b)=>a.p.total-b.p.total);
+  const lines = rows.map((r,i)=>{
+    return '<div class="lrow' + (i===0?' best':'') + '">' +
+      '<div class="nm"><b>' + r.m.brand + '</b><small>' + MANAGE_LABEL[r.mg] + ' 기준</small></div>' +
+      '<div class="amt"><b>' + won(r.p.now) + '</b><small>60개월 ' + won(r.p.total) + '</small></div></div>';
+  }).join('');
+  return '<div class="card">' +
+    '<div class="ch"><span class="pill">12월 요약</span><b>5년 약정 · 지금 월 렌탈료</b></div>' +
+    '<div class="lst">' + lines + '</div>' +
+    '<div class="why">셀프관리가 가능한 쿠쿠·SK매직은 셀프 기준, LG전자는 방문관리 기준입니다. 모두 <b>첫 반년 안팎 반값</b> 프로모션이 붙은 금액이에요.</div>' +
+    '</div>';
+}
+
+/* ── 흐름 진행 ── */
+function askNext(){
+  const q = FLOW[stepIndex];
+  if(!q){ askManage(); return; }
+  bot(q.ask);
+  setChips(q.chips.map(([label, value, echo])=>[label, ()=>pick(q.key, value, label)]));
+}
+function pick(key, value, label){
+  me(label);
+  state[key] = value;
+  history.push({role:'user', content:label});
+  stepIndex++;
+  askNext();
+}
+
+async function askManage(){
+  await typing(450);
+  bot('관리 방식은 어떻게 하시겠어요?<br><small>셀프관리는 필터를 받아 직접 갈고, 방문관리는 매니저가 주기적으로 방문합니다. 보통 셀프가 월 요금이 더 낮아요.</small>');
+  setChips([
+    ['셀프관리 (필터 직접 교체)', ()=>{ me('셀프관리'); state.manage='self'; askTerm(); }],
+    ['방문관리 (매니저 방문)', ()=>{ me('방문관리'); state.manage='visit'; askTerm(); }],
+    ['둘 다 비교해 주세요', ()=>{ me('둘 다 비교'); state.manage=null; askTerm(); }]
+  ]);
+}
+async function askTerm(){
+  await typing(450);
+  bot('약정 기간은 몇 년으로 보시나요?<br><small>기간이 길수록 월 요금은 낮아지고 총액은 달라집니다. 5년이 가장 무난해요.</small>');
+  setChips(
+    [['3년', '36'],['4년','48'],['5년','60'],['6년','72'],['7년','84']].map(([l,v])=>[l, ()=>{
+      me(l); state.term=v; askBudget();
+    }]).concat([['잘 모르겠어요', ()=>{ me('잘 모르겠어요'); state.term='60'; askBudget(true); }]])
+  );
+}
+async function askBudget(){
+  await typing(450);
+  bot('생각하시는 월 렌탈료는 어느 정도인가요?<br><small>제품 1대 기준이에요. 정확하지 않아도 괜찮습니다.</small>');
+  setChips([
+    ['2만 원 미만', ()=>{ me('월 2만 원 미만'); state.budget='월 2만 원 미만'; finish(); }],
+    ['2만~3만 원', ()=>{ me('월 2만~3만 원'); state.budget='월 2만~3만 원'; finish(); }],
+    ['3만~4만 원', ()=>{ me('월 3만~4만 원'); state.budget='월 3만~4만 원'; finish(); }],
+    ['4만 원 이상', ()=>{ me('4만 원 이상'); state.budget='월 4만 원 이상'; finish(); }],
+    ['상관없어요', ()=>{ me('상관없어요'); state.budget='unknown'; finish(); }]
+  ]);
+}
+
+/* ── 추천 ── */
+function recommend(){
+  const term = state.term || '60';
+  let cands = candidates(term, state.manage);
+  if(!cands.length){ // 4년은 LG전자만 가능
+    cands = candidates('60', state.manage);
+  }
+  const fit = cands.filter(c=>inBudget(c.now, state.budget));
+  const pool = fit.length ? fit : cands;
+  const best = pool[0];
+  const second = cands.find(c=>c !== best);
+  return {best, second, all:cands, term:best.term};
+}
+
+function recoText(r){
+  const b = r.best, m = b.m;
+  const cardTotal = b.total - m.card.min * b.months;
+  const priceLine = b.promo
+    ? '첫 ' + b.pm + '개월 ' + won(b.promo) + ' → 이후 ' + won(b.reg)
+    : '프로모션 없이 ' + won(b.reg);
+  let why = [];
+  if(state.manage) why.push(MANAGE_LABEL[b.mg] + '를 고르셨고');
+  else why.push('관리 방식을 함께 비교했을 때');
+  why.push(TERM_LABEL[b.term] + ' 약정에서 <b>세 제품 중 총액이 가장 낮습니다</b>');
+  if(r.second) why.push('2순위 ' + r.second.m.brand + '보다 ' + won(r.second.total - b.total) + ' 적어요');
+  const budgetOk = inBudget(b.now, state.budget);
+  const many = (state.people === '6~20명') || /사무실|매장|병원/.test(state.place || '');
+  const noteMany = many ? '<div class="alt">여러 분이 쓰시는 곳이면 <b>대용량(16L급) 모델</b>이 더 맞을 수 있어요. 여기 3종은 가정용 기준이라, 상담에서 업소용도 같이 비교해 드립니다.</div>' : '';
+  const noteBudget = (state.budget && state.budget!=='unknown' && !budgetOk)
+    ? '<div class="alt">희망하신 ' + state.budget + ' 구간보다 월 ' + won(b.now) + '은 조금 높습니다. 예산을 먼저 보신다면 3년 약정 쿠쿠 방문관리(월 26,950원)도 함께 확인해 보세요.</div>' : '';
+
+  const html = '<div class="card">' +
+    '<div class="ch"><span class="pill">1순위 추천</span><b>' + m.brand + ' ' + m.name + '</b><span class="model">' + m.model + '</span></div>' +
+    '<div class="pgrid">' +
+      '<div class="pbox"><span class="k">지금 월 렌탈료</span><b>' + won(b.now) + '</b><small>' + priceLine + '</small></div>' +
+      '<div class="pbox"><span class="k">' + b.months + '개월 총액</span><b>' + won(b.total) + '</b><small>카드 쓰면 약 ' + won(cardTotal) + '</small></div>' +
+    '</div>' +
+    '<ul class="feats">' + m.features.map(f=>'<li>' + f + '</li>').join('') + '</ul>' +
+    '<div class="why">' + why.join(', ') + '.<br>' + MANAGE_LABEL[b.mg] + ' 기준 · ' + m.size + '</div>' +
+    (r.second ? '<div class="alt">2순위는 <b>' + r.second.m.brand + ' ' + r.second.m.name + '</b> — 월 ' + won(r.second.now) + ' · 총액 ' + won(r.second.total) + '</div>' : '') +
+    noteBudget +
+    noteMany +
+    '</div>';
+  return html;
+}
+
+async function finish(){
+  await typing(700);
+  const r = recommend();
+  state.recommended = r.best;
+  const intro = (state.term === r.best.term)
+    ? '조건 다 확인했습니다. 계산 결과는 이래요 👇'
+    : '4년 약정은 LG전자만 가능해서, 같은 조건의 <b>5년 기준</b>으로 계산했습니다 👇';
+  bot(intro);
+  await typing(600);
+  const cardRow = botCard(recoText(r));
+  await typing(520);
+  const b = r.best;
+  bot('월 ' + won(b.now) + '은 <b>12월 프로모션이 붙은 금액</b>이라 다음 달엔 달라질 수 있어요. 제휴카드까지 맞추면 실제 부담은 여기서 더 내려갑니다.<br>더 궁금한 점은 아래에서 골라 주세요.');
+  // 추천 카드가 한눈에 들어오도록 카드 앞머리에 맞춰 둡니다.
+  requestAnimationFrame(()=>{
+    const top = cardRow.getBoundingClientRect().top - chatEl.getBoundingClientRect().top + chatEl.scrollTop;
+    chatEl.scrollTop = Math.max(0, top - 6);
+  });
+  setChips([
+    ['제휴카드 할인 자세히', ()=>{ me('제휴카드 할인 자세히'); cardDetail(); }],
+    ['3종 비교표 보기', ()=>{ me('3종 비교표 보기'); compareTable(); }],
+    ['설치비·위약금 확인', ()=>{ me('설치비·위약금 확인'); contractFacts(); }],
+    ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
+  ]);
+}
+
+/* ── 답변: 제휴카드 ── */
+async function cardDetail(){
+  await typing(500);
+  const b = state.recommended;
+  const m = b ? b.m : null;
+  if(m){
+    const monthly = m.card.min;
+    const over = monthly * b.months;
+    bot('<b>' + m.brand + ' 제휴카드</b> 기준으로 보시면 —<br>' + m.card.detail +
+        '<br><small>전월 실적 구간에 따라 할인이 달라지고, 렌탈료 자동납부가 조건이에요. 카드사별로 실적에서 빼는 항목(통신비·관리비 등)이 달라서 발급 전에 확인이 필요합니다.</small>');
+    await typing(500);
+    bot('보수적으로 <b>월 1만 원</b>만 잡아도 ' + b.months + '개월에 <b>' + won(over) + '</b>이 줄어서, 실질 부담은 <b>' + won(b.total - over) + '</b> 정도가 됩니다.<br>카드 실적이 이미 채워져 있으면 월 2만 원 이상도 가능해요.');
+  } else {
+    bot('카드 할인은 브랜드마다 제휴 카드가 달라요. 위에서 추천을 먼저 받으시면 그 브랜드 기준으로 계산해 드릴게요.');
+  }
+  setChips([
+    ['3종 비교표 보기', ()=>{ me('3종 비교표 보기'); compareTable(); }],
+    ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
+  ]);
+}
+
+/* ── 답변: 비교표 ── */
+async function compareTable(){
+  await typing(520);
+  const term = (state.recommended && state.recommended.term) || state.term || '60';
+  bot('<b>' + TERM_LABEL[term] + '</b> 기준 3종 비교입니다. (VAT 포함, 2026년 12월)');
+  await typing(400);
+  botCard(compareTableHtml(term));
+  const rowsAll = collect(term);
+  const gap = rowsAll.length > 1 ? (rowsAll[1].total - rowsAll[0].total) : 0;
+  await typing(450);
+  bot('가장 낮은 조합은 <b>' + rowsAll[0].m.brand + ' ' + MANAGE_LABEL[rowsAll[0].mg] + '</b>이고, 2순위와는 총액 ' + won(gap) + ' 차이입니다.<br><small>3년은 쿠쿠·SK매직, 4년은 LG전자만 가능합니다.</small>');
+  setChips([
+    ['제휴카드 할인 자세히', ()=>{ me('제휴카드 할인 자세히'); cardDetail(); }],
+    ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
+  ]);
+}
+
+/* 후보 전체 모음(총액 낮은 순) */
+function collect(term){
+  const out = [];
+  MODELS.forEach(m=>{
+    const manges = state.manage ? [state.manage] : (m.plans.self ? ['self','visit'] : ['visit']);
+    manges.forEach(mg=>{ const p = planOf(m, mg, term); if(p) out.push(p); });
+  });
+  return out.sort((a,b)=>a.total-b.total);
+}
+
+function compareTableHtml(term){
+  const rowsAll = collect(term);
+  const best = rowsAll[0];
+  const rows = rowsAll.map(p=>{
+    const monthLine = p.promo
+      ? '월 ' + won(p.promo) + ' → ' + won(p.reg) + ' (' + p.pm + '개월)'
+      : '월 ' + won(p.reg);
+    return '<div class="lrow' + (p===best?' best':'') + '">' +
+      '<div class="nm"><b>' + p.m.brand + ' <span class="mono">' + p.m.model + '</span></b><small>' + MANAGE_LABEL[p.mg] + ' · ' + monthLine + '</small></div>' +
+      '<div class="amt"><b>' + won(p.total) + '</b><small>' + term + '개월 총액</small></div></div>';
+  }).join('');
+  return '<div class="card"><div class="ch"><b>' + TERM_LABEL[term] + ' 총액 비교</b></div><div class="lst">' + rows + '</div></div>';
+}
+
+/* ── 답변: 설치비·위약금 ── */
+async function contractFacts(){
+  await typing(560);
+  bot('<b>설치비</b>는 브랜드·지역·현장 조건(직수 배관, 전원 위치, 타공 여부)에 따라 달라서 여기서 숫자로 단정하지 않았습니다. 상담에서 <b>설치비·철거비 포함 여부</b>를 먼저 확인해 드려요.');
+  await typing(700);
+  bot('<b>위약금</b>은 의무사용기간 안에 해지할 때 생깁니다. 금액은 남은 기간과 브랜드 정책에 따라 달라서, 계약 전에 <b>중도해지 위약금 조항</b>을 서면으로 확인하는 게 안전합니다.<br>지금 쓰는 제품이 있으면 그 위약금도 함께 확인해 드릴 수 있어요.');
+  await typing(650);
+  bot('12월 기준 세 제품 모두 <b>의무사용기간 = 약정 기간</b>이고, 최소 3년 이상입니다. 반값 프로모션은 첫 6~15개월에만 붙으니, 그 뒤 월 요금이 정상가로 올라가는 점도 함께 보셔야 해요.');
+  setChips([
+    ['3종 비교표 보기', ()=>{ me('3종 비교표 보기'); compareTable(); }],
+    ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
+  ]);
+}
+
+/* ═══════════════════════════════════════════════════════
+   3. 자유 입력 처리 (규칙 우선 → LLM 보조)
+   ═══════════════════════════════════════════════════════ */
+const RULES = [
+  {re:/(얼음).*(필요\s*없|안\s*필요|빼|없이)|얼음\s*없|냉온정만|정수만\s*원|얼음\s*말고/,
+   fn:()=> '세 제품 모두 얼음이 나오는 모델이라 얼음을 빼면 요금이 내려가지 않아요. 얼음이 필요 없으시면 <b>냉온정·정수 전용 모델</b>이 더 저렴합니다(월 1만 원대부터). 원하시면 그쪽으로 다시 비교해 드릴게요 — 아래 신청서 문의란에 "얼음 없는 모델"이라고 적어 주시면 상담사가 바로 골라 드립니다.'},
+  {re:/일시불|한번에\s*(사|결제|구입)|구매/,
+   fn:()=> '쿠쿠 CP-AHS101H는 <b>일시불 2,850,000원</b>(관리 없음)으로도 가능합니다. 5년 셀프관리 총액(약 ' + won(planOf(MODELS[0],'self','60').total) + ')과 비교하면 일시불이 30만 원 정도 저렴하지만, 필터·수리 비용과 5년 뒤 교체를 직접 챙기셔야 해요. SK매직·LG전자는 일시불 조건이 확인되지 않았습니다.'},
+  {re:/설치비|철거|배송비|배송/,
+   fn:()=> '설치비는 브랜드·지역·현장 조건(직수 배관, 전원, 타공)에 따라 달라서 단정하지 않았어요. 상담에서 <b>설치비·철거비 포함 여부를 계약서 기준으로</b> 확인해 드립니다. 바로 연결해 드릴까요?'},
+  {re:/위약금|해지|중도|반납/,
+   fn:()=> '의무사용기간(약정 기간) 안에 해지하면 위약금이 생길 수 있고, 금액은 남은 기간·브랜드 정책에 따라 다릅니다. 계약 전 <b>중도해지 위약금 조항</b>을 서면으로 확인해 드리는 게 안전해요. 지금 쓰는 제품이 있으면 그 위약금도 같이 확인해 드릴 수 있습니다.'},
+  {re:/카드|제휴|할인|적립/,
+   fn:()=> { const m=state.recommended&&state.recommended.m; return m
+      ? '<b>' + m.brand + '</b> 제휴카드는 ' + m.card.detail + ' 식으로 전월 실적 구간별 할인이 붙어요. 월 1만 원만 잡아도 약정 기간 전체로 ' + won(m.card.min*(state.recommended.months)) + ' 정도 차이가 납니다.'
+      : '카드 할인은 브랜드별 제휴 카드가 달라요. 추천을 먼저 받으시면 그 기준으로 계산해 드릴게요.'; }},
+  {re:/3년|36개월|삼년/, fn:()=> termAnswer('36')},
+  {re:/4년|48개월|사년/, fn:()=> termAnswer('48')},
+  {re:/5년|60개월|오년/, fn:()=> termAnswer('60')},
+  {re:/6년|72개월|육년/, fn:()=> termAnswer('72')},
+  {re:/7년|84개월|칠년/, fn:()=> termAnswer('84')},
+  {re:/셀프|직접\s*(갈|교체)|필터/, fn:()=> '셀프관리는 필터를 택배로 받아 직접 교체하고, 방문관리는 매니저가 주기적으로 방문합니다. 셀프가 보통 월 3천~5천 원 저렴하지만, 교체 시기를 직접 챙기셔야 해요. 쿠쿠·SK매직은 셀프가 있고 <b>LG전자는 방문관리만</b> 가능합니다.'},
+  {re:/방문|매니저|관리\s*주기/, fn:()=> '방문 주기는 4개월(또는 6개월) 기준이고, 브랜드별로 필터 교체·살균·세척 범위가 조금씩 다릅니다. LG전자는 4개월/6개월 중 고를 수 있어요.'},
+  {re:/크기|사이즈|자리|폭|높이|공간|설치\s*공간/,
+   fn:()=> '세 제품 모두 세로형이에요 — 쿠쿠 230×480×460㎜, LG 240×465×497㎜, SK매직 240×505×492㎜. 폭은 쿠쿠가 가장 좁고, 깊이는 LG가 가장 얕습니다. 다만 <b>설치 여유 공간은 배관·전원 위치까지 봐야</b> 하니 실측 사진을 상담 때 보여 주시면 정확합니다.'},
+  {re:/소음|시끄|진동/, fn:()=> '소음 수치는 제조사 표기 기준으로 확인해 안내해 드릴게요. 여기서 임의로 숫자를 적지 않았습니다. 설치 위치(거실/주방)와 함께 상담에 남겨 주시면 그 기준으로 비교해 드립니다.'},
+  {re:/a\/s|as|수리|고장|서비스센터/i, fn:()=> '고장·수리는 각 브랜드 공식 서비스센터를 통해 진행되고, 렌탈 계약에 포함되는 게 일반적입니다. 출동 조건·유상 범위는 계약서 기준으로 확인해 드려요.'},
+  {re:/타사|보상|기존\s*제품/, fn:()=> '<b>타사 보상</b>은 SK매직·쿠쿠는 가능하고, <b>LG전자(WD722R)는 불가</b>입니다. 지금 다른 브랜드를 쓰신다면 보상 조건(위약금 대납·현금 지원)이 붙는 경우가 있어 상담 때 확인이 필요합니다.'},
+  {re:/프로모|이벤트|반값|행사/, fn:()=> '12월 프로모션은 — 쿠쿠 3년 6개월·5년 9개월·6년 12개월·7년 15개월 반값, SK매직 5년 6개월·6·7년 12개월 반값, LG전자 전 약정 6개월 반값(2~7회차)입니다. 반값이 끝나면 정상가로 올라가니 <b>총액</b>으로 비교하셔야 해요.'},
+  {re:/비교|표|한눈/, fn:()=> { compareTable(); return null; }},
+  {re:/추천|뭐가|어떤\s*게|고민|골라/, fn:()=> { if(state.recommended) return '지금 조건에서는 <b>' + state.recommended.m.name + '</b>이 1순위였어요. 조건을 바꾸고 싶으시면 말씀해 주세요 — 예: "방문관리로 바꿔서 6년으로" 처럼요.'; askManage(); return null; }},
+  {re:/상담|신청|해피콜|연락|견적|사람/, fn:()=> { openModal(); return null; }},
+  {re:/개인정보|정보\s*보호|동의/, fn:()=> '신청서에 남기시는 정보는 <b>상담 연락 목적</b>으로만 쓰고, 상담 종료 후 6개월 뒤 파기합니다. 필수 동의(수집·이용)만 하시면 접수되고, 제3자 제공·광고성 정보는 선택입니다. 채팅창에는 연락처를 적지 마세요.'},
+  {re:/사무실|매장|업소|가게|회사/, fn:()=> '여러 분이 쓰시는 곳이면 <b>대용량(16L급) 모델</b>이 맞을 수 있어요. 여기 3종은 가정용 기준이라, 업소용은 상담에서 따로 비교해 드리는 게 정확합니다.'},
+  {re:/안녕|하이|반가|hello/i, fn:()=> '안녕하세요! 얼음정수기 3종 비교 중이에요. 궁금한 점을 편하게 적어 주세요.'},
+  {re:/고마|감사|좋아|오케이|알겠/, fn:()=> '감사합니다 😊 필요하실 때 언제든 불러 주세요. 신청까지 하시려면 <b>무료 해피콜 신청</b> 버튼을 눌러 주세요.'}
+];
+
+async function termAnswer(t){
+  state.term = t;
+  const cands = candidates(t, state.manage);
+  if(!cands.length){
+    await typing(400);
+    bot(TERM_LABEL[t] + ' 약정은 해당 조건의 모델이 없어요. 4년은 LG전자만 가능하고, 3·5·6·7년은 세 브랜드 모두 가능합니다.');
+    return;
+  }
+  const b = cands[0];
+  state.recommended = b;
+  await typing(400);
+  bot('<b>' + TERM_LABEL[t] + '</b> 기준으로 다시 계산했습니다. 이 약정에서 가장 낮은 조합은 <b>' + b.m.brand + ' ' + MANAGE_LABEL[b.mg] + '</b> — 월 ' + won(b.now) + ', 총액 <b>' + won(b.total) + '</b>입니다.');
+  await typing(450);
+  botCard(compareTableHtml(t));
+  await typing(430);
+  bot(termTip(t, b));
+}
+
+/* 약정 기간 선택 가이드 */
+function cmpPhrase(a, other){
+  const dt = a.total - other.total;
+  const dm = a.now - other.now;
+  const t = dt > 0 ? '총액은 ' + won(dt) + ' 더 많고' : '총액은 ' + won(-dt) + ' 더 적고';
+  const m = dm > 0 ? '월 요금은 ' + won(dm) + ' 더 비쌉니다' : '월 요금은 ' + won(-dm) + ' 더 저렴합니다';
+  return t + ', ' + m;
+}
+function termTip(t, best){
+  const five = (t === '60') ? best : candidates('60', best.mg)[0];
+  const three = candidates('36', best.mg)[0];
+  if(t === '36'){
+    return '3년은 <b>약정이 짧고 총액이 납은 구간</b>이에요. 5년과 비교하면 ' + (five ? cmpPhrase(best, five) : '') +
+      '.<br><small>이사·설치 환경이 바뀔 수 있으면 3년이 안전하고, 긴 약정을 견딜 수 있으면 월 부담을 낮출 수 있어요.</small>';
+  }
+  if(t === '48'){
+    return '4년은 <b>LG전자만 고를 수 있는 구간</b>이라 비교 폭이 좁아요. 쿠쿠·SK매직까지 같이 보시려면 3년이나 5년에 맞춰야 합니다.';
+  }
+  if(t === '60'){
+    return '5년은 <b>세 브랜드를 같은 조건으로 놓고 비교할 수 있는 가장 무난한 구간</b>이에요. 3년과 비교하면 ' + (three ? cmpPhrase(best, three) : '') +
+      '.<br><small>총액을 줄이려면 3년, 월 부담을 낮추려면 5년이 유리합니다.</small>';
+  }
+  if(t === '72'){
+    return '6년은 <b>월 요금을 더 낮추는 대신 정상가로 오래 내는 구조</b>예요. 5년과 비교하면 ' + (five ? cmpPhrase(best, five) : '') + '.';
+  }
+  return '7년은 <b>월 요금이 가장 낮은 대신 약정이 가장 긴 구간</b>이에요. 5년과 비교하면 ' + (five ? cmpPhrase(best, five) : '') + '.';
+}
+
+/* 조건 문장에서 관리방식·약정 바꾸기: "방문관리 6년" 등 */
+function detectChange(text){
+  let changed = false;
+  if(/셀프/.test(text) && state.manage !== 'self'){ state.manage='self'; changed=true; }
+  else if(/방문/.test(text) && state.manage !== 'visit'){ state.manage='visit'; changed=true; }
+  const t = text.match(/(3|4|5|6|7)\s*년/) || text.match(/(36|48|60|72|84)\s*개월/);
+  if(t && !state.compareDone){
+    const map = {'3':'36','4':'48','5':'60','6':'72','7':'84','36':'36','48':'48','60':'60','72':'72','84':'84'};
+    const v = map[t[1]];
+    if(v && v !== state.term){ state.term = v; changed = true; }
+  }
+  return changed;
+}
+
+let llmAvailable = null;   // null=미확인, true/false
+async function askLLM(text){
+  if(location.protocol === 'file:') return null;
+  if(llmAvailable === false) return null;
+  try{
+    const ctrl = new AbortController();
+    const timer = setTimeout(()=>ctrl.abort(), 9000);
+    const res = await fetch('api/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        messages: history.slice(-8).concat([{role:'user', content:text}]),
+        state: {place:state.place, people:state.people, manage:state.manage, term:state.term, budget:state.budget,
+                recommended: state.recommended ? {model:state.recommended.m.model, mg:state.recommended.mg, now:state.recommended.now, total:state.recommended.total} : null}
+      }),
+      signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    if(!res.ok){ llmAvailable = false; return null; }
+    const j = await res.json();
+    llmAvailable = true;
+    return j && j.reply ? j.reply : null;
+  }catch(e){ llmAvailable = false; return null; }
+}
+
+async function handleText(text){
+  const clean = text.trim();
+  if(!clean) return;
+  me(clean);
+  history.push({role:'user', content:clean});
+
+  // 1) 계산이 필요한 조건 변경
+  const changed = detectChange(clean);
+
+  // 2) 규칙 매칭 (비동기 답변 포함)
+  for(const r of RULES){
+    if(r.re.test(clean)){
+      const out = r.fn();
+      if(out && typeof out.then === 'function'){
+        await out;                       // termAnswer·compareTable 같은 비동기 답변
+      } else if(out){
+        await typing(520);
+        bot(out);
+      } else {
+        await sleep(80);
+      }
+      setChips(defaultChips());
+      return;
+    }
+  }
+  if(changed){
+    const r = recommend();
+    state.recommended = r.best;
+    await typing(600);
+    bot('조건을 바꿔서 다시 계산했습니다 👇');
+    await typing(450);
+    botCard(recoText(r));
+    setChips(defaultChips());
+    return;
+  }
+
+  // 3) LLM 자유 대화
+  await typing(700);
+  const ai = await askLLM(clean);
+  if(ai){
+    bot(ai.replace(/\n/g, '<br>'));
+  } else {
+    bot('그 부분은 제가 확실하게 답할 수 있는 범위를 넘어서요. 정확한 건 상담에서 확인해 드리는 게 좋습니다.<br>아래에서 골라 주시거나, <b>무료 해피콜 신청</b>으로 남겨 주시면 상담사가 바로 답해 드려요.');
+  }
+  setChips(defaultChips());
+}
+
+function defaultChips(){
+  return [
+    ['제휴카드 할인 자세히', ()=>{ me('제휴카드 할인 자세히'); cardDetail(); }],
+    ['3종 비교표 보기', ()=>{ me('3종 비교표 보기'); compareTable(); }],
+    ['설치비·위약금', ()=>{ me('설치비·위약금 확인'); contractFacts(); }],
+    ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
+  ];
+}
+
+/* ═══════════════════════════════════════════════════════
+   4. 음성 안내 플레이어
+   ═══════════════════════════════════════════════════════ */
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('playBtn');
+const playIcon = document.getElementById('playIcon');
+const bar = document.getElementById('bar');
+const barFill = document.getElementById('barFill');
+const tCur = document.getElementById('tCur');
+const tDur = document.getElementById('tDur');
+const ICON_PLAY = '<path d="M8 5.5v13l11-6.5z"/>';
+const ICON_PAUSE = '<path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/>';
+function fmt(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+audio.addEventListener('loadedmetadata', ()=>{ tDur.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', ()=>{
+  const p = audio.duration ? (audio.currentTime/audio.duration*100) : 0;
+  barFill.style.width = p+'%'; bar.setAttribute('aria-valuenow', Math.round(p));
+  tCur.textContent = fmt(audio.currentTime);
+});
+audio.addEventListener('play', ()=>{ playIcon.innerHTML = ICON_PAUSE; playBtn.setAttribute('aria-label','음성 안내 일시정지'); document.getElementById('vSub').textContent='재생 중 — 12월 3종 비교 요약'; });
+audio.addEventListener('pause', ()=>{ playIcon.innerHTML = ICON_PLAY; playBtn.setAttribute('aria-label','음성 안내 재생'); document.getElementById('vSub').textContent='얼음정수기 3종 월 요금·총액·카드 할인'; });
+audio.addEventListener('ended', ()=>{ if(state.recommended===null){} });
+playBtn.onclick = ()=>{ if(audio.paused) audio.play().catch(()=>{}); else audio.pause(); };
+bar.onclick = e=>{ const r = bar.getBoundingClientRect(); if(audio.duration) audio.currentTime = ((e.clientX-r.left)/r.width)*audio.duration; };
+
+/* ═══════════════════════════════════════════════════════
+   5. 신청서 → 구글 폼 전송
+   ═══════════════════════════════════════════════════════ */
+const FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScZ9lXgxN4Diwx5zLyhidmYD4_B1utGEcj1tyyLNqpdkaAAUQ/formResponse';
+const FORM_VIEW   = 'https://docs.google.com/forms/d/e/1FAIpQLScZ9lXgxN4Diwx5zLyhidmYD4_B1utGEcj1tyyLNqpdkaAAUQ/viewform';
+const FBZX = '-3341626580185430106';
+const ENTRY = {
+  place:'entry.49033266', people:'entry.557075107', product:'entry.1095956488',
+  brand:'entry.1411712416', model:'entry.2025341131', budget:'entry.1630453352',
+  term:'entry.809090464', manage:'entry.1950819142', existing:'entry.86438865',
+  name:'entry.776853886', phone:'entry.1848758168', region:'entry.1334501138',
+  calltime:'entry.690954891', question:'entry.908454331', source:'entry.228779820',
+  consent1:'entry.689944425', consent2:'entry.1132258762',
+  consent3:'entry.1836105722', consentMethod:'entry.1429775630'
+};
+const FORM_TERM = {'36':'36개월 (3년)','48':'48개월 (4년)','60':'60개월 (5년)','72':'72개월 (6년)','84':'84개월 (7년)'};
+const MANAGE_TO_FORM = {
+  self:'셀프 관리 (필터를 받아 직접 교체, 보통 월 렌탈료가 더 낮아요)',
+  visit:'방문 관리 (전문 매니저가 주기적으로 방문)',
+  visit6:'방문 관리 (전문 매니저가 주기적으로 방문)'
+};
+const modal = document.getElementById('modal');
+const formArea = document.getElementById('formArea');
+const doneArea = document.getElementById('doneArea');
+let selectedTime = '';
+
+function openModal(){
+  modal.classList.add('on');
+  formArea.hidden = false; doneArea.hidden = true;
+  if(!document.getElementById('fQ').value && state.recommended){
+    const b = state.recommended;
+    document.getElementById('fQ').value = 'AI 상담 추천: ' + b.m.brand + ' ' + b.m.name + ' (' + b.m.model + ') · ' + MANAGE_LABEL[b.mg] + ' · ' + TERM_LABEL[b.term] + ' · 월 ' + won(b.now) + ' · 총액 ' + won(b.total);
+  }
+  setTimeout(()=>document.getElementById('fName').focus(), 220);
+}
+function closeModal(){ modal.classList.remove('on'); }
+document.getElementById('closeBtn').onclick = closeModal;
+document.getElementById('doneClose').onclick = closeModal;
+modal.addEventListener('click', e=>{ if(e.target === modal) closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && modal.classList.contains('on')) closeModal(); });
+
+document.querySelectorAll('#timeOpts button').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('#timeOpts button').forEach(b=>b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    selectedTime = btn.dataset.v;
+  };
+});
+
+/* 하이픈 자동 정리 */
+document.getElementById('fPhone').addEventListener('blur', e=>{ e.target.value = prettyPhone(e.target.value); });
+
+function normalizePhone(v){ return v.replace(/[^0-9]/g,''); }
+function validPhone(v){ const d = normalizePhone(v); return /^01[016789][0-9]{7,8}$/.test(d); }
+function prettyPhone(v){
+  const d = normalizePhone(v);
+  if(d.length === 11) return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+  if(d.length === 10) return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+  return v;
+}
+
+function buildPayload(){
+  const b = state.recommended;
+  const payload = {};
+  payload[ENTRY.place] = state.place || '가정 (집)';
+  payload[ENTRY.people] = state.people || '';
+  payload[ENTRY.product] = '정수기';
+  const brands = new Set();
+  if(b){ brands.add(b.m.brand); } else { MODELS.forEach(m=>brands.add(m.brand)); }
+  payload[ENTRY.brand] = Array.from(brands);
+  payload[ENTRY.budget] = (state.budget === '월 4만 원 이상')
+    ? ((b && b.now >= 50000) ? '월 5만 원 이상' : '월 4만~5만 원')
+    : ((state.budget && state.budget !== 'unknown') ? state.budget : '잘 모르겠어요 (추천받고 싶어요)');
+  if(b){
+    payload[ENTRY.term] = FORM_TERM[b.term] || '상담 후 정할게요';
+    payload[ENTRY.manage] = MANAGE_TO_FORM[b.mg] || MANAGE_TO_FORM.visit;
+  } else {
+    payload[ENTRY.manage] = '잘 모르겠어요 (비교해서 안내받고 싶어요)';
+  }
+  if(state.existing) payload[ENTRY.existing] = state.existing;
+  payload[ENTRY.name] = document.getElementById('fName').value.trim();
+  payload[ENTRY.phone] = prettyPhone(document.getElementById('fPhone').value);
+  payload[ENTRY.region] = document.getElementById('fRegion').value.trim();
+  payload[ENTRY.calltime] = selectedTime;
+  const q = document.getElementById('fQ').value.trim();
+  if(q) payload[ENTRY.question] = q;
+  payload[ENTRY.source] = '기타';
+  payload[ENTRY.consent1] = '동의합니다';
+  payload[ENTRY.consent2] = document.getElementById('c2').checked ? '동의합니다' : '동의하지 않습니다';
+  payload[ENTRY.consent3] = '동의하지 않습니다';
+  return payload;
+}
+
+function showError(msg){
+  const e = document.getElementById('formErr');
+  e.textContent = msg; e.classList.add('on');
+}
+function clearError(){ document.getElementById('formErr').classList.remove('on'); }
+
+let sending = false;
+document.getElementById('submitBtn').onclick = async ()=>{
+  clearError();
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const region = document.getElementById('fRegion').value.trim();
+  if(!name){ showError('성함을 적어 주세요.'); document.getElementById('fName').focus(); return; }
+  if(!validPhone(phone)){ showError('휴대폰 번호를 정확히 적어 주세요. (예: 010-1234-5678)'); document.getElementById('fPhone').focus(); return; }
+  if(region.length < 2){ showError('설치하실 지역을 적어 주세요. (예: 인천 서해구 청라동)'); document.getElementById('fRegion').focus(); return; }
+  if(!selectedTime){ showError('연락받기 편한 시간을 골라 주세요.'); return; }
+  if(!document.getElementById('c1').checked){ showError('개인정보 수집·이용 동의(필수)에 체크해 주세요.'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = '보내는 중…';
+  sending = true;
+
+  const payload = buildPayload();
+  const body = new URLSearchParams();
+  Object.keys(payload).forEach(k=>{
+    const v = payload[k];
+    if(Array.isArray(v)) v.filter(Boolean).forEach(x=>body.append(k,x));
+    else if(v) body.append(k, v);
+  });
+  body.append('fvv','1');
+  body.append('pageHistory','0,1,2');
+  body.append('fbzx', FBZX);
+
+  try{
+    await fetch(FORM_ACTION, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body: body.toString()
+    });
+  }catch(e){
+    // no-cors 요청은 실패를 알려주지 않는 경우가 많아, 안내 문구로 보완합니다.
+  }
+
+  // 신청 요약 + 폼 직접 열기 링크(프리필)
+  const b = state.recommended;
+  const sum = [];
+  sum.push('이름: ' + payload[ENTRY.name]);
+  sum.push('연락처: ' + payload[ENTRY.phone]);
+  sum.push('지역: ' + payload[ENTRY.region]);
+  sum.push('연락 시간: ' + selectedTime);
+  if(b) sum.push('추천: ' + b.m.brand + ' ' + b.m.name + ' · ' + MANAGE_LABEL[b.mg] + ' · ' + TERM_LABEL[b.term]);
+  document.getElementById('doneSum').innerHTML = sum.map(s=>escapeHtml(s)).join('<br>');
+
+  const pre = new URLSearchParams();
+  pre.set('usp','pp_url');
+  Object.keys(payload).forEach(k=>{
+    const v = payload[k];
+    if(Array.isArray(v)) v.filter(Boolean).forEach(x=>pre.append(k,x));
+    else if(v) pre.append(k, v);
+  });
+  document.getElementById('prefillLink').href = FORM_VIEW + '?' + pre.toString();
+
+  formArea.hidden = true; doneArea.hidden = false;
+  btn.disabled = false; btn.textContent = '신청 보내기';
+  sending = false;
+  history.push({role:'assistant', content:'(상담 신청 접수 완료)'});
+};
+
+/* 입력 */
+document.getElementById('composer').addEventListener('submit', e=>{
+  e.preventDefault();
+  const input = document.getElementById('input');
+  const v = input.value; input.value = '';
+  handleText(v);
+});
+
+/* 시작 */
+start();
+</script>
+</body>
+</html>
