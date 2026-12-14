@@ -415,6 +415,15 @@ const WATER = {
   unknown:'잘 모르겠음 (추천받고 싶음)'
 };
 const WATER_SHORT = { cool:'냉온정수기', ice:'얼음냉온정수기', cold:'냉정수기', pure:'정수전용', unknown:'잘 모르겠음' };
+/* 구글 폼 '관심 브랜드' 선택지와 문자 그대로 일치 */
+const BRANDS = [
+  { key:'cuckoo',  label:'쿠쿠',              form:'쿠쿠' },
+  { key:'sk',      label:'SK매직',            form:'SK매직' },
+  { key:'lg',      label:'LG전자',            form:'LG전자' },
+  { key:'coway',   label:'코웨이',            form:'코웨이' },
+  { key:'chungho', label:'청호나이스',        form:'청호나이스' },
+  { key:'unknown', label:'아직 못 정함',      form:'아직 모르겠어요 (추천받고 싶어요)' }
+];
 const TERM_LABEL = {'36':'3년(36개월)','48':'4년(48개월)','60':'5년(60개월)','72':'6년(72개월)','84':'7년(84개월)'};
 const MANAGE_LABEL = {self:'셀프관리', visit:'방문관리', visit6:'방문관리(6개월 주기)'};
 
@@ -460,7 +469,7 @@ function inBudget(n, band){
    2. 대화 상태·흐름
    ═══════════════════════════════════════════════════════ */
 const state = {
-  water:null, nonIce:false,
+  water:null, nonIce:false, brandKey:null, brandForm:null, currentBrand:null,
   place:null, people:null, existing:null, manage:null, term:null, budget:null, card:null,
   recommended:null, compareDone:false
 };
@@ -566,14 +575,14 @@ async function askWater(){
 async function setWater(kind){
   state.water = WATER[kind];
   state.waterKind = kind;
-  if(kind === 'ice'){ startFlow(); return; }
+  if(kind === 'ice'){ askBrand(); return; }
   if(kind === 'unknown'){
     await typing(520);
     bot('그림으로만 보시면 헷갈리실 수 있어요. <b>얼음도 필요하신가요?</b>');
     setChips([
-      ['얼음까지 필요해요', ()=>{ me('얼음까지 필요해요'); state.water = WATER.ice; state.waterKind='ice'; startFlow(); }, true],
-      ['얼음은 없어도 돼요', ()=>{ me('얼음은 없어도 돼요'); state.water = WATER.cool; state.waterKind='cool'; state.nonIce=true; startFlow(); }, false],
-      ['둘 다 비교해 주세요', ()=>{ me('둘 다 비교'); state.water = WATER.unknown; state.nonIce=true; startFlow(); }, false]
+      ['얼음까지 필요해요', ()=>{ me('얼음까지 필요해요'); state.water = WATER.ice; state.waterKind='ice'; askBrand(); }, true],
+      ['얼음은 없어도 돼요', ()=>{ me('얼음은 없어도 돼요'); state.water = WATER.cool; state.waterKind='cool'; state.nonIce=true; askBrand(); }, false],
+      ['둘 다 비교해 주세요', ()=>{ me('둘 다 비교'); state.water = WATER.unknown; state.nonIce=true; askBrand(); }, false]
     ]);
     return;
   }
@@ -582,12 +591,59 @@ async function setWater(kind){
   bot('그 조건이면 제가 요금을 계산해 드리는 3종(SK매직·LG전자·쿠쿠)은 <b>모두 얼음이 기본으로 붙는 모델</b>이라 딱 맞지 않아요. ' + WATER_SHORT[kind] + '는 <b>코웨이</b> 라인업이 가장 넓어서, 코웨이를 1순위로 보고 비교해 드리는 게 맞습니다.');
   await typing(520);
   bot('코웨이 모델별 요금은 확인되지 않은 값을 적지 않고 상담에서 확정해 드릴게요. 몇 가지만 더 여쭤보고, 그 조건 그대로 접수해 놓으면 코웨이 1순위로 연락드립니다.');
-  startFlow();
+  askBrand();
 }
 
 function startFlow(){
   stepIndex = 0;
   askNext();
+}
+
+/* ── 2단계: 관심 브랜드 ── */
+async function askBrand(){
+  await typing(520);
+  bot('<b>관심 있는 브랜드</b>가 있으세요?<br><small>고르신 브랜드를 기준으로 비교해 드리고, 아직 모르시면 제가 조건에 맞춰 추천해 드립니다.</small>');
+  setChips(BRANDS.map(b=>[b.label, ()=>{
+    me(b.label);
+    state.brandKey = b.key; state.brandForm = b.form;
+    brandFeedback(b);
+  }, b.key==='unknown' ? false : false]));
+}
+
+async function brandFeedback(b){
+  await typing(480);
+  if(b.key === 'unknown'){
+    bot('그럼 제가 조건 보고 골라 드릴게요. ' + (state.nonIce ? '지금은 <b>코웨이를 1순위</b>로 보고 있습니다.' : '얼음정수기 3종 요금을 바로 비교해 드릴게요.'));
+  } else if(b.key === 'cuckoo'){
+    bot('<b>쿠쿠 CP-AHS101H</b>는 지금 세 제품 중 <b>총액이 가장 낙게 나오는 편</b>이에요. 3년 방문관리 월 26,950원(6개월 반값) → 이후 53,900원, 타사 보상도 가능합니다.');
+  } else if(b.key === 'sk'){
+    bot('<b>SK매직 WPU-IAC506S</b>는 아이스룸 살균과 스테인리스 직수관이 강점이에요. 5년 셀프 월 26,450원(6개월 반값) → 이후 52,900원, 타사 보상 가능합니다.');
+  } else if(b.key === 'lg'){
+    bot('<b>LG전자 WD722R</b>은 풀터치 디스플레이 모델로, <b>방문관리만</b> 고를 수 있고(4·5·6년) 셀프관리는 없어요. 타사 보상은 어려운 모델입니다.');
+  } else if(b.key === 'coway'){
+    bot('<b>코웨이</b>는 라인업이 넓어서 고르신 기능·약정에 맞는 모델을 상담에서 정확히 안내해 드리는 게 맞아요. 코웨이를 1순위로 접수해 드리겠습니다.');
+  } else {
+    bot('<b>청호나이스</b>도 함께 볼 수 있어요. 모델별 요금은 확인된 값만 말씀드리려고 상담에서 확정해 드리고, 청호나이스를 1순위로 접수해 드리겠습니다.');
+  }
+  if(b.key !== 'unknown' && state.nonIce && (b.key === 'cuckoo' || b.key === 'sk' || b.key === 'lg')){
+    await typing(420);
+    bot('알아두실 점 — 고르신 <b>' + WATER_SHORT[state.waterKind] + '</b>는 이 세 브랜드에서는 얼음이 붙은 모델만 나와요. 얼음 없는 모델은 코웨이 쪽이 맞습니다.');
+  }
+  startFlow();
+}
+
+/* ── 기존 제품 사용 중이면 '지금 브랜드'를 묻는다 ── */
+async function afterFlow(){
+  const owns = state.existing && state.existing !== '없어요 (처음 써요)' && state.existing !== '제품을 하나 더 놓고 싶어요';
+  if(owns && !state.currentBrand){
+    await typing(480);
+    bot('지금 쓰고 계신 <b>브랜드</b>는 어디인가요?<br><small>같은 브랜드로 바꾸는 것보다 타사로 옮기는 쪽에 혜택이 붙는 경우가 많아서 여쭤봐요.</small>');
+    setChips(BRANDS.filter(b=>b.key!=='unknown').map(b=>[b.label, ()=>{
+      me(b.label); state.currentBrand = b.form; askManage();
+    }]).concat([['다른 브랜드예요', ()=>{ me('다른 브랜드'); state.currentBrand = '기타'; askManage(); }]]));
+    return;
+  }
+  askManage();
 }
 
 /* 12월 5년 기준 요약 카드 */
@@ -611,7 +667,7 @@ function summaryCard(){
 /* ── 흐름 진행 ── */
 function askNext(){
   const q = FLOW[stepIndex];
-  if(!q){ askManage(); return; }
+  if(!q){ afterFlow(); return; }
   bot(q.ask);
   setChips(q.chips.map(([label, value, echo])=>[label, ()=>pick(q.key, value, label)]));
 }
@@ -660,9 +716,14 @@ function recommend(){
   if(!cands.length){ // 4년은 LG전자만 가능
     cands = candidates('60', state.manage);
   }
-  const fit = cands.filter(c=>inBudget(c.now, state.budget));
-  const pool = fit.length ? fit : cands;
-  const best = pool[0];
+  let pool = cands;
+  const bk = state.brandKey;
+  if(bk && bk !== 'unknown' && bk !== 'coway' && bk !== 'chungho'){
+    const own = cands.filter(c=>c.m.id === bk);
+    if(own.length) pool = own;   // 고객이 고른 브랜드 중심으로
+  }
+  const fit = pool.filter(c=>inBudget(c.now, state.budget));
+  const best = (fit.length ? fit : pool)[0];
   const second = cands.find(c=>c !== best);
   return {best, second, all:cands, term:best.term};
 }
@@ -674,13 +735,27 @@ function recoText(r){
     ? '첫 ' + b.pm + '개월 ' + won(b.promo) + ' → 이후 ' + won(b.reg)
     : '프로모션 없이 ' + won(b.reg);
   let why = [];
+  const cheapest = r.all[0];
+  const isCheapest = cheapest && cheapest.m.id === m.id && cheapest.mg === b.mg;
   if(state.manage) why.push(MANAGE_LABEL[b.mg] + '를 고르셨고');
   else why.push('관리 방식을 함께 비교했을 때');
-  why.push(TERM_LABEL[b.term] + ' 약정에서 <b>세 제품 중 총액이 가장 낮습니다</b>');
-  if(r.second) why.push('2순위 ' + r.second.m.brand + '보다 ' + won(r.second.total - b.total) + ' 적어요');
+  why.push(TERM_LABEL[b.term] + ' 약정에서 ' + (isCheapest ? '<b>세 제품 중 총액이 가장 낮습니다</b>' : '총액은 <b>' + won(b.total) + '</b>입니다'));
+  if(r.second){
+    const diff = r.second.total - b.total;
+    why.push(diff > 0
+      ? '2순위 ' + r.second.m.brand + '보다 ' + won(diff) + ' 적어요'
+      : '같은 조건에서 가장 낮은 ' + r.second.m.brand + '보다 ' + won(-diff) + ' 더 나갑니다');
+  }
   const budgetOk = inBudget(b.now, state.budget);
   const many = (state.people === '6~20명') || /사무실|매장|병원/.test(state.place || '');
   const noteMany = many ? '<div class="alt">여러 분이 쓰시는 곳이면 <b>대용량(16L급) 모델</b>이 더 맞을 수 있어요. 여기 3종은 가정용 기준이라, 상담에서 업소용도 같이 비교해 드립니다.</div>' : '';
+  const brandPicked = (state.brandKey && state.brandKey !== 'unknown');
+  const noteBrand = brandPicked
+    ? '<div class="alt">관심 브랜드로 고르신 <b>' + state.brandForm + '</b> 기준으로 골랐습니다. 같은 조건에서 가장 저렴한 브랜드는 ' + (r.all[0] ? '<b>' + r.all[0].m.brand + '</b>' : '-') + '입니다.</div>'
+    : '';
+  const sameBrand = state.currentBrand && state.currentBrand === m.brand
+    ? '<div class="alt" style="border-left-color:#ffb340">지금 <b>' + m.brand + '</b>를 쓰고 계시면 같은 브랜드로 다시 계약하는 건 <b>전환 지원(타사 보상·위약금 대납·현금 지원)이 나오지 않아요</b>. 타사로 옮기실 때 혜택이 붙는 경우가 많으니, 2순위 대안도 함께 보시는 걸 추천드립니다.</div>'
+    : '';
   const noteBudget = (state.budget && state.budget!=='unknown' && !budgetOk)
     ? '<div class="alt">희망하신 ' + state.budget + ' 구간보다 월 ' + won(b.now) + '은 조금 높습니다. 예산을 먼저 보신다면 3년 약정 쿠쿠 방문관리(월 26,950원)도 함께 확인해 보세요.</div>' : '';
 
@@ -695,12 +770,15 @@ function recoText(r){
     (r.second ? '<div class="alt">2순위는 <b>' + r.second.m.brand + ' ' + r.second.m.name + '</b> — 월 ' + won(r.second.now) + ' · 총액 ' + won(r.second.total) + '</div>' : '') +
     noteBudget +
     noteMany +
+    noteBrand +
+    sameBrand +
     '</div>';
   return html;
 }
 
 async function finish(){
-  if(state.nonIce){ await finishNonIce(); return; }
+  const noDataBrand = state.brandKey === 'coway' || state.brandKey === 'chungho';
+  if(state.nonIce || noDataBrand){ await finishNonIce(); return; }
   await typing(700);
   const r = recommend();
   state.recommended = r.best;
@@ -729,12 +807,14 @@ async function finish(){
 /* ── 얼음이 아닌 물 기능: 코웨이 1순위 상담 ── */
 async function finishNonIce(){
   state.recommended = null;
-  await typing(650);
-  bot('조건 정리됐습니다. 이 조건이면 <b>코웨이를 1순위</b>로 보고 상담을 연결해 드리는 게 가장 빠릅니다.');
-  await typing(550);
+  const brandName = (state.brandKey && state.brandKey !== 'unknown') ? state.brandForm : '코웨이';
   const w = WATER_SHORT[state.waterKind] || '정수기';
+  await typing(650);
+  bot('조건 정리됐습니다. 이 조건이면 <b>' + brandName + '를 1순위</b>로 보고 상담을 연결해 드리는 게 가장 빠릅니다.');
+  await typing(550);
   const rows = [
     ['원하는 물 기능', w],
+    ['관심 브랜드', brandName],
     ['사용 장소', (state.place || '-').replace(' (집)','')],
     ['함께쓰는 인원', state.people || '-'],
     ['관리 방식', state.manage ? MANAGE_LABEL[state.manage] : '상담으로 비교'],
@@ -742,13 +822,16 @@ async function finishNonIce(){
     ['희망 예산', (state.budget && state.budget !== 'unknown') ? state.budget : '상담으로 추천']
   ].map(([k,v])=>'<div class="lrow"><div class="nm"><b>' + k + '</b></div><div class="amt"><b style="font-size:13px">' + v + '</b></div></div>').join('');
   const card = '<div class="card">' +
-    '<div class="ch"><span class="pill">1순위 브랜드</span><b>코웨이</b><span class="model">냉온정·냉정·정수전용</span></div>' +
+    '<div class="ch"><span class="pill">1순위 브랜드</span><b>' + brandName + '</b><span class="model">' + w + '</span></div>' +
     '<div class="lst">' + rows + '</div>' +
-    '<div class="why">코웨이는 ' + w + ' 라인업이 가장 넓습니다. 모델별 월 요금·반값 프로모션은 확인된 값만 말씀드리려고 여기 적지 않았고, <b>상담에서 정확히 안내</b>해 드려요. 설치비·의무사용기간·해지 조건도 계약 전에 서면으로 확인해 드립니다.</div>' +
+    '<div class="why">' + (brandName === '코웨이' ? '코웨이는 ' + w + ' 라인업이 가장 넓습니다.' : brandName + '은 ' + w + ' 모델을 상담에서 맞춰 드립니다.') + ' 모델별 월 요금·반값 프로모션은 확인된 값만 말씀드리려고 여기 적지 않았고, <b>상담에서 정확히 안내</b>해 드려요. 설치비·의무사용기간·해지 조건도 계약 전에 서면으로 확인해 드립니다.</div>' +
+    (state.currentBrand && state.currentBrand === brandName
+      ? '<div class="alt" style="border-left-color:#ffb340">지금 <b>' + brandName + '</b>를 쓰고 계시면 같은 브랜드 재계약은 전환 지원(타사 보상·위약금 대납·현금 지원)이 없어요. 다른 브랜드로 옮기실 때 혜택이 붙는 경우가 많으니 상담에서 함께 비교해 보시길 권합니다.</div>'
+      : '') +
     '</div>';
   botCard(card);
   await typing(520);
-  bot('아래 <b>무료 해피콜 신청</b>을 누르시면 지금까지 고른 조건이 그대로 접수됩니다. 코웨이 1순위로 연락드리고, 원하시면 얼음정수기 3종 요금 비교도 같이 보여 드릴게요.');
+  bot('아래 <b>무료 해피콜 신청</b>을 누르시면 지금까지 고른 조건이 그대로 접수됩니다. ' + brandName + ' 1순위로 연락드리고, 원하시면 얼음정수기 3종 요금 비교도 같이 보여 드릴게요.');
   setChips([
     ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true],
     ['얼음정수기 3종도 비교', ()=>{ me('얼음정수기 3종 비교'); state.nonIce=false; state.water=WATER.ice; state.waterKind='ice'; startFlow(); }],
@@ -1125,10 +1208,10 @@ function buildPayload(){
   payload[ENTRY.product] = '정수기';
   if(state.water) payload[ENTRY.water] = [state.water];
   let brandList;
-  if(state.nonIce) brandList = ['코웨이'];
+  if(state.brandKey && state.brandKey !== 'unknown') brandList = [state.brandForm];
+  else if(state.nonIce) brandList = ['코웨이'];
   else if(b) brandList = [b.m.brand];
   else brandList = MODELS.map(m=>m.brand);
-  if(b && state.nonIce && brandList.indexOf(b.m.brand) < 0) brandList.unshift(b.m.brand);
   payload[ENTRY.brand] = brandList;
   payload[ENTRY.budget] = (state.budget === '월 4만 원 이상')
     ? ((b && b.now >= 50000) ? '월 5만 원 이상' : '월 4만~5만 원')
