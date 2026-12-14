@@ -223,7 +223,7 @@
     <img src="assets/logo-192.png" alt="클로비카">
     <div class="t">
       <b>클로비카 가전렌탈 상담</b>
-      <span>청라·검암 · 얼음정수기 3종 실시간 비교</span>
+      <span>청라·검암 · 정수기 렌탈 실시간 비교</span>
     </div>
     <div class="live"><i></i>AI 상담중</div>
   </header>
@@ -406,6 +406,15 @@ const MODELS = [
 ];
 
 const TERMS = ['36','48','60','72','84'];
+/* 구글 폼 '원하시는 물 기능' 선택지와 문자 그대로 일치해야 저장됩니다. */
+const WATER = {
+  cool:'냉온정수기 (냉수 · 온수 · 정수 — 가장 많이 찾음)',
+  ice:'얼음냉온정수기 (얼음 · 냉수 · 온수 · 정수)',
+  cold:'냉정수기 (냉수 · 정수)',
+  pure:'정수전용 (상온 정수만)',
+  unknown:'잘 모르겠음 (추천받고 싶음)'
+};
+const WATER_SHORT = { cool:'냉온정수기', ice:'얼음냉온정수기', cold:'냉정수기', pure:'정수전용', unknown:'잘 모르겠음' };
 const TERM_LABEL = {'36':'3년(36개월)','48':'4년(48개월)','60':'5년(60개월)','72':'6년(72개월)','84':'7년(84개월)'};
 const MANAGE_LABEL = {self:'셀프관리', visit:'방문관리', visit6:'방문관리(6개월 주기)'};
 
@@ -451,6 +460,7 @@ function inBudget(n, band){
    2. 대화 상태·흐름
    ═══════════════════════════════════════════════════════ */
 const state = {
+  water:null, nonIce:false,
   place:null, people:null, existing:null, manage:null, term:null, budget:null, card:null,
   recommended:null, compareDone:false
 };
@@ -531,14 +541,53 @@ function setChips(list){
 /* ── 첫 인사 ── */
 async function start(){
   await sleep(220);
-  bot('안녕하세요, <b>클로비카 가전렌탈 상담</b>입니다. 👋<br>2026년 12월 조건으로 <b>얼음정수기 3종</b>(쿠쿠 · SK매직 · LG전자)을 비교해 드려요.');
+  bot('안녕하세요, <b>클로비카 가전렌탈 상담</b>입니다. 👋<br>2026년 12월 조건으로 정수기를 비교해 드려요. 얼음까지 나오는 <b>3종</b>은 요금을 바로 계산해 드리고, 그 밖의 모델은 상담으로 정확히 안내해 드립니다.');
   await typing(600);
   bot('몇 가지만 고르시면 <b>월 렌탈료와 약정 총액</b>을 바로 계산해서, 조건에 맞는 모델을 골라 드립니다.<br><small>위쪽 ▶ 버튼을 누르면 40초 음성 요약도 들으실 수 있어요.</small>');
   await typing(500);
   botCard(summaryCard());
-  askNext();
-  // 첫 화면은 인사말부터 보이도록 둡니다.
   setTimeout(()=>{ chatEl.scrollTop = 0; }, 420);
+  askWater();
+}
+
+/* ── 1단계: 물 기능 (가장 먼저) ── */
+async function askWater(){
+  await typing(520);
+  bot('먼저 <b>어떤 물 기능</b>이 필요하세요?<br><small>12월 기준 가장 많이 찾는 건 <b>냉온정수기</b>(냉수·온수·정수)예요. 얼음이 꼭 필요하시면 얼음냉온정수기로 보시면 됩니다.</small>');
+  setChips([
+    ['냉온정수기 (냉수·온수)', ()=>{ me('냉온정수기'); setWater('cool'); }, false],
+    ['얼음냉온정수기 (얼음까지)', ()=>{ me('얼음냉온정수기'); setWater('ice'); }, true],
+    ['냉정수기 (냉수만)', ()=>{ me('냉정수기'); setWater('cold'); }, false],
+    ['정수전용 (상온)', ()=>{ me('정수전용'); setWater('pure'); }, false],
+    ['잘 모르겠어요', ()=>{ me('잘 모르겠어요'); setWater('unknown'); }, false]
+  ]);
+}
+
+async function setWater(kind){
+  state.water = WATER[kind];
+  state.waterKind = kind;
+  if(kind === 'ice'){ startFlow(); return; }
+  if(kind === 'unknown'){
+    await typing(520);
+    bot('그림으로만 보시면 헷갈리실 수 있어요. <b>얼음도 필요하신가요?</b>');
+    setChips([
+      ['얼음까지 필요해요', ()=>{ me('얼음까지 필요해요'); state.water = WATER.ice; state.waterKind='ice'; startFlow(); }, true],
+      ['얼음은 없어도 돼요', ()=>{ me('얼음은 없어도 돼요'); state.water = WATER.cool; state.waterKind='cool'; state.nonIce=true; startFlow(); }, false],
+      ['둘 다 비교해 주세요', ()=>{ me('둘 다 비교'); state.water = WATER.unknown; state.nonIce=true; startFlow(); }, false]
+    ]);
+    return;
+  }
+  state.nonIce = true;
+  await typing(560);
+  bot('그 조건이면 제가 요금을 계산해 드리는 3종(SK매직·LG전자·쿠쿠)은 <b>모두 얼음이 기본으로 붙는 모델</b>이라 딱 맞지 않아요. ' + WATER_SHORT[kind] + '는 <b>코웨이</b> 라인업이 가장 넓어서, 코웨이를 1순위로 보고 비교해 드리는 게 맞습니다.');
+  await typing(520);
+  bot('코웨이 모델별 요금은 확인되지 않은 값을 적지 않고 상담에서 확정해 드릴게요. 몇 가지만 더 여쭤보고, 그 조건 그대로 접수해 놓으면 코웨이 1순위로 연락드립니다.');
+  startFlow();
+}
+
+function startFlow(){
+  stepIndex = 0;
+  askNext();
 }
 
 /* 12월 5년 기준 요약 카드 */
@@ -651,6 +700,7 @@ function recoText(r){
 }
 
 async function finish(){
+  if(state.nonIce){ await finishNonIce(); return; }
   await typing(700);
   const r = recommend();
   state.recommended = r.best;
@@ -673,6 +723,36 @@ async function finish(){
     ['3종 비교표 보기', ()=>{ me('3종 비교표 보기'); compareTable(); }],
     ['설치비·위약금 확인', ()=>{ me('설치비·위약금 확인'); contractFacts(); }],
     ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
+  ]);
+}
+
+/* ── 얼음이 아닌 물 기능: 코웨이 1순위 상담 ── */
+async function finishNonIce(){
+  state.recommended = null;
+  await typing(650);
+  bot('조건 정리됐습니다. 이 조건이면 <b>코웨이를 1순위</b>로 보고 상담을 연결해 드리는 게 가장 빠릅니다.');
+  await typing(550);
+  const w = WATER_SHORT[state.waterKind] || '정수기';
+  const rows = [
+    ['원하는 물 기능', w],
+    ['사용 장소', (state.place || '-').replace(' (집)','')],
+    ['함께쓰는 인원', state.people || '-'],
+    ['관리 방식', state.manage ? MANAGE_LABEL[state.manage] : '상담으로 비교'],
+    ['약정 기간', state.term ? TERM_LABEL[state.term] : '상담 후 결정'],
+    ['희망 예산', (state.budget && state.budget !== 'unknown') ? state.budget : '상담으로 추천']
+  ].map(([k,v])=>'<div class="lrow"><div class="nm"><b>' + k + '</b></div><div class="amt"><b style="font-size:13px">' + v + '</b></div></div>').join('');
+  const card = '<div class="card">' +
+    '<div class="ch"><span class="pill">1순위 브랜드</span><b>코웨이</b><span class="model">냉온정·냉정·정수전용</span></div>' +
+    '<div class="lst">' + rows + '</div>' +
+    '<div class="why">코웨이는 ' + w + ' 라인업이 가장 넓습니다. 모델별 월 요금·반값 프로모션은 확인된 값만 말씀드리려고 여기 적지 않았고, <b>상담에서 정확히 안내</b>해 드려요. 설치비·의무사용기간·해지 조건도 계약 전에 서면으로 확인해 드립니다.</div>' +
+    '</div>';
+  botCard(card);
+  await typing(520);
+  bot('아래 <b>무료 해피콜 신청</b>을 누르시면 지금까지 고른 조건이 그대로 접수됩니다. 코웨이 1순위로 연락드리고, 원하시면 얼음정수기 3종 요금 비교도 같이 보여 드릴게요.');
+  setChips([
+    ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true],
+    ['얼음정수기 3종도 비교', ()=>{ me('얼음정수기 3종 비교'); state.nonIce=false; state.water=WATER.ice; state.waterKind='ice'; startFlow(); }],
+    ['설치비·위약금 확인', ()=>{ me('설치비·위약금 확인'); contractFacts(); }]
   ]);
 }
 
@@ -757,7 +837,7 @@ async function contractFacts(){
    ═══════════════════════════════════════════════════════ */
 const RULES = [
   {re:/(얼음).*(필요\s*없|안\s*필요|빼|없이)|얼음\s*없|냉온정만|정수만\s*원|얼음\s*말고/,
-   fn:()=> '세 제품 모두 얼음이 나오는 모델이라 얼음을 빼면 요금이 내려가지 않아요. 얼음이 필요 없으시면 <b>냉온정·정수 전용 모델</b>이 더 저렴합니다(월 1만 원대부터). 원하시면 그쪽으로 다시 비교해 드릴게요 — 아래 신청서 문의란에 "얼음 없는 모델"이라고 적어 주시면 상담사가 바로 골라 드립니다.'},
+   fn:()=> switchToNonIce('cool')},
   {re:/일시불|한번에\s*(사|결제|구입)|구매/,
    fn:()=> '쿠쿠 CP-AHS101H는 <b>일시불 2,850,000원</b>(관리 없음)으로도 가능합니다. 5년 셀프관리 총액(약 ' + won(planOf(MODELS[0],'self','60').total) + ')과 비교하면 일시불이 30만 원 정도 저렴하지만, 필터·수리 비용과 5년 뒤 교체를 직접 챙기셔야 해요. SK매직·LG전자는 일시불 조건이 확인되지 않았습니다.'},
   {re:/설치비|철거|배송비|배송/,
@@ -836,6 +916,16 @@ function termTip(t, best){
   return '7년은 <b>월 요금이 가장 낮은 대신 약정이 가장 긴 구간</b>이에요. 5년과 비교하면 ' + (five ? cmpPhrase(best, five) : '') + '.';
 }
 
+/* 얼음 불필요 → 코웨이 1순위 흐름으로 전환 */
+async function switchToNonIce(kind){
+  state.nonIce = true;
+  if(kind){ state.water = WATER[kind]; state.waterKind = kind; }
+  await typing(520);
+  bot('그럼 얼음정수기 3종은 빼고 볼게요. ' + (WATER_SHORT[state.waterKind] || '정수기') + '는 <b>코웨이 라인업이 가장 넓어서</b> 코웨이를 1순위로 안내해 드립니다. 모델별 월 요금은 확인된 값만 말씀드리려고 여기 적지 않고 상담에서 정확히 안내해 드려요.');
+  if(state.people && state.budget){ await finishNonIce(); }
+  else { startFlow(); }
+}
+
 /* 조건 문장에서 관리방식·약정 바꾸기: "방문관리 6년" 등 */
 function detectChange(text){
   let changed = false;
@@ -851,13 +941,16 @@ function detectChange(text){
 }
 
 let llmAvailable = null;   // null=미확인, true/false
+/* 자유 대화(LLM) 엔드포인트 — Cloudflare Worker(OpenAI 중계). 비워 두면 'api/chat'을 쓰게 됩니다. */
+const WORKER_URL = 'https://rental-ai-concierge.finnishway0108.workers.dev/';
+const LLM_ENDPOINT = WORKER_URL || 'api/chat';
 async function askLLM(text){
-  if(location.protocol === 'file:') return null;
+  if(location.protocol === 'file:' && !WORKER_URL) return null;
   if(llmAvailable === false) return null;
   try{
     const ctrl = new AbortController();
     const timer = setTimeout(()=>ctrl.abort(), 9000);
-    const res = await fetch('api/chat', {
+    const res = await fetch(LLM_ENDPOINT, {
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({
         messages: history.slice(-8).concat([{role:'user', content:text}]),
@@ -960,10 +1053,10 @@ bar.onclick = e=>{ const r = bar.getBoundingClientRect(); if(audio.duration) aud
    ═══════════════════════════════════════════════════════ */
 const FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScZ9lXgxN4Diwx5zLyhidmYD4_B1utGEcj1tyyLNqpdkaAAUQ/formResponse';
 const FORM_VIEW   = 'https://docs.google.com/forms/d/e/1FAIpQLScZ9lXgxN4Diwx5zLyhidmYD4_B1utGEcj1tyyLNqpdkaAAUQ/viewform';
-const FBZX = '-3341626580185430106';
+const FBZX = '814756890987286322';   /* 2026-12-15 07:52 게시본에서 받은 값. fbzx는 페이지 요청마다 새로 발급되므로, 제출이 '양식 업데이트' 오류로 막히면 최신 값으로 교체 */
 const ENTRY = {
   place:'entry.49033266', people:'entry.557075107', product:'entry.1095956488',
-  brand:'entry.1411712416', model:'entry.2025341131', budget:'entry.1630453352',
+  brand:'entry.1411712416', water:'entry.2012175761', budget:'entry.1630453352',
   term:'entry.809090464', manage:'entry.1950819142', existing:'entry.86438865',
   name:'entry.776853886', phone:'entry.1848758168', region:'entry.1334501138',
   calltime:'entry.690954891', question:'entry.908454331', source:'entry.228779820',
@@ -984,9 +1077,17 @@ let selectedTime = '';
 function openModal(){
   modal.classList.add('on');
   formArea.hidden = false; doneArea.hidden = true;
-  if(!document.getElementById('fQ').value && state.recommended){
-    const b = state.recommended;
-    document.getElementById('fQ').value = 'AI 상담 추천: ' + b.m.brand + ' ' + b.m.name + ' (' + b.m.model + ') · ' + MANAGE_LABEL[b.mg] + ' · ' + TERM_LABEL[b.term] + ' · 월 ' + won(b.now) + ' · 총액 ' + won(b.total);
+  const q = document.getElementById('fQ');
+  if(!q.value){
+    const w = WATER_SHORT[state.waterKind];
+    if(state.nonIce){
+      q.value = 'AI 상담 요청: 코웨이 1순위 · ' + (w || '정수기') +
+        (state.term ? ' · ' + TERM_LABEL[state.term] : '') +
+        (state.manage ? ' · ' + MANAGE_LABEL[state.manage] : '');
+    } else if(state.recommended){
+      const b = state.recommended;
+      q.value = 'AI 상담 추천: ' + b.m.brand + ' ' + b.m.name + ' (' + b.m.model + ') · ' + MANAGE_LABEL[b.mg] + ' · ' + TERM_LABEL[b.term] + ' · 월 ' + won(b.now) + ' · 총액 ' + won(b.total) + (w ? ' · ' + w : '');
+    }
   }
   setTimeout(()=>document.getElementById('fName').focus(), 220);
 }
@@ -1022,18 +1123,20 @@ function buildPayload(){
   payload[ENTRY.place] = state.place || '가정 (집)';
   payload[ENTRY.people] = state.people || '';
   payload[ENTRY.product] = '정수기';
-  const brands = new Set();
-  if(b){ brands.add(b.m.brand); } else { MODELS.forEach(m=>brands.add(m.brand)); }
-  payload[ENTRY.brand] = Array.from(brands);
+  if(state.water) payload[ENTRY.water] = [state.water];
+  let brandList;
+  if(state.nonIce) brandList = ['코웨이'];
+  else if(b) brandList = [b.m.brand];
+  else brandList = MODELS.map(m=>m.brand);
+  if(b && state.nonIce && brandList.indexOf(b.m.brand) < 0) brandList.unshift(b.m.brand);
+  payload[ENTRY.brand] = brandList;
   payload[ENTRY.budget] = (state.budget === '월 4만 원 이상')
     ? ((b && b.now >= 50000) ? '월 5만 원 이상' : '월 4만~5만 원')
     : ((state.budget && state.budget !== 'unknown') ? state.budget : '잘 모르겠어요 (추천받고 싶어요)');
-  if(b){
-    payload[ENTRY.term] = FORM_TERM[b.term] || '상담 후 정할게요';
-    payload[ENTRY.manage] = MANAGE_TO_FORM[b.mg] || MANAGE_TO_FORM.visit;
-  } else {
-    payload[ENTRY.manage] = '잘 모르겠어요 (비교해서 안내받고 싶어요)';
-  }
+  const termVal = b ? b.term : state.term;
+  const mgVal = b ? b.mg : state.manage;
+  if(termVal) payload[ENTRY.term] = FORM_TERM[termVal] || '상담 후 정할게요';
+  payload[ENTRY.manage] = mgVal ? (MANAGE_TO_FORM[mgVal] || MANAGE_TO_FORM.visit) : '잘 모르겠어요 (비교해서 안내받고 싶어요)';
   if(state.existing) payload[ENTRY.existing] = state.existing;
   payload[ENTRY.name] = document.getElementById('fName').value.trim();
   payload[ENTRY.phone] = prettyPhone(document.getElementById('fPhone').value);

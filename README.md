@@ -67,6 +67,7 @@ git add -A && git commit -m "가격/문구 수정" && git push
 - 응답 주소: `https://docs.google.com/forms/d/e/1FAIpQLScZ9lXgxN4Diwx5zLyhidmYD4_B1utGEcj1tyyLNqpdkaAAUQ/formResponse`
 - 신청서 보기: `https://docs.google.com/forms/d/e/1FAIpQLScZ9lXgxN4Diwx5zLyhidmYD4_B1utGEcj1tyyLNqpdkaAAUQ/viewform`
 - 요청 본문: `fvv=1`, `pageHistory=0,1,2`, `fbzx=<폼 토큰>` + 아래 `entry.*` 값
+- **`fbzx`는 게시본 페이지를 요청할 때마다 새 값이 발급됩니다(폼 버전 토큰이 아닙니다 — 2026-12-15 07:50 같은 시각 3회 조회에서도 값이 서로 달랐습니다).** 2026-12-15 07:52 조회값 `814756890987286322`. 제출이 '양식이 업데이트되었습니다' 같은 오류로 막히면 게시본 HTML의 `<input name="fbzx" value="...">`에서 새 값을 받아 갱신하세요.
 
 | 항목 | entry ID | 필수 |
 |---|---|---|
@@ -74,7 +75,7 @@ git add -A && git commit -m "가격/문구 수정" && git push
 | 함께 쓰는 인원 | `entry.557075107` | |
 | 관심 제품 | `entry.1095956488` | ✅ |
 | 관심 브랜드 | `entry.1411712416` | ✅ |
-| 관심 모델 | `entry.2025341131` | |
+| 원하시는 물 기능 (냉온정/얼음냉온정/냉정/정수전용/모름) | `entry.2012175761` | |
 | 희망 월 렌탈료 | `entry.1630453352` | ✅ |
 | 희망 약정 기간 | `entry.809090464` | |
 | 관리 방식 | `entry.1950819142` | |
