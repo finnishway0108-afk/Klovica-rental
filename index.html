@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>클로비카 가전렌탈 상담 · 얼음정수기 3종 실시간 비교</title>
-<meta name="description" content="2026년 12월 기준 SK매직·LG전자·쿠쿠 얼음정수기 3종의 월 렌탈료와 약정 총액을 조건에 맞춰 바로 계산해 드립니다. 무료 해피콜 신청까지 한 번에.">
+<title>클로비카 가전렌탈 상담 · 정수기·공기청정기·비데·안마의자 3종 요금 비교</title>
+<meta name="description" content="2026년 12월 기준 얼음정수기·공기청정기·비데·안마의자 주력 3종의 월 렌탈료와 약정 총액을 조건에 맞춰 바로 계산해 드립니다. 무료 해피콜 신청까지 한 번에.">
 <meta name="theme-color" content="#0d8a8c">
-<meta property="og:title" content="클로비카 가전렌탈 상담 · 얼음정수기 3종 실시간 비교">
-<meta property="og:description" content="가구 인원·관리 방식·약정 기간만 고르시면 월 렌탈료와 총액을 바로 계산해 드려요.">
+<meta property="og:title" content="클로비카 가전렌탈 상담 · 정수기·공기청정기·비데·안마의자 3종 요금 비교">
+<meta property="og:description" content="품목과 인원·관리 방식·약정 기간만 고르시면 월 렌탈료와 총액을 바로 계산해 드려요.">
 <meta property="og:image" content="assets/logo-512.png">
 <link rel="icon" href="assets/logo-192.png">
 <link rel="apple-touch-icon" href="assets/logo-192.png">
@@ -223,6 +223,8 @@
   .shotrow .shot{margin-top:0}
   .shotrow .shot img{height:142px;padding:6px}
   .lrow .thumb{width:38px;height:38px}
+  .thumb.xs{width:30px;height:30px;border-radius:8px}
+  .thumbrow{display:flex;gap:4px;justify-content:flex-end;margin-bottom:2px}
   .lb{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(8,16,24,.9);padding:18px}
   .lb.on{display:flex}
   .lb figure{margin:0;width:100%;max-width:min(94vw,520px);text-align:center}
@@ -253,7 +255,7 @@
   <section class="voice" aria-label="AI 음성 안내">
     <div class="vh">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-      AI 음성 안내 · 12월 3종 핵심 비교
+      AI 음성 안내 · 12월 요금 핵심 비교
     </div>
     <div class="vrow">
       <button class="play" id="playBtn" aria-label="음성 안내 재생">
@@ -440,6 +442,149 @@ const MODELS = [
   }
 ];
 
+/* ── 공기청정기·비데·안마의자 주력 3종 (2026년 12월 조건, 월 렌탈료 VAT 포함) ──
+   req: 정상가 / promo+pm: 프로모션 월 요금과 적용 개월 수 (없으면 정상가만)
+   값 출처: 파트너 단가표·제품 안내(2026-12-14 조회) + 제조사 공식몰 표기 대조 */
+const MAIN3 = {
+  air: [
+    {
+      id:'coway_ap3024h', brand:'코웨이', brandKey:'coway', name:'노블 공기청정기2 30평형', model:'AP-3024H',
+      img:'assets/products/coway-ap3024h.jpg', coverage:'99~132㎡ (30~40평)', size:'320×320×1,040㎜',
+      features:['4D 에어클린 V케어 필터','AI 에어매칭 자동운전','멀티큐브 탈취 · 펫필터','스탠드형 · 5가지 컬러'],
+      promo:'12월 — 3년 3개월 · 5년 6개월 · 6년 9개월 · 7년 12개월 렌탈료 1만 원',
+      extra:'타사 보상(LG·삼성·위닉스) 가능 · 일시불 1,760,000원(관리 없음)',
+      plans:{
+        self:{label:'셀프관리 · 6개월 필터 발송', terms:{
+          '36':{reg:54900, promo:10000, pm:3},
+          '60':{reg:51900, promo:10000, pm:6},
+          '72':{reg:49900, promo:10000, pm:9},
+          '84':{reg:47900, promo:10000, pm:12}}},
+        visit:{label:'방문관리 · 6개월 방문', terms:{
+          '36':{reg:57900, promo:10000, pm:3},
+          '60':{reg:54900, promo:10000, pm:6},
+          '72':{reg:52900, promo:10000, pm:9},
+          '84':{reg:50900, promo:10000, pm:12}}}
+      }
+    },
+    {
+      id:'lg_as305dwwam', brand:'LG전자', brandKey:'lg', name:'퓨리케어 AI 360° 플러스 30평형', model:'AS305DWWAM',
+      img:'assets/products/lg-as305dwwam.jpg', coverage:'100㎡ (30평)', size:'376×1,073×376㎜',
+      features:['360° 청정 + 클린부스터','PM1.0 극초미세먼지 센서','AI 자율청정 · ThinQ','무빙휠 세트 포함'],
+      promo:'12월 — 타사보상 시 5·6년 1년간 5,000원 할인',
+      extra:'3년 약정은 운영하지 않음(4·5·6년) · 정상가 구조',
+      plans:{
+        self:{label:'셀프관리 · 12개월 필터 배송', terms:{
+          '48':{reg:45900}, '60':{reg:39900}, '72':{reg:35900}}},
+        visit:{label:'방문관리 · 3개월 방문', terms:{
+          '48':{reg:55900}, '60':{reg:49900}, '72':{reg:45900}}},
+        visit6:{label:'방문관리 · 6개월 방문', terms:{
+          '48':{reg:50900}, '60':{reg:44900}, '72':{reg:40900}}}
+      }
+    },
+    {
+      id:'sk_acl25c1a', brand:'SK매직', brandKey:'sk', name:'올클린 공기청정기 25평형', model:'ACL-25C1A',
+      img:'assets/products/sk-acl25c1a.jpg', coverage:'82㎡ (25평)', size:'369×369×800㎜',
+      features:['초미세 집진 + 탈취 필터','AI 자율청정 · 스마트 IoT','취침모드 · 무빙힐','가습 기능 없음'],
+      promo:'12월 — 5·6·7년 약정 6개월 반값',
+      extra:'타사 보상 가능',
+      plans:{
+        self:{label:'셀프관리 · 4개월 필터 발송 / 12개월 방문', terms:{
+          '36':{reg:33900}, '48':{reg:32900},
+          '60':{reg:25900, promo:12950, pm:6},
+          '72':{reg:23900, promo:11950, pm:6},
+          '84':{reg:22900, promo:11450, pm:6}}},
+        visit:{label:'방문관리 · 4개월 방문', terms:{
+          '36':{reg:36900}, '48':{reg:35900},
+          '60':{reg:28900, promo:14450, pm:6},
+          '72':{reg:26900, promo:13450, pm:6},
+          '84':{reg:25900, promo:12950, pm:6}}}
+      }
+    }
+  ],
+  bidet: [
+    {
+      id:'coway_bas51a', brand:'코웨이', brandKey:'coway', name:'더매너 비데 플러스', model:'BAS51-A',
+      img:'assets/products/coway-bas51a.jpg', size:'리모컨 타입',
+      features:['리모컨 타입','셀프관리 12개월 필터 발송','방문관리 2·4개월 주기 선택','3~7년 약정'],
+      promo:'12월 — 3년 3개월 · 5년 6개월 · 6년 9개월 · 7년 12개월 렌탈료 1만 원',
+      extra:'일시불 1,090,000원(관리 없음)',
+      plans:{
+        self:{label:'셀프관리 · 12개월 필터 발송', terms:{
+          '36':{reg:32900, promo:10000, pm:3},
+          '60':{reg:30900, promo:10000, pm:6},
+          '72':{reg:29900, promo:10000, pm:9},
+          '84':{reg:28900, promo:10000, pm:12}}},
+        visit:{label:'방문관리 · 4개월 방문', terms:{
+          '36':{reg:34900, promo:10000, pm:3},
+          '60':{reg:32900, promo:10000, pm:6},
+          '72':{reg:31900, promo:10000, pm:9},
+          '84':{reg:30900, promo:10000, pm:12}}}
+      }
+    },
+    {
+      id:'coway_bas50a', brand:'코웨이', brandKey:'coway', name:'더매너 비데', model:'BAS50-A',
+      img:'assets/products/coway-bas50a.jpg', size:'리모컨 타입',
+      features:['리모컨 타입','셀프관리 12개월 필터 발송','방문관리 2·4개월 주기 선택','3~7년 약정'],
+      promo:'',
+      extra:'플러스 모델보다 월 1,000~2,000원 낮은 기본형',
+      plans:{
+        self:{label:'셀프관리 · 12개월 필터 발송', terms:{
+          '36':{reg:29900}, '60':{reg:27900}, '72':{reg:26900}, '84':{reg:25900}}},
+        visit:{label:'방문관리 · 4개월 방문', terms:{
+          '36':{reg:31900}, '60':{reg:29900}, '72':{reg:28900}, '84':{reg:27900}}}
+      }
+    },
+    {
+      id:'sk_bids17d', brand:'SK매직', brandKey:'sk', name:'풀스텐 살균 비데', model:'BID-S17D',
+      img:'assets/products/sk-bids17d.jpg', coverage:'485×530×144㎜', size:'4.3kg',
+      features:['풀스텐 노즐 · 온열 · 건조','방수 IPX6 · 착좌센서','이지착탈 구조','리모컨 없음'],
+      promo:'',
+      extra:'12월 프로모션은 크로스 패키지 조건이라 단품만 보실 때는 정상가 기준입니다',
+      plans:{
+        self:{label:'셀프관리 · 필터 증정 / 12개월 방문', terms:{
+          '36':{reg:19900}, '48':{reg:18900}, '60':{reg:16900}, '72':{reg:15900}}},
+        visit:{label:'방문관리 · 4개월 방문', terms:{
+          '36':{reg:24900}, '48':{reg:23900}, '60':{reg:21900}, '72':{reg:20900}}}
+      }
+    }
+  ],
+  chair: [
+    {
+      id:'coway_mcb02', brand:'코웨이', brandKey:'coway', name:'BEREX 안마의자 마인 플러스', model:'MC-B02',
+      img:'assets/products/coway-mcb02.jpg',
+      features:['5년 약정 전용','토탈케어 · 스페셜체인지 · 서비스프리','스페셜체인지 36개월차 교체','타사보상(바디프랜드·세라젬·코지마·휴테크) 시 10% 할인'],
+      promo:'',
+      extra:'관리 없이 쓰는 서비스프리 5년 월 44,900원 · 일시불 2,290,000원',
+      plans:{
+        self:{label:'스페셜체인지 · 36개월차 교체', terms:{'60':{reg:49900}}},
+        visit:{label:'토탈케어 · 6개월 관리 + 36개월차 교체', terms:{'60':{reg:56900}}}
+      }
+    },
+    {
+      id:'coway_mcr01m', brand:'코웨이', brandKey:'coway', name:'BEREX 트리플체어 (바퀴형)', model:'MC-R01M',
+      img:'assets/products/coway-mcr01m.jpg',
+      features:['바퀴형 · 이동 가능','토탈케어 · 스페셜체인지 · 서비스프리','스페셜체인지 36개월차 교체','타사보상 시 10% 할인'],
+      promo:'',
+      extra:'서비스프리 5년 월 62,900원 · 일시불 3,650,000원',
+      plans:{
+        self:{label:'스페셜체인지 · 36개월차 교체', terms:{'60':{reg:67900}}},
+        visit:{label:'토탈케어 · 12개월 관리 + 36개월차 교체', terms:{'60':{reg:70900}}}
+      }
+    },
+    {
+      id:'lg_mh21', brand:'LG전자', brandKey:'lg', name:'힐링미 안마의자 아르테', model:'MH21',
+      img:'assets/products/lg-mh21.jpg', coverage:'753×1,127×1,007㎜', size:'60kg',
+      features:['3D 안마 · S&L 프레임','무선 리모컨 · 온열 시트','블루투스 스피커 내장','36개월 주기 방문 케어 · 가죽 교체'],
+      promo:'12월 — 타사보상 시 5·6년 1년간 5,000원 할인',
+      extra:'발받침대 포함 세트',
+      plans:{
+        visit:{label:'방문관리 · 36개월 주기 케어', terms:{
+          '48':{reg:74900}, '60':{reg:60900}, '72':{reg:50900}}}
+      }
+    }
+  ]
+};
+
 const TERMS = ['36','48','60','72','84'];
 /* 구글 폼 '원하시는 물 기능' 선택지와 문자 그대로 일치해야 저장됩니다. */
 const WATER = {
@@ -525,9 +670,19 @@ const PHOTOS = {
   sk:        { img:'assets/products/sk-wpu-iac506s.png',    title:'SK매직 MEGA ICE 얼음정수기',          sub:'WPU-IAC506S · 240×505×492㎜ · 내추럴 화이트' },
   lg:        { img:'assets/products/lg-wd722r.jpg',         title:'LG 퓨리케어 오브제컬렉션 얼음정수기',  sub:'WD722R · 240×465×497㎜ · 에센스 화이트' },
   coway_ice: { img:'assets/products/coway-chpi7400n.png',   title:'코웨이 아이콘 얼음정수기',            sub:'CHPI-7400N · 240×473×465㎜ · 아이스 화이트' },
-  coway2:    { img:'assets/products/coway-chp7211n.png',    title:'코웨이 아이콘 정수기 2',              sub:'CHP-7211N · 180×340×385㎜ · 6가지 컬러' }
+  coway2:    { img:'assets/products/coway-chp7211n.png',    title:'코웨이 아이콘 정수기 2',              sub:'CHP-7211N · 180×340×385㎜ · 6가지 컬러' },
+  coway_ap3024h: { img:'assets/products/coway-ap3024h.jpg',  title:'코웨이 노블 공기청정기2 30평형',      sub:'AP-3024H · 320×320×1,040㎜ · 99~132㎡(30~40평)' },
+  lg_as305dwwam: { img:'assets/products/lg-as305dwwam.jpg',  title:'LG 퓨리케어 AI 360° 플러스 30평형',   sub:'AS305DWWAM · 376×1,073×376㎜ · 100㎡(30평) · 무빙휠 세트' },
+  sk_acl25c1a:   { img:'assets/products/sk-acl25c1a.jpg',    title:'SK매직 올클린 공기청정기 25평형',     sub:'ACL-25C1A · 369×369×800㎜ · 82㎡(25평)' },
+  coway_bas51a:  { img:'assets/products/coway-bas51a.jpg',   title:'코웨이 더매너 비데 플러스',           sub:'BAS51-A · 리모컨 타입 · 셀프/방문 관리' },
+  coway_bas50a:  { img:'assets/products/coway-bas50a.jpg',   title:'코웨이 더매너 비데',                  sub:'BAS50-A · 리모컨 타입 · 셀프/방문 관리' },
+  sk_bids17d:    { img:'assets/products/sk-bids17d.jpg',     title:'SK매직 풀스텐 살균 비데',             sub:'BID-S17D · 485×530×144㎜ · 방수 IPX6' },
+  coway_mcb02:   { img:'assets/products/coway-mcb02.jpg',    title:'코웨이 BEREX 안마의자 마인 플러스',   sub:'MC-B02 · 5년 약정 · 토탈케어/스페셜체인지' },
+  coway_mcr01m:  { img:'assets/products/coway-mcr01m.jpg',   title:'코웨이 BEREX 트리플체어 (바퀴형)',    sub:'MC-R01M · 5년 약정 · 바퀴형' },
+  lg_mh21:       { img:'assets/products/lg-mh21.jpg',        title:'LG 힐링미 안마의자 아르테',           sub:'MH21 · 753×1,127×1,007㎜ · 3D 안마' }
 };
-const PHOTO_ORDER = ['cuckoo','sk','lg','coway_ice','coway2'];
+const PHOTO_ORDER = ['cuckoo','sk','lg','coway_ice','coway2',
+  'coway_ap3024h','lg_as305dwwam','sk_acl25c1a','coway_bas51a','coway_bas50a','sk_bids17d','coway_mcb02','coway_mcr01m','lg_mh21'];
 
 const TERM_LABEL = {'36':'3년(36개월)','48':'4년(48개월)','60':'5년(60개월)','72':'6년(72개월)','84':'7년(84개월)'};
 const MANAGE_LABEL = {self:'셀프관리', visit:'방문관리', visit6:'방문관리(6개월 주기)'};
@@ -663,11 +818,13 @@ function setChips(list){
 /* ── 첫 인사 ── */
 async function start(){
   await sleep(220);
-  bot('안녕하세요, <b>클로비카 가전렌탈 상담</b>입니다. 👋<br>정수기·공기청정기·비데·매트리스·안마의자까지, 2026년 12월 조건으로 맞춤 비교해 드려요. 얼음정수기 <b>3종</b>은 요금을 바로 계산해 드리고, 다른 품목은 상담으로 정확히 안내해 드립니다.');
+  bot('안녕하세요, <b>클로비카 가전렌탈 상담</b>입니다. 👋<br>정수기·공기청정기·비데·매트리스·안마의자까지, 2026년 12월 조건으로 맞춤 비교해 드려요. <b>얼음정수기·공기청정기·비데·안마의자</b>는 주력 3종의 요금을 바로 계산해 드리고, 매트리스·기타 가전은 상담으로 정확히 안내해 드립니다.');
   await typing(600);
   bot('품목을 고르시고 몇 가지만 답해 주시면 <b>월 렌탈료와 약정 총액</b>을 계산해 드리고, 제품 <b>디자인 사진</b>도 크게 보실 수 있어요.<br><small>위쪽 ▶ 버튼을 누르면 30초 음성 요약도 들으실 수 있어요.</small>');
   await typing(500);
   botCard(summaryCard());
+  await typing(420);
+  botCard(summary3Card());
   setTimeout(()=>{ chatEl.scrollTop = 0; }, 420);
   askProduct();
 }
@@ -675,7 +832,7 @@ async function start(){
 /* ── 0단계: 렌탈 품목(제품군) ── */
 async function askProduct(){
   await typing(520);
-  bot('어떤 <b>생활가전 렌탈</b>을 알아보시나요?<br><small>정수기는 12월 조건 3종을 바로 비교해 드리고, 그 밖의 품목은 조건에 맞춰 상담으로 정확히 안내해 드립니다.</small>');
+  bot('어떤 <b>생활가전 렌탈</b>을 알아보시나요?<br><small>정수기·공기청정기·비데·안마의자는 12월 조건 주력 3종을 요금까지 바로 비교해 드리고, 매트리스·기타 가전은 상담으로 안내해 드립니다.</small>');
   setChips(PRODUCTS.map(p=>[p.label, ()=>{ me(p.label); setProduct(p); }]));
 }
 
@@ -691,7 +848,7 @@ async function setProduct(p){
     askWater();
     return;
   }
-  bot(p.name + ' 렌탈로 볼게요. ' + (CAT_NOTES[p.key] || '') + '<br><small>모델별 요금은 확인된 값만 말씀드리려고, 여기서는 조건을 정리해 상담으로 연결해 드립니다.</small>');
+  bot(p.name + ' 렌탈로 볼게요. ' + (CAT_NOTES[p.key] || '') + '<br><small>' + (m3Of(p.key) ? '12월 조건 주력 3종의 월 렌탈료를 바로 계산해 드릴게요.' : '모델별 요금은 확인된 값만 말씀드리려고, 여기서는 조건을 정리해 상담으로 연결해 드립니다.') + '</small>');
   askBrandGeneric();
 }
 
@@ -769,11 +926,22 @@ async function brandFeedback(b){
 }
 
 /* ── 정수기 외 품목: 관심 브랜드 ── */
+/* 주력 3종이 있는 품목은 그 3종의 브랜드만 보여 줍니다. */
+function m3BrandList(){
+  const seen = {}, out = [];
+  (m3Of(state.productKey) || []).forEach(m=>{
+    if(seen[m.brandKey]) return;
+    seen[m.brandKey] = 1;
+    out.push({ key:m.brandKey, label:m.brand, form:m.brand });
+  });
+  out.push({ key:'unknown', label:'아직 못 정함', form:UNKNOWN_BRAND });
+  return out;
+}
 async function askBrandGeneric(){
   const cat = state.productKey || 'etc';
   await typing(500);
-  bot('<b>관심 있는 브랜드</b>가 있으세요?<br><small>고르신 브랜드를 기준으로 상담을 연결해 드리고, 아직 모르시면 조건에 맞춰 추천해 드립니다.</small>');
-  const list = BRAND_SETS[cat] || BRAND_SETS.etc;
+  bot('<b>관심 있는 브랜드</b>가 있으세요?<br><small>' + (m3Of(cat) ? '지금 비교해 드리는 3종의 브랜드입니다. 아직 모르시면 조건에 맞춰 추천해 드립니다.' : '고르신 브랜드를 기준으로 상담을 연결해 드리고, 아직 모르시면 조건에 맞춰 추천해 드립니다.') + '</small>');
+  const list = m3Of(cat) ? m3BrandList() : (BRAND_SETS[cat] || BRAND_SETS.etc);
   setChips(list.map(b=>[b.label, ()=>{
     me(b.label);
     state.brandKey = b.key; state.brandForm = b.form; state.brandLabel = b.label;
@@ -783,8 +951,12 @@ async function askBrandGeneric(){
 
 async function brandFeedbackGeneric(b){
   await typing(440);
+  const m3 = m3Of(state.productKey);
   if(b.key === 'unknown'){
     bot('그럼 조건에 맞춰 제가 골라 드릴게요. 몇 가지만 더 여쭤볼게요.');
+  } else if(m3 && m3.some(m=>m.brandKey === b.key)){
+    const mine = m3.filter(m=>m.brandKey === b.key).map(m=>m.name + ' (' + m.model + ')');
+    bot('<b>' + b.label + '</b> ' + mine.join(' · ') + ' 기준으로 요금을 계산해 드릴게요.<br><small>다른 브랜드 모델도 같은 표에서 함께 비교해 드립니다.</small>');
   } else {
     bot('<b>' + b.label + '</b> 제품으로 상담을 준비할게요. 지금 같은 브랜드를 쓰고 계시면 재계약보다 <b>다른 브랜드로 옮기는 쪽</b>에 지원이 붙는 경우가 많아, 그것도 함께 비교해 드립니다.');
   }
@@ -822,6 +994,30 @@ function summaryCard(){
     '<div class="ch"><span class="pill">12월 요약</span><b>얼음정수기 3종 · 5년 약정</b></div>' +
     '<div class="lst">' + lines + '</div>' +
     '<div class="why">셀프관리가 가능한 쿠쿠·SK매직은 셀프 기준, LG전자는 방문관리 기준입니다. 모두 <b>첫 반년 안팎 반값</b> 프로모션이 붙은 금액이에요.<br>사진을 누르면 <b>제품 디자인을 크게</b> 볼 수 있어요.</div>' +
+    '</div>';
+}
+
+/* 공기청정기·비데·안마의자 주력 3종 요약 (5년 기준 최저 월 요금) */
+function summary3Card(){
+  const cats = [['air','공기청정기'],['bidet','비데'],['chair','안마의자']];
+  const rows = cats.map(([k,label])=>{
+    const models = MAIN3[k] || [];
+    const plans = [];
+    models.forEach(m=>Object.keys(m.plans).forEach(mg=>{
+      const p = planOf(m, mg, '60');
+      if(p) plans.push(p);
+    }));
+    plans.sort((a,b)=>a.total-b.total);
+    const min = plans[0];
+    const thumbs = models.map(m=>'<img class="thumb xs" src="' + m.img + '" alt="' + m.brand + ' ' + m.name + ' 제품 사진" onclick="openPhoto(\'' + m.id + '\')" loading="lazy">').join('');
+    const brands = models.map(m=>m.brand).filter((b,i,a)=>a.indexOf(b)===i).join(' · ');
+    return '<div class="lrow' + (k==='air'?' best':'') + '"><div class="nm"><b>' + label + '</b><small>' + brands + '</small></div>' +
+      '<div class="amt"><div class="thumbrow">' + thumbs + '</div><b>' + won(min.now) + '~</b><small>5년 기준 최저</small></div></div>';
+  }).join('');
+  return '<div class="card">' +
+    '<div class="ch"><span class="pill">12월 주력 3종</span><b>공기청정기 · 비데 · 안마의자</b></div>' +
+    '<div class="lst">' + rows + '</div>' +
+    '<div class="why">브랜드별 주력 모델의 월 렌탈료를 실제 조건으로 계산해 드립니다. 사진을 누르면 크게 볼 수 있어요.</div>' +
     '</div>';
 }
 
@@ -1026,8 +1222,150 @@ async function finishNonIce(){
   ]);
 }
 
+/* ── 품목별 주력 3종 (공기청정기·비데·안마의자): 실제 요금으로 바로 계산 ── */
+function m3Of(key){ return MAIN3[key] || null; }
+function m3Cands(term, manage){
+  const out = [];
+  (m3Of(state.productKey) || []).forEach(m=>{
+    const keys = manage ? [manage] : Object.keys(m.plans);
+    keys.forEach(mg=>{
+      if(!m.plans[mg]) return;
+      const p = planOf(m, mg, term);
+      if(p) out.push(p);
+    });
+  });
+  return out.sort((a,b)=>a.total-b.total || a.now-b.now);
+}
+function m3Label(p){
+  const pl = p.m.plans[p.mg];
+  return (pl && pl.label) || MANAGE_LABEL[p.mg] || p.mg;
+}
+function m3PriceLine(p){
+  return p.promo
+    ? '첫 ' + p.pm + '개월 ' + won(p.promo) + ' → 이후 ' + won(p.reg)
+    : '프로모션 없이 ' + won(p.reg);
+}
+/* 1순위: 예산 안에서 고객이 고른 브랜드 → 코웨이(총액 차이 20% 이내) → 최저 총액, 지금 쓰는 브랜드는 제외 */
+function pickM3(all){
+  const fit = all.filter(c=>inBudget(c.now, state.budget));
+  let pool = fit.length ? fit : all;
+  const bk = state.brandKey;
+  if(bk && bk !== 'unknown'){
+    const mine = pool.filter(c=>c.m.brandKey === bk);
+    if(mine.length) pool = mine;
+  }
+  let best = pool[0];
+  const coway = pool.find(c=>c.m.brandKey === 'coway');
+  if((!bk || bk === 'unknown' || bk === 'coway') && coway && coway.total <= all[0].total * 1.2) best = coway;
+  if(state.currentBrand && best.m.brand === state.currentBrand){
+    const alt = all.find(c=>c.m.brand !== state.currentBrand);
+    if(alt) best = alt;
+  }
+  return best;
+}
+
+async function finishMain3(){
+  state.recommended = null;
+  const pName = state.productName || '생활가전';
+  let term = state.term || '60';
+  let termNote = '';
+  if(!m3Cands(term, state.manage).length){
+    term = '60';
+    termNote = '<div class="alt">고르신 약정은 이 3종에 없어서 <b>5년(60개월)</b> 기준으로 다시 계산했습니다.</div>';
+  }
+  let all = m3Cands(term, state.manage);
+  if(!all.length) all = m3Cands(term);
+  if(!all.length){ await finishGeneric(); return; }
+  const best = pickM3(all);
+  state.recommended = best;
+  const rest = all.filter(c=>c.m.id !== best.m.id).sort((a,b)=>a.total-b.total);
+  await typing(650);
+  bot('<b>' + pName + ' 주력 3종</b>을 ' + TERM_LABEL[term] + ' 기준으로 정리했습니다. <span style="white-space:nowrap">(월 렌탈료 VAT 포함 · 2026년 12월)</span>');
+  await typing(520);
+  botCard(m3Card(best, rest, term, termNote));
+  await typing(500);
+  bot('사진을 누르면 <b>제품 디자인을 크게</b> 볼 수 있어요. 3종 총액 비교표도 바로 보여 드릴까요?');
+  setChips([
+    ['3종 비교표 보기', ()=>{ me('3종 비교표 보기'); compare3(term); }],
+    ['제품 사진 크게 보기', ()=>{ me('제품 사진 보기'); openPhoto(best.m.id); }],
+    ['설치비·위약금 확인', ()=>{ me('설치비·위약금 확인'); contractFacts(); }],
+    ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
+  ]);
+}
+
+function m3Card(b, rest, term, termNote){
+  const m = b.m;
+  const second = rest[0];
+  const specLine = [m.coverage, m.size].filter(Boolean).join(' · ');
+  const notes = [];
+  if(m.promo) notes.push('<div class="alt">' + m.promo + '</div>');
+  if(m.extra) notes.push('<div class="alt">' + m.extra + '</div>');
+  if(state.budget && state.budget !== 'unknown' && !inBudget(b.now, state.budget)){
+    notes.push('<div class="alt">희망하신 <b>' + state.budget + '</b>보다 월 ' + won(b.now) + '은 조금 높습니다. 3종 비교표에서 낮은 금액도 함께 보세요.</div>');
+  }
+  if(state.currentBrand && state.currentBrand === m.brand){
+    notes.push('<div class="alt" style="border-left-color:#ffb340">지금 <b>' + m.brand + '</b>를 쓰고 계시면 같은 브랜드 재계약은 전환 지원이 없어요. 다른 브랜드로 옮길 때 혜택이 붙는 경우가 많아 2순위도 함께 봐 주세요.</div>');
+  } else if(state.currentBrand && state.currentBrand !== '기타'){
+    notes.push('<div class="alt">지금 <b>' + state.currentBrand + '</b>를 쓰고 계시면 <b>타사 전환 지원(위약금 보상·현금 지원)</b>이 붙는 경우가 있어 상담에서 함께 확인해 드립니다.</div>');
+  }
+  const brandPicked = (state.brandKey && state.brandKey !== 'unknown');
+  if(brandPicked && state.brandKey !== m.brandKey){
+    notes.push('<div class="alt">관심 브랜드로 고르신 <b>' + state.brandLabel + '</b> 모델도 비교표에 함께 있습니다.</div>');
+  }
+  return '<div class="card">' +
+    '<div class="ch"><span class="pill">1순위 추천</span><b>' + m.brand + ' ' + m.name + '</b><span class="model">' + m.model + '</span></div>' +
+    '<button class="shot" type="button" onclick="openPhoto(\'' + m.id + '\')" aria-label="' + m.brand + ' 제품 사진 크게 보기">' +
+      '<img src="' + m.img + '" alt="' + m.brand + ' ' + m.name + ' 제품 사진">' +
+      '<span class="zoom">사진 크게 보기</span>' +
+    '</button>' +
+    '<div class="pgrid">' +
+      '<div class="pbox"><span class="k">지금 월 렌탈료</span><b>' + won(b.now) + '</b><small>' + m3PriceLine(b) + '</small></div>' +
+      '<div class="pbox"><span class="k">' + b.months + '개월 총액</span><b>' + won(b.total) + '</b><small>' + m3Label(b) + '</small></div>' +
+    '</div>' +
+    '<ul class="feats">' + m.features.map(f=>'<li>' + f + '</li>').join('') + '</ul>' +
+    (specLine ? '<div class="why">' + specLine + '</div>' : '') +
+    (second ? '<div class="alt">2순위는 <b>' + second.m.brand + ' ' + second.m.name + '</b> — 월 ' + won(second.now) + ' · ' + term + '개월 총액 ' + won(second.total) + '</div>' : '') +
+    notes.join('') + (termNote || '') +
+    '</div>';
+}
+
+async function compare3(term, quiet){
+  term = term || (state.recommended && state.recommended.term) || state.term || '60';
+  let all = m3Cands(term);
+  if(!all.length){ term = '60'; all = m3Cands(term); }
+  if(!all.length) return;
+  if(!quiet){
+    await typing(500);
+    bot('<b>' + TERM_LABEL[term] + '</b> 기준 ' + (state.productName || '') + ' 3종 비교입니다. (VAT 포함 · 2026년 12월)');
+    await typing(400);
+  }
+  const best = all[0];
+  const rows = all.map(p=>{
+    return '<div class="lrow' + (p===best?' best':'') + '">' +
+      '<img class="thumb" src="' + p.m.img + '" alt="' + p.m.brand + ' 제품 사진" onclick="openPhoto(\'' + p.m.id + '\')" loading="lazy">' +
+      '<div class="nm"><b>' + p.m.brand + ' <span class="mono">' + p.m.model + '</span></b><small>' + m3Label(p) + ' · ' + m3PriceLine(p) + '</small></div>' +
+      '<div class="amt"><b>' + won(p.total) + '</b><small>' + term + '개월 총액</small></div></div>';
+  }).join('');
+  const specRows = all.filter((p,i,a)=>a.findIndex(q=>q.m.id===p.m.id)===i).map(p=>'<div class="lrow"><div class="nm"><b>' + p.m.brand + ' ' + p.m.name + '</b><small>' + [p.m.coverage, p.m.size].filter(Boolean).join(' · ') + '</small></div><div class="amt"><small>' + p.m.features.slice(0,2).join('<br>') + '</small></div></div>').join('');
+  botCard('<div class="card"><div class="ch"><b>' + TERM_LABEL[term] + ' 총액 비교</b><span class="model">' + (state.productName || '') + '</span></div>' +
+    '<div class="lst">' + rows + '</div>' +
+    '<div class="lst" style="margin-top:8px">' + specRows + '</div>' +
+    '<div class="why">썸네일을 누르면 <b>제품 사진</b>을 크게 볼 수 있어요. 제휴카드 할인은 브랜드·카드사·전월 실적에 따라 달라서 상담에서 맞춰 드립니다.</div></div>');
+  if(!quiet){
+    await typing(420);
+    const gap = all.length > 1 ? (all[all.length-1].total - all[0].total) : 0;
+    bot('가장 낮은 총액은 <b>' + all[0].m.brand + ' ' + all[0].m.name + '</b>이고, 가장 높은 조합과는 ' + won(gap) + ' 차이입니다.<br><small>약정·관리 방식이 브랜드마다 달라 3년·4년은 일부 모델만 됩니다.</small>');
+    setChips([
+      ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true],
+      ['설치비·위약금 확인', ()=>{ me('설치비·위약금 확인'); contractFacts(); }],
+      ['제품 사진 크게 보기', ()=>{ me('제품 사진 보기'); openPhoto(all[0].m.id); }]
+    ]);
+  }
+}
+
 /* ── 정수기 외 품목: 조건 요약 → 상담·자유 질문으로 연결 ── */
 async function finishGeneric(){
+  if(m3Of(state.productKey)){ await finishMain3(); return; }
   state.recommended = null;
   const pName = state.productName || (PRODUCTS.find(p=>p.key===state.productKey)||{}).name || '생활가전';
   const brandText = (state.brandKey && state.brandKey !== 'unknown')
@@ -1072,7 +1410,7 @@ async function cardDetail(){
   await typing(500);
   const b = state.recommended;
   const m = b ? b.m : null;
-  if(m){
+  if(m && m.card){
     const monthly = m.card.min;
     const over = monthly * b.months;
     bot('<b>' + m.brand + ' 제휴카드</b> 기준으로 보시면 —<br>' + m.card.detail +
@@ -1091,6 +1429,7 @@ async function cardDetail(){
 /* ── 답변: 비교표 ── */
 async function compareTable(){
   await typing(520);
+  if(!isWater() && m3Of(state.productKey)){ await compare3(); return; }
   if(!isWater()){
     bot('지금 보시는 <b>' + (state.productName || '생활가전') + '</b>' + josa(state.productName || '생활가전','은','는') + ' 모델별 요금이 확인된 값이 아니어서 표로 만들지 않았어요. 상담에서 브랜드별 모델과 요금을 <b>한 번에 비교한 표</b>로 보내 드리립니다.');
     setChips(defaultChips());
@@ -1284,6 +1623,58 @@ async function askLLM(text){
   }catch(e){ llmAvailable = false; return null; }
 }
 
+/* 주력 3종 품목(공기청정기·비데·안마의자) 전용 자유 질문 규칙
+   정수기 규칙(요금·치수·프로모션)이 다른 품목에 섞이지 않도록 따로 둡니다. */
+function m3TermAsk(t){
+  const rows = m3Cands(t);
+  if(!rows.length){
+    bot('이 3종에는 <b>' + TERM_LABEL[t] + '</b> 약정이 없습니다. 가능한 약정으로 다시 비교해 드릴게요.');
+    return compare3();
+  }
+  return compare3(t);
+}
+function m3FactsText(kind){
+  const cat = state.productKey;
+  if(kind === 'comp'){
+    if(cat === 'air') return '타사 보상은 <b>코웨이 · SK매직은 가능</b>, <b>LG전자는 12월 기준 5·6년 1년간 5,000원 할인</b>으로 확인됩니다. 지금 쓰는 브랜드와 약정이 남았다면 위약금 대납 조건을 상담에서 함께 확인해 드립니다.';
+    if(cat === 'bidet') return '비데 3종은 <b>타사 보상 조건이 확인된 값이 없어</b> 숫자로 말씀드리지 않았습니다. 지금 쓰는 비데 브랜드와 남은 약정을 알려 주시면 상담에서 보상 가능 여부부터 확인해 드립니다.';
+    return '안마의자는 <b>코웨이가 타사 보상 시 10% 할인</b>(바디프랜드·세라젬·코지마·휴테크 전신 안마의자 사용 시), <b>LG전자는 5·6년 1년간 5,000원 할인</b>으로 확인됩니다.';
+  }
+  if(kind === 'promo'){
+    if(cat === 'air') return '12월 조건은 — 코웨이는 3년 3개월·5년 6개월·6년 9개월·7년 12개월 <b>렌탈료 1만 원</b>, SK매직은 5·6·7년 <b>첫 6개월 반값</b>, LG전자는 타사보상 시 1년간 5,000원 할인입니다. 프로모션이 끝나면 정상가로 올라가니 <b>총액</b>으로 비교하셔야 해요.';
+    if(cat === 'bidet') return '12월 조건은 — 코웨이 더매너 비데 플러스는 3년 3개월·5년 6개월·6년 9개월·7년 12개월 <b>렌탈료 1만 원</b>입니다. 더매너 비데(BAS50-A)와 SK매직 BID-S17D는 단품 기준 프로모션이 확인되지 않아 정상가로 계산했습니다.';
+    return '안마의자는 코웨이 <b>타사 보상 시 10% 할인</b>, LG전자 <b>타사보상 시 5·6년 1년간 5,000원 할인</b>이 12월 조건입니다. 반값 프로모션은 확인되지 않았고, 모두 정상가 기준으로 계산했습니다.';
+  }
+  if(kind === 'size'){
+    const models = m3Of(cat) || [];
+    const lines = models.map(m=>'<b>' + m.brand + ' ' + m.model + '</b> — ' + ([m.coverage, m.size].filter(Boolean).join(' · ') || '규격은 상담에서 안내')).join('<br>');
+    return lines + (cat === 'chair' ? '<br><small>안마의자는 전개(리클라이닝) 시 여유 공간이 더 필요합니다. 설치 위치 실측 사진을 상담에 남겨 주시면 배치까지 확인해 드려요.</small>' : '<br><small>설치 여유 공간은 배관·전원 위치까지 봐야 하니 상담에서 실측으로 확인해 드립니다.</small>');
+  }
+  return '';
+}
+const M3_RULES = [
+  {re:/비교|표|한눈/, fn:()=>{ compare3(); return null; }},
+  {re:/사진|디자인|이미지|생김/, fn:()=>{ const m = state.recommended ? state.recommended.m : (m3Of(state.productKey)||[])[0]; if(m) openPhoto(m.id); return null; }},
+  {re:/타사|보상|기존\s*제품/, fn:()=> m3FactsText('comp')},
+  {re:/프로모|이벤트|반값|행사/, fn:()=> m3FactsText('promo')},
+  {re:/크기|사이즈|자리|폭|높이|공간|평형|설치\s*공간/, fn:()=> m3FactsText('size')},
+  {re:/카드|제휴|적립/, fn:()=> '제휴카드 할인은 브랜드·카드사·전월 실적(자동납부 조건)에 따라 달라서 확인된 값만 말씀드리려고 여기 숫자로 적지 않았습니다. 상담에서 <b>브랜드 제휴카드 기준 월 할인액</b>을 계산해 드립니다.'},
+  {re:/3년|36개월|삼년/, fn:()=> m3TermAsk('36')},
+  {re:/4년|48개월|사년/, fn:()=> m3TermAsk('48')},
+  {re:/5년|60개월|오년/, fn:()=> m3TermAsk('60')},
+  {re:/6년|72개월|육년/, fn:()=> m3TermAsk('72')},
+  {re:/7년|84개월|칠년/, fn:()=> m3TermAsk('84')},
+  {re:/설치비|철거|배송비|배송/, fn:()=> '설치비는 브랜드·지역·현장 조건(전원 위치, 배관, 타공, 엘리베이터 여부)에 따라 달라서 단정하지 않았습니다. 상담에서 <b>설치비·철거비 포함 여부를 계약서 기준으로</b> 확인해 드립니다.'},
+  {re:/위약금|해지|중도|반납/, fn:()=> '의무사용기간(약정 기간) 안에 해지하면 위약금이 생길 수 있고, 금액은 남은 기간과 브랜드 정책에 따라 다릅니다. 계약 전 <b>중도해지 위약금 조항</b>을 서면으로 확인하는 게 안전합니다.'},
+  {re:/소음|시끄|진동/, fn:()=> '소음 수치는 제조사 표기 기준으로 확인해 안내해 드릴게요. 여기서 임의로 숫자를 적지 않았습니다.'},
+  {re:/a\/s|as|수리|고장|서비스센터/i, fn:()=> '고장·수리는 각 브랜드 공식 서비스센터를 통해 진행되고, 렌탈 계약에 보통 포함됩니다. 출동 조건·유상 범위는 계약서 기준으로 확인해 드려요.'},
+  {re:/추천|뭐가|어떤\s*게|고민|골라/, fn:()=>{ if(state.recommended) return '지금 조건에서는 <b>' + state.recommended.m.brand + ' ' + state.recommended.m.name + '</b>이 1순위였어요. 조건을 바꾸시려면 말씀해 주세요 — 예: "방문관리로 바꿔서 5년으로"처럼요.'; askManage(); return null; }},
+  {re:/상담|신청|해피콜|연락|견적|사람/, fn:()=>{ openModal(); return null; }},
+  {re:/개인정보|정보\s*보호|동의/, fn:()=> '신청서에 남기시는 정보는 <b>상담 연락 목적</b>으로만 쓰고, 상담 종료 후 6개월 뒤 파기합니다. 필수 동의(수집·이용)만 하시면 접수되고, 제3자 제공·광고성 정보는 선택입니다. 채팅창에는 연락처를 적지 마세요.'},
+  {re:/안녕|하이|반가|hello/i, fn:()=> '안녕하세요! ' + (state.productName || '생활가전') + ' 3종을 비교 중이에요. 궁금한 점을 편하게 적어 주세요.'},
+  {re:/고마|감사|좋아|오케이|알겠/, fn:()=> '감사합니다 😊 필요하실 때 언제든 불러 주세요. 신청까지 하시려면 <b>무료 해피콜 신청</b> 버튼을 눌러 주세요.'}
+];
+
 async function handleText(text){
   const clean = text.trim();
   if(!clean) return;
@@ -1293,8 +1684,9 @@ async function handleText(text){
   // 1) 계산이 필요한 조건 변경
   const changed = detectChange(clean);
 
-  // 2) 규칙 매칭 (비동기 답변 포함)
-  for(const r of RULES){
+  // 2) 규칙 매칭 (비동기 답변 포함) — 주력 3종 품목은 전용 규칙을 씁니다
+  const ruleSet = m3Of(state.productKey) ? M3_RULES : RULES;
+  for(const r of ruleSet){
     if(r.re.test(clean)){
       const out = r.fn();
       if(out && typeof out.then === 'function'){
@@ -1333,6 +1725,14 @@ async function handleText(text){
 
 function defaultChips(){
   if(!isWater()){
+    if(m3Of(state.productKey)){
+      return [
+        ['3종 비교표 보기', ()=>{ me('3종 비교표 보기'); compare3(); }, true],
+        ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true],
+        ['설치비·위약금', ()=>{ me('설치비·위약금 확인'); contractFacts(); }],
+        ['상담 조건 다시 보기', ()=>{ me('상담 조건 다시 보기'); finishMain3(); }]
+      ];
+    }
     return [
       ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true],
       ['설치비·위약금', ()=>{ me('설치비·위약금 확인'); contractFacts(); }],
@@ -1501,7 +1901,7 @@ function buildPayload(){
   if(isWater() && state.water) payload[ENTRY.water] = [state.water];
   let brandList;
   if(state.brandKey && state.brandKey !== 'unknown' && state.brandForm && FORM_BRANDS.includes(state.brandForm)) brandList = [state.brandForm];
-  else if(!isWater()) brandList = [UNKNOWN_BRAND];
+  else if(!isWater()) brandList = (b && b.m && FORM_BRANDS.includes(b.m.brand)) ? [b.m.brand] : [UNKNOWN_BRAND];
   else if(state.nonIce) brandList = ['코웨이'];
   else if(b) brandList = [b.m.brand];
   else brandList = MODELS.map(m=>m.brand);
