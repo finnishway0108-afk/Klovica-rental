@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>클로비카 가전렌탈 상담 · 정수기·공기청정기·비데·안마의자 3종 요금 비교</title>
-<meta name="description" content="2026년 12월 기준 얼음정수기·공기청정기·비데·안마의자 주력 3종의 월 렌탈료와 약정 총액을 조건에 맞춰 바로 계산해 드립니다. 무료 해피콜 신청까지 한 번에.">
+<title>클로비카 가전렌탈 상담 · 코웨이 1순위 정수기·공기청정기·비데·안마의자 요금 비교</title>
+<meta name="description" content="2026년 12월 기준 코웨이를 1순위로 얼음정수기·공기청정기·비데·안마의자 주력 모델의 월 렌탈료와 약정 총액을 조건에 맞춰 바로 계산해 드립니다. 무료 해피콜 신청까지 한 번에.">
 <meta name="theme-color" content="#0d8a8c">
-<meta property="og:title" content="클로비카 가전렌탈 상담 · 정수기·공기청정기·비데·안마의자 3종 요금 비교">
+<meta property="og:title" content="클로비카 가전렌탈 상담 · 코웨이 1순위 요금 비교">
 <meta property="og:description" content="품목과 인원·관리 방식·약정 기간만 고르시면 월 렌탈료와 총액을 바로 계산해 드려요.">
 <meta property="og:image" content="assets/logo-512.png">
 <link rel="icon" href="assets/logo-192.png">
@@ -295,12 +295,12 @@
         <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
       </button>
       <div class="vinfo">
-        <b id="vTitle">30초로 듣는 12월 조건</b>
-        <span id="vSub">얼음정수기 3종 월 요금·총액·카드 할인</span>
+        <b id="vTitle">44초로 듣는 12월 조건</b>
+        <span id="vSub">코웨이 1순위 · 얼음정수기 4종 요금 비교</span>
       </div>
     </div>
     <div class="bar" id="bar" role="slider" aria-label="재생 위치" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
-    <div class="vtime"><span id="tCur">0:00</span><span id="tDur">0:33</span></div>
+    <div class="vtime"><span id="tCur">0:00</span><span id="tDur">0:44</span></div>
     <audio id="audio" src="voice-guide.mp3" preload="metadata"></audio>
   </section>
 
@@ -416,6 +416,22 @@
    ═══════════════════════════════════════════════════════ */
 const MODELS = [
   {
+    id:'coway', brand:'코웨이', brandKey:'coway', name:'아이콘 얼음정수기 맥스', model:'CHPI-7420N',
+    img:'assets/products/coway-chpi7420n.jpg',
+    size:'280×545×512㎜', features:['얼음·냉수·온수·정수','직수 · 대용량 · 맞춤출수','방문관리 전용','타사 보상 가능(약정가 10% 할인)'],
+    promo:'5년 6개월 반값 · 6년 9개월 · 7년 12개월 반값 (4개월 방문 기준)',
+    extra:'셀프관리는 없고 방문관리만 운영합니다. 2개월 주기로 바꾸면 월 3,000원 높아져요(5년 56,900원). 지금 다른 브랜드를 쓰시면 타사 보상으로 5년 48,510원까지 내려갑니다.',
+    plans:{
+      visit:{label:'방문관리 · 4개월 방문', terms:{
+        '36':{reg:57900, promo:28950, pm:6},
+        '60':{reg:53900, promo:26950, pm:6},
+        '72':{reg:50900, promo:25450, pm:9},
+        '84':{reg:48900, promo:24450, pm:12}}}
+    },
+    card:{min:8000, max:30000,
+      detail:'코웨이 제휴카드 — 신한 1.3만~3만 · 하나 1.3만~2.5만 · IBK 1.3만~2.3만 · 우리 ICON 1.3만~2.3만 · KB국민 코웨이Ⅱ 1.5만~2만 · NH올원 1만~3만 · 삼성 7천~1.3만 · 현대 8천~1.6만 · 롯데 8천~2.4만 (전월 실적 구간별·렌탈료 자동이체 필수)'}
+  },
+  {
     id:'cuckoo', brand:'쿠쿠', name:'제로100 슬림 플러스', model:'CP-AHS101H',
     img:'assets/products/cuckoo-cp-ahs101h.jpg',
     size:'230×480×460㎜', features:['얼음·냉수·온수·정수','살균 시스템','타사 보상 가능'],
@@ -474,6 +490,51 @@ const MODELS = [
     },
     card:{min:10000, max:30000,
       detail:'LG전자 제휴카드 — 신한 The구독케어 1.3만~3만 · 하나 1.3만~2만 · KB국민 1만(프로모 1.5만)/8만↑1.5만 · 롯데 1.3만(프로모 2만) · 우리 1만(프로모 1.6만) · 현대 8천~1.6만 · NH 1만'}
+  }
+];
+
+/* ── 코웨이 냉온정수기 2종 (2026년 12월 조건, 월 렌탈료 VAT 포함) ──
+   타사보상: 약정가 10% 할인 + 12개월간 2만원 추가할인 (예: 아이콘3 5년 셀프 1년차 9,610원 → 이후 29,610원) */
+const COWAY_COOL = [
+  {
+    id:'coway_icon3', brand:'코웨이', brandKey:'coway', name:'아이콘3 정수기', model:'CHP-7220N',
+    img:'assets/products/coway-chp7220n.jpg', size:'160×368×385㎜',
+    features:['냉수·온수·정수','UV 살균 · 나노트랩 필터','100℃ 초고온수','폭 16㎝ 초슬림'],
+    promo:'5년 첫 6개월 1만 원 · 6·7년 첫 12개월 1만 원 납부 · 타사보상 1년간 2만 원 추가할인',
+    extra:'일시불 1,310,000원(관리 없음) 선택 가능',
+    tsb:'5년 셀프 1년차 9,610원 → 2년차부터 29,610원',
+    plans:{
+      self:{label:'셀프관리 · 6개월 필터 발송', terms:{
+        '36':{reg:35900},
+        '60':{reg:32900, promo:10000, pm:6},
+        '72':{reg:30900, promo:10000, pm:12},
+        '84':{reg:28900, promo:10000, pm:12}}},
+      visit:{label:'방문관리 · 4개월 방문', terms:{
+        '36':{reg:38900},
+        '60':{reg:35900, promo:10000, pm:6},
+        '72':{reg:33900, promo:10000, pm:12},
+        '84':{reg:31900, promo:10000, pm:12}}}
+    }
+  },
+  {
+    id:'coway_icon2', brand:'코웨이', brandKey:'coway', name:'아이콘 정수기 2', model:'CHP-7211N_V2',
+    img:'assets/products/coway-chp7211n.png', size:'180×340×385㎜',
+    features:['냉수·온수·정수','UV 살균','5가지 색상','셀프·방문 모두 운영'],
+    promo:'5년 첫 6개월 1만 원 · 6·7년 첫 12개월 1만 원 납부 · 타사보상 1년간 2만 원 추가할인',
+    extra:'',
+    tsb:'5년 셀프 1년차 8,710원 → 2년차부터 28,710원',
+    plans:{
+      self:{label:'셀프관리 · 6개월 필터 발송', terms:{
+        '36':{reg:34900},
+        '60':{reg:31900, promo:10000, pm:6},
+        '72':{reg:29900, promo:10000, pm:12},
+        '84':{reg:27900, promo:10000, pm:12}}},
+      visit:{label:'방문관리 · 4개월 방문', terms:{
+        '36':{reg:37900},
+        '60':{reg:34900, promo:10000, pm:6},
+        '72':{reg:32900, promo:10000, pm:12},
+        '84':{reg:30900, promo:10000, pm:12}}}
+    }
   }
 ];
 
@@ -632,10 +693,10 @@ const WATER = {
 const WATER_SHORT = { cool:'냉온정수기', ice:'얼음냉온정수기', cold:'냉정수기', pure:'정수전용', unknown:'잘 모르겠음' };
 /* 구글 폼 '관심 브랜드' 선택지와 문자 그대로 일치 */
 const BRANDS = [
+  { key:'coway',   label:'코웨이',            form:'코웨이' },
   { key:'cuckoo',  label:'쿠쿠',              form:'쿠쿠' },
   { key:'sk',      label:'SK매직',            form:'SK매직' },
   { key:'lg',      label:'LG전자',            form:'LG전자' },
-  { key:'coway',   label:'코웨이',            form:'코웨이' },
   { key:'chungho', label:'청호나이스',        form:'청호나이스' },
   { key:'unknown', label:'아직 못 정함',      form:'아직 모르겠어요 (추천받고 싶어요)' }
 ];
@@ -714,9 +775,12 @@ const PHOTOS = {
   sk_bids17d:    { img:'assets/products/sk-bids17d.jpg',     title:'SK매직 풀스텐 살균 비데',             sub:'BID-S17D · 485×530×144㎜ · 방수 IPX6' },
   coway_mcb02:   { img:'assets/products/coway-mcb02.jpg',    title:'코웨이 BEREX 안마의자 마인 플러스',   sub:'MC-B02 · 5년 약정 · 토탈케어/스페셜체인지' },
   coway_mcr01m:  { img:'assets/products/coway-mcr01m.jpg',   title:'코웨이 BEREX 트리플체어 (바퀴형)',    sub:'MC-R01M · 5년 약정 · 바퀴형' },
-  lg_mh21:       { img:'assets/products/lg-mh21.jpg',        title:'LG 힐링미 안마의자 아르테',           sub:'MH21 · 753×1,127×1,007㎜ · 3D 안마' }
+  lg_mh21:       { img:'assets/products/lg-mh21.jpg',        title:'LG 힐링미 안마의자 아르테',           sub:'MH21 · 753×1,127×1,007㎜ · 3D 안마' },
+  coway:         { img:'assets/products/coway-chpi7420n.jpg', title:'코웨이 아이콘 얼음정수기 맥스',       sub:'CHPI-7420N · 280×545×512㎜ · 얼음냉온정' },
+  coway_icon3:   { img:'assets/products/coway-chp7220n.jpg',  title:'코웨이 아이콘3 정수기',               sub:'CHP-7220N · 160×368×385㎜ · 초슬림 냉온정' },
+  coway_icon2:   { img:'assets/products/coway-chp7211n.png',  title:'코웨이 아이콘 정수기 2',              sub:'CHP-7211N_V2 · 180×340×385㎜ · 냉온정' }
 };
-const PHOTO_ORDER = ['cuckoo','sk','lg','coway_ice','coway2',
+const PHOTO_ORDER = ['coway','cuckoo','sk','lg','coway_ice','coway2','coway_icon3','coway_icon2',
   'coway_ap3024h','lg_as305dwwam','sk_acl25c1a','coway_bas51a','coway_bas50a','sk_bids17d','coway_mcb02','coway_mcr01m','lg_mh21'];
 
 const TERM_LABEL = {'36':'3년(36개월)','48':'4년(48개월)','60':'5년(60개월)','72':'6년(72개월)','84':'7년(84개월)'};
@@ -853,9 +917,9 @@ function setChips(list){
 /* ── 첫 인사 ── */
 async function start(){
   await sleep(220);
-  bot('안녕하세요, <b>클로비카 가전렌탈 상담</b>입니다. 👋<br>정수기·공기청정기·비데·매트리스·안마의자까지, 2026년 12월 조건으로 맞춤 비교해 드려요. <b>얼음정수기·공기청정기·비데·안마의자</b>는 주력 3종의 요금을 바로 계산해 드리고, 매트리스·기타 가전은 상담으로 정확히 안내해 드립니다.');
+  bot('안녕하세요, <b>클로비카 가전렌탈 상담</b>입니다. 👋<br>정수기·공기청정기·비데·매트리스·안마의자까지, 2026년 12월 조건으로 맞춤 비교해 드려요. <b>얼음정수기(코웨이 1순위)·공기청정기·비데·안마의자</b>는 주력 모델의 요금을 바로 계산해 드리고, 매트리스·기타 가전은 상담으로 정확히 안내해 드립니다.');
   await typing(600);
-  bot('품목을 고르시고 몇 가지만 답해 주시면 <b>월 렌탈료와 약정 총액</b>을 계산해 드리고, 제품 <b>디자인 사진</b>도 크게 보실 수 있어요.<br><small>위쪽 ▶ 버튼을 누르면 30초 음성 요약도 들으실 수 있어요.</small>');
+  bot('품목을 고르시고 몇 가지만 답해 주시면 <b>월 렌탈료와 약정 총액</b>을 계산해 드리고, 제품 <b>디자인 사진</b>도 크게 보실 수 있어요.<br><small>위쪽 ▶ 버튼을 누르면 44초 음성 요약도 들으실 수 있어요.</small>');
   await typing(500);
   botCard(summaryCard());
   await typing(420);
@@ -916,9 +980,9 @@ async function setWater(kind){
   }
   state.nonIce = true;
   await typing(560);
-  bot('그 조건이면 제가 요금을 계산해 드리는 3종(SK매직·LG전자·쿠쿠)은 <b>모두 얼음이 기본으로 붙는 모델</b>이라 딱 맞지 않아요. ' + WATER_SHORT[kind] + '는 <b>코웨이</b> 라인업이 가장 넓어서, 코웨이를 1순위로 보고 비교해 드리는 게 맞습니다.');
+  bot('그 조건이면 얼음정수기 4종(코웨이·쿠쿠·SK매직·LG전자)은 <b>얼음이 붙은 모델</b>이라 딱 맞지 않아요. ' + WATER_SHORT[kind] + '는 <b>코웨이</b> 라인업이 가장 넓어서, 코웨이 아이콘3·아이콘 정수기 2 요금을 1순위로 계산해 드립니다.');
   await typing(520);
-  bot('코웨이 모델별 요금은 확인되지 않은 값을 적지 않고 상담에서 확정해 드릴게요. 몇 가지만 더 여쭤보고, 그 조건 그대로 접수해 놓으면 코웨이 1순위로 연락드립니다.');
+  bot('코웨이 아이콘3·아이콘 정수기 2는 <b>12월 월 요금을 바로 계산</b>해 드릴 수 있어요. 몇 가지만 더 여쭤볼게요.');
   askBrand();
 }
 
@@ -941,15 +1005,15 @@ async function askBrand(){
 async function brandFeedback(b){
   await typing(480);
   if(b.key === 'unknown'){
-    bot('그럼 제가 조건 보고 골라 드릴게요. ' + (state.nonIce ? '지금은 <b>코웨이를 1순위</b>로 보고 있습니다.' : '얼음정수기 3종 요금을 바로 비교해 드릴게요.'));
+    bot('그럼 제가 조건 보고 골라 드릴게요. ' + (state.nonIce ? '지금은 <b>코웨이를 1순위</b>로 보고 있습니다.' : '얼음정수기 4종 요금을 바로 비교해 드릴게요.'));
   } else if(b.key === 'cuckoo'){
-    bot('<b>쿠쿠 CP-AHS101H</b>는 지금 세 제품 중 <b>총액이 가장 낙게 나오는 편</b>이에요. 3년 방문관리 월 26,950원(6개월 반값) → 이후 53,900원, 타사 보상도 가능합니다.');
+    bot('<b>쿠쿠 CP-AHS101H</b>는 셀프관리 기준으로 <b>총액이 가장 낮게 나오는 편</b>이에요. 3년 방문관리 월 26,950원(6개월 반값) → 이후 53,900원, 타사 보상도 가능합니다.');
   } else if(b.key === 'sk'){
     bot('<b>SK매직 WPU-IAC506S</b>는 아이스룸 살균과 스테인리스 직수관이 강점이에요. 5년 셀프 월 26,450원(6개월 반값) → 이후 52,900원, 타사 보상 가능합니다.');
   } else if(b.key === 'lg'){
     bot('<b>LG전자 WD722R</b>은 풀터치 디스플레이 모델로, <b>방문관리만</b> 고를 수 있고(4·5·6년) 셀프관리는 없어요. 타사 보상은 어려운 모델입니다.');
   } else if(b.key === 'coway'){
-    bot('<b>코웨이</b>는 라인업이 넓어서 고르신 기능·약정에 맞는 모델을 상담에서 정확히 안내해 드리는 게 맞아요. 코웨이를 1순위로 접수해 드리겠습니다.');
+    bot('<b>코웨이</b>를 1순위로 볼게요. 고르신 기능·약정에 맞춰 아이콘3·아이콘 정수기 2 요금을 바로 계산해 드립니다.');
   } else {
     bot('<b>청호나이스</b>도 함께 볼 수 있어요. 모델별 요금은 확인된 값만 말씀드리려고 상담에서 확정해 드리고, 청호나이스를 1순위로 접수해 드리겠습니다.');
   }
@@ -1017,7 +1081,7 @@ function summaryCard(){
   const rows = MODELS.map(m=>{
     const mg = m.plans.self ? 'self' : 'visit';
     return {m, mg, p: planOf(m, mg, '60')};
-  }).filter(r=>r.p).sort((a,b)=>a.p.total-b.p.total);
+  }).filter(r=>r.p).sort((a,b)=>(b.m.brandKey==='coway'?1:0)-(a.m.brandKey==='coway'?1:0) || a.p.total-b.p.total);
   const lines = rows.map((r,i)=>{
     return '<div class="lrow' + (i===0?' best':'') + '">' +
       '<img class="thumb" src="' + r.m.img + '" alt="' + r.m.brand + ' ' + r.m.name + ' 제품 사진" ' +
@@ -1026,9 +1090,9 @@ function summaryCard(){
       '<div class="amt"><b>' + won(r.p.now) + '</b><small>60개월 ' + won(r.p.total) + '</small></div></div>';
   }).join('');
   return '<div class="card">' +
-    '<div class="ch"><span class="pill">12월 요약</span><b>얼음정수기 3종 · 5년 약정</b></div>' +
+    '<div class="ch"><span class="pill">12월 요약</span><b>얼음정수기 4종 · 5년 약정</b></div>' +
     '<div class="lst">' + lines + '</div>' +
-    '<div class="why">셀프관리가 가능한 쿠쿠·SK매직은 셀프 기준, LG전자는 방문관리 기준입니다. 모두 <b>첫 반년 안팎 반값</b> 프로모션이 붙은 금액이에요.<br>사진을 누르면 <b>제품 디자인을 크게</b> 볼 수 있어요.</div>' +
+    '<div class="why">맨 위 <b>코웨이</b>를 1순위로 놓았습니다 — 코웨이는 방문관리, 쿠쿠·SK매직은 셀프관리, LG전자는 방문관리 기준입니다. 모두 <b>첫 반년 안팎 반값</b> 프로모션이 붙은 금액이에요.<br>사진을 누르면 <b>제품 디자인을 크게</b> 볼 수 있어요.</div>' +
     '</div>';
 }
 
@@ -1126,12 +1190,18 @@ function recommend(){
   }
   let pool = cands;
   const bk = state.brandKey;
-  if(bk && bk !== 'unknown' && bk !== 'coway' && bk !== 'chungho'){
-    const own = cands.filter(c=>c.m.id === bk);
+  if(bk && bk !== 'unknown' && bk !== 'chungho'){
+    const own = cands.filter(c=>c.m.id === bk || (c.m.brandKey && c.m.brandKey === bk));
     if(own.length) pool = own;   // 고객이 고른 브랜드 중심으로
   }
   const fit = pool.filter(c=>inBudget(c.now, state.budget));
-  const best = (fit.length ? fit : pool)[0];
+  let best = (fit.length ? fit : pool)[0];
+  /* 코웨이 1순위 제안: 브랜드를 정하지 않았거나 코웨이를 고른 경우 코웨이를 맨 앞에 */
+  if(!bk || bk === 'unknown' || bk === 'coway'){
+    const pick = fit.length ? fit : pool;
+    const cow = pick.find(c=>c.m.brandKey === 'coway') || cands.find(c=>c.m.brandKey === 'coway');
+    if(cow) best = cow;
+  }
   const second = cands.find(c=>c !== best);
   return {best, second, all:cands, term:best.term};
 }
@@ -1147,7 +1217,7 @@ function recoText(r){
   const isCheapest = cheapest && cheapest.m.id === m.id && cheapest.mg === b.mg;
   if(state.manage) why.push(MANAGE_LABEL[b.mg] + '를 고르셨고');
   else why.push('관리 방식을 함께 비교했을 때');
-  why.push(TERM_LABEL[b.term] + ' 약정에서 ' + (isCheapest ? '<b>세 제품 중 총액이 가장 낮습니다</b>' : '총액은 <b>' + won(b.total) + '</b>입니다'));
+  why.push(TERM_LABEL[b.term] + ' 약정에서 ' + (isCheapest ? '<b>네 제품 중 총액이 가장 낮습니다</b>' : '총액은 <b>' + won(b.total) + '</b>입니다'));
   if(r.second){
     const diff = r.second.total - b.total;
     why.push(diff > 0
@@ -1156,7 +1226,7 @@ function recoText(r){
   }
   const budgetOk = inBudget(b.now, state.budget);
   const many = (state.people === '6~20명') || /사무실|매장|병원/.test(state.place || '');
-  const noteMany = many ? '<div class="alt">여러 분이 쓰시는 곳이면 <b>대용량(16L급) 모델</b>이 더 맞을 수 있어요. 여기 3종은 가정용 기준이라, 상담에서 업소용도 같이 비교해 드립니다.</div>' : '';
+  const noteMany = many ? '<div class="alt">여러 분이 쓰시는 곳이면 <b>대용량(16L급) 모델</b>이 더 맞을 수 있어요. 여기 4종은 가정용 기준이라, 상담에서 업소용도 같이 비교해 드립니다.</div>' : '';
   const brandPicked = (state.brandKey && state.brandKey !== 'unknown');
   const noteBrand = brandPicked
     ? '<div class="alt">관심 브랜드로 고르신 <b>' + state.brandForm + '</b> 기준으로 골랐습니다. 같은 조건에서 가장 저렴한 브랜드는 ' + (r.all[0] ? '<b>' + r.all[0].m.brand + '</b>' : '-') + '입니다.</div>'
@@ -1164,6 +1234,8 @@ function recoText(r){
   const sameBrand = state.currentBrand && state.currentBrand === m.brand
     ? '<div class="alt" style="border-left-color:#ffb340">지금 <b>' + m.brand + '</b>를 쓰고 계시면 같은 브랜드로 다시 계약하는 건 <b>전환 지원(타사 보상·위약금 대납·현금 지원)이 나오지 않아요</b>. 타사로 옮기실 때 혜택이 붙는 경우가 많으니, 2순위 대안도 함께 보시는 걸 추천드립니다.</div>'
     : '';
+  const noteCowaySelf = (state.manage === 'self')
+    ? '<div class="alt">코웨이 <b>얼음</b>정수기는 방문관리 전용이라 셀프관리 비교에서는 뺐습니다. 셀프로 보시려면 코웨이 아이콘3(냉온정) 5년 셀프 월 ' + won(planOf(COWAY_COOL[0], 'self', '60').now) + '원도 있습니다.</div>' : '';
   const noteBudget = (state.budget && state.budget!=='unknown' && !budgetOk)
     ? '<div class="alt">희망하신 ' + state.budget + ' 구간보다 월 ' + won(b.now) + '은 조금 높습니다. 예산을 먼저 보신다면 3년 약정 쿠쿠 방문관리(월 26,950원)도 함께 확인해 보세요.</div>' : '';
 
@@ -1181,6 +1253,7 @@ function recoText(r){
     '<div class="why">' + why.join(', ') + '.<br>' + MANAGE_LABEL[b.mg] + ' 기준 · ' + m.size + '</div>' +
     (r.second ? '<div class="alt">2순위는 <b>' + r.second.m.brand + ' ' + r.second.m.name + '</b> — 월 ' + won(r.second.now) + ' · 총액 ' + won(r.second.total) + '</div>' : '') +
     noteBudget +
+    noteCowaySelf +
     noteMany +
     noteBrand +
     sameBrand +
@@ -1190,7 +1263,7 @@ function recoText(r){
 
 async function finish(){
   if(!isWater()){ await finishGeneric(); return; }
-  const noDataBrand = state.brandKey === 'coway' || state.brandKey === 'chungho';
+  const noDataBrand = state.brandKey === 'chungho';
   if(state.nonIce || noDataBrand){ await finishNonIce(); return; }
   await typing(700);
   const r = recommend();
@@ -1211,7 +1284,7 @@ async function finish(){
   });
   setChips([
     ['제휴카드 할인 자세히', ()=>{ me('제휴카드 할인 자세히'); cardDetail(); }],
-    ['3종 비교표 보기', ()=>{ me('3종 비교표 보기'); compareTable(); }],
+    ['얼음정수기 4종 비교표', ()=>{ me('4종 비교표 보기'); compareTable(); }],
     ['설치비·위약금 확인', ()=>{ me('설치비·위약금 확인'); contractFacts(); }],
     ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
   ]);
@@ -1222,8 +1295,23 @@ async function finishNonIce(){
   state.recommended = null;
   const brandName = (state.brandKey && state.brandKey !== 'unknown') ? state.brandForm : '코웨이';
   const w = WATER_SHORT[state.waterKind] || '정수기';
+  const isCoway = brandName === '코웨이';
+  const wantMg = (state.manage && state.manage !== 'visit6') ? state.manage : 'self';
+  let term = state.term || '60';
+  let termNote = '';
+  if(isCoway && !COWAY_COOL.some(m=>m.plans[wantMg] && m.plans[wantMg].terms[term])){
+    term = '60';
+    termNote = '<div class="alt">고르신 약정은 코웨이 냉온정수기 2종에 없어서 <b>5년(60개월)</b> 기준으로 계산했습니다.</div>';
+  }
+  const cwPlan = isCoway ? COWAY_COOL.map(m=>{
+    const mg = m.plans[wantMg] ? wantMg : 'self';
+    return planOf(m, mg, term);
+  }).filter(Boolean) : [];
+  const mgLabel = cwPlan.length ? MANAGE_LABEL[cwPlan[0].mg] : MANAGE_LABEL[wantMg];
   await typing(650);
-  bot('조건 정리됐습니다. 이 조건이면 <b>' + brandName + '를 1순위</b>로 보고 상담을 연결해 드리는 게 가장 빠릅니다.');
+  bot(isCoway
+    ? '조건 확인했습니다. <b>코웨이 정수기</b> 12월 요금을 ' + TERM_LABEL[term] + ' · ' + mgLabel + ' 기준으로 바로 계산해 드렸어요 👇'
+    : '조건 정리됐습니다. 이 조건이면 <b>' + brandName + '를 1순위</b>로 보고 상담을 연결해 드리는 게 가장 빠릅니다.');
   await typing(550);
   const rows = [
     ['원하는 물 기능', w],
@@ -1231,28 +1319,40 @@ async function finishNonIce(){
     ['사용 장소', (state.place || '-').replace(' (집)','')],
     ['함께쓰는 인원', state.people || '-'],
     ['관리 방식', state.manage ? MANAGE_LABEL[state.manage] : '상담으로 비교'],
-    ['약정 기간', state.term ? TERM_LABEL[state.term] : '상담 후 결정'],
+    ['약정 기간', state.term ? TERM_LABEL[term] : '상담 후 결정'],
     ['희망 예산', (state.budget && state.budget !== 'unknown') ? state.budget : '상담으로 추천']
   ].map(([k,v])=>'<div class="lrow"><div class="nm"><b>' + k + '</b></div><div class="amt"><b style="font-size:13px">' + v + '</b></div></div>').join('');
+  const priceHtml = cwPlan.length ? '<div class="lst">' + cwPlan.map(p=>{
+      const monthLine = p.promo ? '월 ' + won(p.promo) + ' → ' + won(p.reg) + ' (' + p.pm + '개월)' : '월 ' + won(p.reg);
+      return '<div class="lrow">' +
+        '<img class="thumb" src="' + p.m.img + '" alt="' + p.m.name + ' 제품 사진" onclick="openPhoto(\'' + p.m.id + '\')" loading="lazy">' +
+        '<div class="nm"><b>' + p.m.name + ' <span class="mono">' + p.m.model + '</span></b><small>' + MANAGE_LABEL[p.mg] + ' · ' + monthLine + '</small></div>' +
+        '<div class="amt"><b>' + won(p.now) + '</b><small>' + p.months + '개월 ' + won(p.total) + '</small></div></div>';
+    }).join('') + '</div>' : '';
   const card = '<div class="card">' +
     '<div class="ch"><span class="pill">1순위 브랜드</span><b>' + brandName + '</b><span class="model">' + w + '</span></div>' +
-    (brandName === '코웨이' ?
+    (isCoway ?
       '<div class="shotrow">' +
-        '<button class="shot" type="button" onclick="openPhoto(\'coway_ice\')" aria-label="코웨이 아이콘 얼음정수기 사진 크게 보기"><img src="' + PHOTOS.coway_ice.img + '" alt="코웨이 아이콘 얼음정수기"><span class="zoom">크게 보기</span></button>' +
-        '<button class="shot" type="button" onclick="openPhoto(\'coway2\')" aria-label="코웨이 아이콘 정수기 2 사진 크게 보기"><img src="' + PHOTOS.coway2.img + '" alt="코웨이 아이콘 정수기 2"><span class="zoom">크게 보기</span></button>' +
-      '</div><span class="shotcap">코웨이 아이콘 얼음정수기 · 아이콘 정수기 2 디자인 (탭하면 크게)</span>' : '') +
+        '<button class="shot" type="button" onclick="openPhoto(\'coway_icon3\')" aria-label="코웨이 아이콘3 정수기 사진 크게 보기"><img src="' + PHOTOS.coway_icon3.img + '" alt="코웨이 아이콘3 정수기"><span class="zoom">크게 보기</span></button>' +
+        '<button class="shot" type="button" onclick="openPhoto(\'coway_icon2\')" aria-label="코웨이 아이콘 정수기 2 사진 크게 보기"><img src="' + PHOTOS.coway_icon2.img + '" alt="코웨이 아이콘 정수기 2"><span class="zoom">크게 보기</span></button>' +
+      '</div><span class="shotcap">코웨이 아이콘3 · 아이콘 정수기 2 디자인 (탭하면 크게)</span>' : '') +
+    priceHtml +
     '<div class="lst">' + rows + '</div>' +
-    '<div class="why">' + (brandName === '코웨이' ? '코웨이는 ' + w + ' 라인업이 가장 넓습니다.' : brandName + '은 ' + w + ' 모델을 상담에서 맞춰 드립니다.') + ' 모델별 월 요금·반값 프로모션은 확인된 값만 말씀드리려고 여기 적지 않았고, <b>상담에서 정확히 안내</b>해 드려요. 설치비·의무사용기간·해지 조건도 계약 전에 서면으로 확인해 드립니다.</div>' +
+    '<div class="why">' + (isCoway
+      ? '<b>코웨이 아이콘3</b>을 1순위로 권해 드립니다 — 폭 16㎝ 초슬림에 100℃ 초고온수까지 나오고, 5년 셀프 기준 월 ' + won(planOf(COWAY_COOL[0],'self','60').now) + '(첫 6개월) → ' + won(planOf(COWAY_COOL[0],'self','60').reg) + '원입니다. 월 요금만 보시면 <b>아이콘 정수기 2</b>가 ' + won(planOf(COWAY_COOL[0],'self',term).reg - planOf(COWAY_COOL[1],'self',term).reg) + ' 더 낮은 실속형이에요. 위 금액은 첫 6~12개월 프로모션이 끝난 뒤 정상가로 올라가는 구조이고, 지금 다른 브랜드를 쓰고 계시면 타사 보상으로 1년차에 2만 원이 더 빠집니다. 제휴카드(신한·IBK·하나·우리·KB·NH·삼성·현대·롯데)를 렌탈료 자동이체로 쓰면 전월 실적에 따라 월 7천~3만 원이 청구 할인돼요.'
+      : brandName + '은 ' + w + ' 모델을 상담에서 맞춰 드립니다. 모델별 월 요금은 확인된 값만 말씀드리려고 여기 적지 않았고, <b>상담에서 정확히 안내</b>해 드려요.') +
+    ' 설치비·의무사용기간·해지 조건도 계약 전에 서면으로 확인해 드립니다.</div>' +
+    termNote +
     (state.currentBrand && state.currentBrand === brandName
       ? '<div class="alt" style="border-left-color:#ffb340">지금 <b>' + brandName + '</b>를 쓰고 계시면 같은 브랜드 재계약은 전환 지원(타사 보상·위약금 대납·현금 지원)이 없어요. 다른 브랜드로 옮기실 때 혜택이 붙는 경우가 많으니 상담에서 함께 비교해 보시길 권합니다.</div>'
       : '') +
     '</div>';
   botCard(card);
   await typing(520);
-  bot('아래 <b>무료 해피콜 신청</b>을 누르시면 지금까지 고른 조건이 그대로 접수됩니다. ' + brandName + ' 1순위로 연락드리고, 원하시면 얼음정수기 3종 요금 비교도 같이 보여 드릴게요.');
+  bot('아래 <b>무료 해피콜 신청</b>을 누르시면 지금까지 고른 조건이 그대로 접수됩니다. ' + brandName + ' 1순위로 연락드리고, 얼음까지 원하시면 <b>코웨이 아이콘 얼음정수기 맥스</b> 요금(5년 방문 월 26,950원부터)도 같이 계산해 드릴게요.');
   setChips([
     ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true],
-    ['얼음정수기 3종도 비교', ()=>{ me('얼음정수기 3종 비교'); state.nonIce=false; state.water=WATER.ice; state.waterKind='ice'; startFlow(); }],
+    ['코웨이 얼음정수기 요금도 보기', ()=>{ me('얼음정수기 비교'); state.nonIce=false; state.water=WATER.ice; state.waterKind='ice'; startFlow(); }],
     ['설치비·위약금 확인', ()=>{ me('설치비·위약금 확인'); contractFacts(); }]
   ]);
 }
@@ -1456,7 +1556,7 @@ async function cardDetail(){
     bot('카드 할인은 브랜드마다 제휴 카드가 달라요. 위에서 추천을 먼저 받으시면 그 브랜드 기준으로 계산해 드릴게요.');
   }
   setChips([
-    ['3종 비교표 보기', ()=>{ me('3종 비교표 보기'); compareTable(); }],
+    ['얼음정수기 4종 비교표', ()=>{ me('4종 비교표 보기'); compareTable(); }],
     ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
   ]);
 }
@@ -1471,13 +1571,13 @@ async function compareTable(){
     return;
   }
   const term = (state.recommended && state.recommended.term) || state.term || '60';
-  bot('<b>' + TERM_LABEL[term] + '</b> 기준 3종 비교입니다. (VAT 포함, 2026년 12월)');
+  bot('<b>' + TERM_LABEL[term] + '</b> 기준 얼음정수기 4종 비교입니다. (VAT 포함, 2026년 12월 · 코웨이 1순위)');
   await typing(400);
   botCard(compareTableHtml(term));
   const rowsAll = collect(term);
   const gap = rowsAll.length > 1 ? (rowsAll[1].total - rowsAll[0].total) : 0;
   await typing(450);
-  bot('가장 낮은 조합은 <b>' + rowsAll[0].m.brand + ' ' + MANAGE_LABEL[rowsAll[0].mg] + '</b>이고, 2순위와는 총액 ' + won(gap) + ' 차이입니다.<br><small>3년은 쿠쿠·SK매직, 4년은 LG전자만 가능합니다.</small>');
+  bot('가장 낮은 조합은 <b>' + rowsAll[0].m.brand + ' ' + MANAGE_LABEL[rowsAll[0].mg] + '</b>이고, 2순위와는 총액 ' + won(gap) + ' 차이입니다.<br><small>3년은 코웨이·쿠쿠·SK매직, 4년은 LG전자만 가능합니다. 코웨이 얼음정수기는 방문관리 전용입니다.</small>');
   setChips([
     ['제휴카드 할인 자세히', ()=>{ me('제휴카드 할인 자세히'); cardDetail(); }],
     ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
@@ -1496,17 +1596,23 @@ function collect(term){
 
 function compareTableHtml(term){
   const rowsAll = collect(term);
-  const best = rowsAll[0];
-  const rows = rowsAll.map(p=>{
+  const best = rowsAll[0];                       // 실제 최저 총액
+  /* 코웨이 1순위: 코웨이 행을 맨 위에 두고, 최저 총액 행은 색으로만 구분 */
+  const ordered = rowsAll.filter(p=>p.m.brandKey === 'coway')
+    .concat(rowsAll.filter(p=>p.m.brandKey !== 'coway'));
+  const rows = ordered.map(p=>{
     const monthLine = p.promo
       ? '월 ' + won(p.promo) + ' → ' + won(p.reg) + ' (' + p.pm + '개월)'
       : '월 ' + won(p.reg);
+    const isCow = p.m.brandKey === 'coway';
+    const tag = isCow ? '<span class="pill" style="margin-right:4px">1순위</span>' : '';
     return '<div class="lrow' + (p===best?' best':'') + '">' +
       '<img class="thumb" src="' + p.m.img + '" alt="' + p.m.brand + ' 제품 사진" onclick="openPhoto(\'' + p.m.id + '\')" loading="lazy">' +
-      '<div class="nm"><b>' + p.m.brand + ' <span class="mono">' + p.m.model + '</span></b><small>' + MANAGE_LABEL[p.mg] + ' · ' + monthLine + '</small></div>' +
+      '<div class="nm">' + tag + '<b>' + p.m.brand + ' <span class="mono">' + p.m.model + '</span></b><small>' + MANAGE_LABEL[p.mg] + ' · ' + monthLine + '</small></div>' +
       '<div class="amt"><b>' + won(p.total) + '</b><small>' + term + '개월 총액</small></div></div>';
   }).join('');
-  return '<div class="card"><div class="ch"><b>' + TERM_LABEL[term] + ' 총액 비교</b></div><div class="lst">' + rows + '</div></div>';
+  return '<div class="card"><div class="ch"><b>' + TERM_LABEL[term] + ' 총액 비교</b></div><div class="lst">' + rows + '</div>' +
+    '<div class="why">맨 위 <b>코웨이</b>를 1순위로 놓았습니다. 초록 표시는 같은 조건에서 총액이 가장 낮은 조합이에요.</div></div>';
 }
 
 /* ── 답변: 설치비·위약금 ── */
@@ -1516,9 +1622,9 @@ async function contractFacts(){
   await typing(700);
   bot('<b>위약금</b>은 의무사용기간 안에 해지할 때 생깁니다. 금액은 남은 기간과 브랜드 정책에 따라 달라서, 계약 전에 <b>중도해지 위약금 조항</b>을 서면으로 확인하는 게 안전합니다.<br>지금 쓰는 제품이 있으면 그 위약금도 함께 확인해 드릴 수 있어요.');
   await typing(650);
-  bot('12월 기준 세 제품 모두 <b>의무사용기간 = 약정 기간</b>이고, 최소 3년 이상입니다. 반값 프로모션은 첫 6~15개월에만 붙으니, 그 뒤 월 요금이 정상가로 올라가는 점도 함께 보셔야 해요.');
+  bot('12월 기준 네 제품 모두 <b>의무사용기간 = 약정 기간</b>이고, 최소 3년 이상입니다. 반값 프로모션은 첫 6~15개월에만 붙으니, 그 뒤 월 요금이 정상가로 올라가는 점도 함께 보셔야 해요.');
   setChips([
-    ['3종 비교표 보기', ()=>{ me('3종 비교표 보기'); compareTable(); }],
+    ['얼음정수기 4종 비교표', ()=>{ me('4종 비교표 보기'); compareTable(); }],
     ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
   ]);
 }
@@ -1530,7 +1636,7 @@ const RULES = [
   {re:/(얼음).*(필요\s*없|안\s*필요|빼|없이)|얼음\s*없|냉온정만|정수만\s*원|얼음\s*말고/,
    fn:()=> switchToNonIce('cool')},
   {re:/일시불|한번에\s*(사|결제|구입)|구매/,
-   fn:()=> '쿠쿠 CP-AHS101H는 <b>일시불 2,850,000원</b>(관리 없음)으로도 가능합니다. 5년 셀프관리 총액(약 ' + won(planOf(MODELS[0],'self','60').total) + ')과 비교하면 일시불이 30만 원 정도 저렴하지만, 필터·수리 비용과 5년 뒤 교체를 직접 챙기셔야 해요. SK매직·LG전자는 일시불 조건이 확인되지 않았습니다.'},
+   fn:()=> '쿠쿠 CP-AHS101H는 <b>일시불 2,850,000원</b>(관리 없음)으로도 가능합니다. 5년 셀프관리 총액(약 ' + won(planOf(MODELS.find(m=>m.id==='cuckoo'),'self','60').total) + ')과 비교하면 일시불이 30만 원 정도 저렴하지만, 필터·수리 비용과 5년 뒤 교체를 직접 챙기셔야 해요. 코웨이 아이콘3은 일시불 1,310,000원이고, SK매직·LG전자·코웨이 얼음정수기는 일시불 조건이 확인되지 않았습니다.'},
   {re:/설치비|철거|배송비|배송/,
    fn:()=> '설치비는 브랜드·지역·현장 조건(직수 배관, 전원, 타공)에 따라 달라서 단정하지 않았어요. 상담에서 <b>설치비·철거비 포함 여부를 계약서 기준으로</b> 확인해 드립니다. 바로 연결해 드릴까요?'},
   {re:/위약금|해지|중도|반납/,
@@ -1544,21 +1650,21 @@ const RULES = [
   {re:/5년|60개월|오년/, fn:()=> termAnswer('60')},
   {re:/6년|72개월|육년/, fn:()=> termAnswer('72')},
   {re:/7년|84개월|칠년/, fn:()=> termAnswer('84')},
-  {re:/셀프|직접\s*(갈|교체)|필터/, fn:()=> '셀프관리는 필터를 택배로 받아 직접 교체하고, 방문관리는 매니저가 주기적으로 방문합니다. 셀프가 보통 월 3천~5천 원 저렴하지만, 교체 시기를 직접 챙기셔야 해요. 쿠쿠·SK매직은 셀프가 있고 <b>LG전자는 방문관리만</b> 가능합니다.'},
+  {re:/셀프|직접\s*(갈|교체)|필터/, fn:()=> '셀프관리는 필터를 택배로 받아 직접 교체하고, 방문관리는 매니저가 주기적으로 방문합니다. 셀프가 보통 월 3천~5천 원 저렴하지만, 교체 시기를 직접 챙기셔야 해요. 쿠쿠·SK매직은 셀프가 있고 <b>코웨이 얼음정수기와 LG전자는 방문관리만</b> 가능합니다(코웨이 아이콘3·아이콘 정수기 2는 셀프 가능).'},
   {re:/방문|매니저|관리\s*주기/, fn:()=> '방문 주기는 4개월(또는 6개월) 기준이고, 브랜드별로 필터 교체·살균·세척 범위가 조금씩 다릅니다. LG전자는 4개월/6개월 중 고를 수 있어요.'},
   {re:/크기|사이즈|자리|폭|높이|공간|설치\s*공간/,
-   fn:()=> '세 제품 모두 세로형이에요 — 쿠쿠 230×480×460㎜, LG 240×465×497㎜, SK매직 240×505×492㎜. 폭은 쿠쿠가 가장 좁고, 깊이는 LG가 가장 얕습니다. 다만 <b>설치 여유 공간은 배관·전원 위치까지 봐야</b> 하니 실측 사진을 상담 때 보여 주시면 정확합니다.'},
+   fn:()=> '네 제품 모두 세로형이에요 — 코웨이 280×545×512㎜, 쿠쿠 230×480×460㎜, LG 240×465×497㎜, SK매직 240×505×492㎜. 폭은 쿠쿠가 가장 좁고, 깊이는 LG가 가장 얕습니다(코웨이 맥스는 대용량이라 가장 큽니다). 다만 <b>설치 여유 공간은 배관·전원 위치까지 봐야</b> 하니 실측 사진을 상담 때 보여 주시면 정확합니다.'},
   {re:/소음|시끄|진동/, fn:()=> '소음 수치는 제조사 표기 기준으로 확인해 안내해 드릴게요. 여기서 임의로 숫자를 적지 않았습니다. 설치 위치(거실/주방)와 함께 상담에 남겨 주시면 그 기준으로 비교해 드립니다.'},
   {re:/a\/s|as|수리|고장|서비스센터/i, fn:()=> '고장·수리는 각 브랜드 공식 서비스센터를 통해 진행되고, 렌탈 계약에 포함되는 게 일반적입니다. 출동 조건·유상 범위는 계약서 기준으로 확인해 드려요.'},
-  {re:/타사|보상|기존\s*제품/, fn:()=> '<b>타사 보상</b>은 SK매직·쿠쿠는 가능하고, <b>LG전자(WD722R)는 불가</b>입니다. 지금 다른 브랜드를 쓰신다면 보상 조건(위약금 대납·현금 지원)이 붙는 경우가 있어 상담 때 확인이 필요합니다.'},
-  {re:/프로모|이벤트|반값|행사/, fn:()=> '12월 프로모션은 — 쿠쿠 3년 6개월·5년 9개월·6년 12개월·7년 15개월 반값, SK매직 5년 6개월·6·7년 12개월 반값, LG전자 전 약정 6개월 반값(2~7회차)입니다. 반값이 끝나면 정상가로 올라가니 <b>총액</b>으로 비교하셔야 해요.'},
+  {re:/타사|보상|기존\s*제품/, fn:()=> '<b>타사 보상</b>은 코웨이·SK매직·쿠쿠는 가능하고, <b>LG전자(WD722R)는 불가</b>입니다. 코웨이 얼음정수기는 약정가의 10%, 코웨이 아이콘3·아이콘 정수기 2는 10%에 1년간 2만 원이 더 붙습니다. 지금 다른 브랜드를 쓰신다면 보상 조건(위약금 대납·현금 지원)이 붙는 경우가 있어 상담 때 확인이 필요합니다.'},
+  {re:/프로모|이벤트|반값|행사/, fn:()=> '12월 프로모션은 — 코웨이 얼음정수기 5년 6개월·6년 9개월·7년 12개월 반값, 코웨이 아이콘3·아이콘 정수기 2는 5년 첫 6개월·6·7년 첫 12개월 1만 원 납부, 쿠쿠 3년 6개월·5년 9개월·6년 12개월·7년 15개월 반값, SK매직 5년 6개월·6·7년 12개월 반값, LG전자 전 약정 6개월 반값(2~7회차)입니다. 반값이 끝나면 정상가로 올라가니 <b>총액</b>으로 비교하셔야 해요.'},
   {re:/비교|표|한눈/, fn:()=> { compareTable(); return null; }},
   {re:/추천|뭐가|어떤\s*게|고민|골라/, fn:()=> { if(state.recommended) return '지금 조건에서는 <b>' + state.recommended.m.name + '</b>이 1순위였어요. 조건을 바꾸고 싶으시면 말씀해 주세요 — 예: "방문관리로 바꿔서 6년으로" 처럼요.'; askManage(); return null; }},
   {re:/전화\s*번호|번호\s*(좀\s*)?알려|전화\s*(걸|주|해|상담|로)|문자|010|연락처\s*(좀\s*)?알려/, fn:()=> '대표 상담 번호는 <a class="tel" href="tel:01082828502">010-8282-8502</a>입니다. 전화·문자 모두 받고 있어요. 급하시면 번호를 눌러 바로 걸어 주세요.'},
   {re:/상담|신청|해피콜|연락|견적|사람/, fn:()=> { openModal(); return null; }},
   {re:/개인정보|정보\s*보호|동의/, fn:()=> '신청서에 남기시는 정보는 <b>상담 연락 목적</b>으로만 쓰고, 상담 종료 후 6개월 뒤 파기합니다. 필수 동의(수집·이용)만 하시면 접수되고, 제3자 제공·광고성 정보는 선택입니다. 채팅창에는 연락처를 적지 마세요.'},
-  {re:/사무실|매장|업소|가게|회사/, fn:()=> '여러 분이 쓰시는 곳이면 <b>대용량(16L급) 모델</b>이 맞을 수 있어요. 여기 3종은 가정용 기준이라, 업소용은 상담에서 따로 비교해 드리는 게 정확합니다.'},
-  {re:/안녕|하이|반가|hello/i, fn:()=> '안녕하세요! 얼음정수기 3종 비교 중이에요. 궁금한 점을 편하게 적어 주세요.'},
+  {re:/사무실|매장|업소|가게|회사/, fn:()=> '여러 분이 쓰시는 곳이면 <b>대용량(16L급) 모델</b>이 맞을 수 있어요. 여기 4종은 가정용 기준이라, 업소용은 상담에서 따로 비교해 드리는 게 정확합니다.'},
+  {re:/안녕|하이|반가|hello/i, fn:()=> '안녕하세요! 얼음정수기 4종(코웨이 1순위) 비교 중이에요. 궁금한 점을 편하게 적어 주세요.'},
   {re:/고마|감사|좋아|오케이|알겠/, fn:()=> '감사합니다 😊 필요하실 때 언제든 불러 주세요. 신청까지 하시려면 <b>무료 해피콜 신청</b> 버튼을 눌러 주세요.'}
 ];
 
@@ -1613,7 +1719,7 @@ async function switchToNonIce(kind){
   state.nonIce = true;
   if(kind){ state.water = WATER[kind]; state.waterKind = kind; }
   await typing(520);
-  bot('그럼 얼음정수기 3종은 빼고 볼게요. ' + (WATER_SHORT[state.waterKind] || '정수기') + '는 <b>코웨이 라인업이 가장 넓어서</b> 코웨이를 1순위로 안내해 드립니다. 모델별 월 요금은 확인된 값만 말씀드리려고 여기 적지 않고 상담에서 정확히 안내해 드려요.');
+  bot('그럼 얼음정수기는 빼고 볼게요. ' + (WATER_SHORT[state.waterKind] || '정수기') + '는 <b>코웨이 라인업이 가장 넓어서</b> 코웨이를 1순위로 안내해 드립니다. 코웨이 아이콘3·아이콘 정수기 2의 12월 월 요금으로 바로 계산해 드릴게요.');
   if(state.people && state.budget){ await finishNonIce(); }
   else { startFlow(); }
 }
@@ -1779,7 +1885,7 @@ function defaultChips(){
   }
   return [
     ['제휴카드 할인 자세히', ()=>{ me('제휴카드 할인 자세히'); cardDetail(); }],
-    ['3종 비교표 보기', ()=>{ me('3종 비교표 보기'); compareTable(); }],
+    ['얼음정수기 4종 비교표', ()=>{ me('4종 비교표 보기'); compareTable(); }],
     ['제품 사진 크게 보기', ()=>{ me('제품 사진 보기'); openPhoto(state.recommended ? state.recommended.m.id : 'cuckoo'); }],
     ['설치비·위약금', ()=>{ me('설치비·위약금 확인'); contractFacts(); }],
     ['무료 해피콜 신청', ()=>{ me('무료 해피콜 신청'); openModal(); }, true]
@@ -1844,8 +1950,8 @@ audio.addEventListener('timeupdate', ()=>{
   barFill.style.width = p+'%'; bar.setAttribute('aria-valuenow', Math.round(p));
   tCur.textContent = fmt(audio.currentTime);
 });
-audio.addEventListener('play', ()=>{ playIcon.innerHTML = ICON_PAUSE; playBtn.setAttribute('aria-label','음성 안내 일시정지'); document.getElementById('vSub').textContent='재생 중 — 12월 3종 비교 요약'; });
-audio.addEventListener('pause', ()=>{ playIcon.innerHTML = ICON_PLAY; playBtn.setAttribute('aria-label','음성 안내 재생'); document.getElementById('vSub').textContent='얼음정수기 3종 월 요금·총액·카드 할인'; });
+audio.addEventListener('play', ()=>{ playIcon.innerHTML = ICON_PAUSE; playBtn.setAttribute('aria-label','음성 안내 일시정지'); document.getElementById('vSub').textContent='재생 중 — 12월 4품목 요금 요약'; });
+audio.addEventListener('pause', ()=>{ playIcon.innerHTML = ICON_PLAY; playBtn.setAttribute('aria-label','음성 안내 재생'); document.getElementById('vSub').textContent='코웨이 1순위 · 얼음정수기 4종 요금 비교'; });
 audio.addEventListener('ended', ()=>{ if(state.recommended===null){} });
 playBtn.onclick = ()=>{ if(audio.paused) audio.play().catch(()=>{}); else audio.pause(); };
 bar.onclick = e=>{ const r = bar.getBoundingClientRect(); if(audio.duration) audio.currentTime = ((e.clientX-r.left)/r.width)*audio.duration; };
