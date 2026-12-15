@@ -49,6 +49,25 @@
   .live i{width:6px;height:6px;border-radius:50%;background:var(--brand);animation:pulse 1.8s infinite}
   @keyframes pulse{ 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.8)} }
 
+  /* ── 대표 상담 전화 ── */
+  .callbar{margin:10px 14px 0; flex:none}
+  .callrow{
+    display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink);
+    padding:10px 13px; border-radius:14px; border:1px solid #cbe7e7;
+    background:linear-gradient(135deg,#f4fbfb 0%,#e9f6f6 100%);
+    box-shadow:0 3px 12px rgba(13,138,140,.07);
+  }
+  .callrow:active{transform:scale(.995)}
+  .callrow .ic{width:36px;height:36px;flex:none;border-radius:11px;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:0 3px 9px rgba(13,138,140,.28)}
+  .callrow .ic svg{width:18px;height:18px}
+  .callrow .num{flex:1;min-width:0}
+  .callrow .num b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .callrow .num small{display:block;font-size:11.5px;color:var(--sub);margin-top:1px}
+  .callrow .go{flex:none;font-size:11px;font-weight:800;color:#fff;background:var(--brand);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .bubble a.tel{color:var(--brand-d);font-weight:800;text-decoration:none;border-bottom:1px solid rgba(10,108,110,.4)}
+  .foot a.tel{color:#5a6b7a;font-weight:700;text-decoration:none}
+  .sheet .hint a.tel,.done a.tel{color:var(--brand-d);font-weight:800;text-decoration:none}
+
   /* ── 음성안내 카드 ── */
   .voice{
     margin:12px 14px 8px; padding:13px 14px; border-radius:16px;
@@ -251,6 +270,20 @@
     <div class="live"><i></i>AI 상담중</div>
   </header>
 
+  <!-- 대표 상담 전화 (누르면 바로 연결) -->
+  <section class="callbar" aria-label="대표 상담 전화">
+    <a class="callrow" href="tel:01082828502" aria-label="대표 상담 전화 010-8282-8502로 전화 걸기">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.2l1.5 4-2 1.3a11 11 0 0 0 6.9 6.9l1.3-2 4 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1A16.5 16.5 0 0 1 4.5 5.8 2.1 2.1 0 0 1 6.6 3.5Z"/></svg>
+      </span>
+      <span class="num">
+        <b>010-8282-8502</b>
+        <small>전화·문자 상담 · 빨리빨리(8282) 바로 연결</small>
+      </span>
+      <span class="go">전화하기</span>
+    </a>
+  </section>
+
   <!-- 음성안내 -->
   <section class="voice" aria-label="AI 음성 안내">
     <div class="vh">
@@ -283,6 +316,7 @@
     </form>
     <div class="foot">
       <b>주식회사 클로비카</b> · 172-88-01296 · 인천 서해구 청라동<br>
+      대표 상담 <a class="tel" href="tel:01082828502">010-8282-8502</a> (전화·문자)<br>
       2026년 12월 기준 금액(VAT 포함) · 프로모션에 따라 달라질 수 있습니다
     </div>
   </div>
@@ -305,7 +339,7 @@
     <button class="close" id="closeBtn" aria-label="닫기">✕</button>
     <div id="formArea">
       <h2 id="mTitle">무료 해피콜 신청</h2>
-      <p class="hint">상담은 무료입니다. 남겨 주신 번호로 상담 가능한 시간에 연락드려요.</p>
+      <p class="hint">상담은 무료입니다. 남겨 주신 번호로 상담 가능한 시간에 연락드려요.<br>전화·문자가 편하시면 <a class="tel" href="tel:01082828502">010-8282-8502</a>로 바로 연락 주셔도 됩니다.</p>
 
       <div class="field">
         <label for="fName">성함<em>*</em></label>
@@ -369,6 +403,7 @@
       <h2>신청이 접수되었습니다</h2>
       <p>상담 가능한 시간에 연락드릴게요.<br>아래 조건으로 접수되었습니다.</p>
       <div class="sum" id="doneSum"></div>
+      <p style="margin:0 0 12px">급하시면 <a class="tel" href="tel:01082828502">010-8282-8502</a>로 전화·문자 주세요.</p>
       <button class="submit" id="doneClose" type="button">확인</button>
       <p class="hint" style="margin-top:10px;font-size:11px">잠시 뒤에도 연락이 없으면 <a id="prefillLink" href="#" target="_blank" rel="noopener">여기서 신청서를 직접 열어</a> 제출해 주세요.</p>
     </div>
@@ -1519,6 +1554,7 @@ const RULES = [
   {re:/프로모|이벤트|반값|행사/, fn:()=> '12월 프로모션은 — 쿠쿠 3년 6개월·5년 9개월·6년 12개월·7년 15개월 반값, SK매직 5년 6개월·6·7년 12개월 반값, LG전자 전 약정 6개월 반값(2~7회차)입니다. 반값이 끝나면 정상가로 올라가니 <b>총액</b>으로 비교하셔야 해요.'},
   {re:/비교|표|한눈/, fn:()=> { compareTable(); return null; }},
   {re:/추천|뭐가|어떤\s*게|고민|골라/, fn:()=> { if(state.recommended) return '지금 조건에서는 <b>' + state.recommended.m.name + '</b>이 1순위였어요. 조건을 바꾸고 싶으시면 말씀해 주세요 — 예: "방문관리로 바꿔서 6년으로" 처럼요.'; askManage(); return null; }},
+  {re:/전화\s*번호|번호\s*(좀\s*)?알려|전화\s*(걸|주|해|상담|로)|문자|010|연락처\s*(좀\s*)?알려/, fn:()=> '대표 상담 번호는 <a class="tel" href="tel:01082828502">010-8282-8502</a>입니다. 전화·문자 모두 받고 있어요. 급하시면 번호를 눌러 바로 걸어 주세요.'},
   {re:/상담|신청|해피콜|연락|견적|사람/, fn:()=> { openModal(); return null; }},
   {re:/개인정보|정보\s*보호|동의/, fn:()=> '신청서에 남기시는 정보는 <b>상담 연락 목적</b>으로만 쓰고, 상담 종료 후 6개월 뒤 파기합니다. 필수 동의(수집·이용)만 하시면 접수되고, 제3자 제공·광고성 정보는 선택입니다. 채팅창에는 연락처를 적지 마세요.'},
   {re:/사무실|매장|업소|가게|회사/, fn:()=> '여러 분이 쓰시는 곳이면 <b>대용량(16L급) 모델</b>이 맞을 수 있어요. 여기 3종은 가정용 기준이라, 업소용은 상담에서 따로 비교해 드리는 게 정확합니다.'},
@@ -1669,6 +1705,7 @@ const M3_RULES = [
   {re:/소음|시끄|진동/, fn:()=> '소음 수치는 제조사 표기 기준으로 확인해 안내해 드릴게요. 여기서 임의로 숫자를 적지 않았습니다.'},
   {re:/a\/s|as|수리|고장|서비스센터/i, fn:()=> '고장·수리는 각 브랜드 공식 서비스센터를 통해 진행되고, 렌탈 계약에 보통 포함됩니다. 출동 조건·유상 범위는 계약서 기준으로 확인해 드려요.'},
   {re:/추천|뭐가|어떤\s*게|고민|골라/, fn:()=>{ if(state.recommended) return '지금 조건에서는 <b>' + state.recommended.m.brand + ' ' + state.recommended.m.name + '</b>이 1순위였어요. 조건을 바꾸시려면 말씀해 주세요 — 예: "방문관리로 바꿔서 5년으로"처럼요.'; askManage(); return null; }},
+  {re:/전화\s*번호|번호\s*(좀\s*)?알려|전화\s*(걸|주|해|상담|로)|문자|010|연락처\s*(좀\s*)?알려/, fn:()=> '대표 상담 번호는 <a class="tel" href="tel:01082828502">010-8282-8502</a>입니다. 전화·문자 모두 받고 있어요. 급하시면 번호를 눌러 바로 걸어 주세요.'},
   {re:/상담|신청|해피콜|연락|견적|사람/, fn:()=>{ openModal(); return null; }},
   {re:/개인정보|정보\s*보호|동의/, fn:()=> '신청서에 남기시는 정보는 <b>상담 연락 목적</b>으로만 쓰고, 상담 종료 후 6개월 뒤 파기합니다. 필수 동의(수집·이용)만 하시면 접수되고, 제3자 제공·광고성 정보는 선택입니다. 채팅창에는 연락처를 적지 마세요.'},
   {re:/안녕|하이|반가|hello/i, fn:()=> '안녕하세요! ' + (state.productName || '생활가전') + ' 3종을 비교 중이에요. 궁금한 점을 편하게 적어 주세요.'},
