@@ -34,6 +34,9 @@
 
 ```
 index.html          앱 전체 (HTML+CSS+JS 단일 파일, 외부 라이브러리 0)
+robots.txt          검색엔진·AI 크롤러용 robots (text/plain, sitemap 지정)
+sitemap.xml         사이트맵 (application/xml)
+llms.txt            AI 검색(ChatGPT·Perplexity 등)용 서비스·품목·요금 안내 (text/plain; charset=utf-8)
 voice-guide.mp3     AI 음성 안내 (44.6초, 2026-12-15 코웨이 1순위 4종 기준으로 재생성)
 assets/products/    제품 디자인 사진 (제조사 공식 이미지, 760×760 정사각)
   cuckoo-cp-ahs101h.jpg   쿠쿠 제로100 슬림 플러스
@@ -102,6 +105,8 @@ worker.js           (선택) LLM 자유 대화 — Cloudflare Workers용
   3. `POST /accounts/{acc}/pages/projects/klovica-rental/deployments` — `manifest`(`{"/index.html": "<key>", ...}`)만 multipart로 전송
   - ⚠️ manifest만 보내고 파일 내용을 먼저 등록하지 않으면 "success"를 반환하면서 모든 경로가 404/500이 됩니다(이번에 실제로 겪음).
   - 이 3단계를 실행하는 헬퍼 스크립트는 작업 환경의 `scripts/deploy_pages.py`에 있습니다(토큰은 `CLOUDFLARE_API_TOKEN` 환경변수, 저장소에는 포함하지 않음).
+  - **SEO·GEO 정적 파일**: `robots.txt`·`sitemap.xml`·`llms.txt`는 프로젝트 루트에 두고 `deploy_pages.py`의 `FILES`와 `CONTENT_TYPES`에 등록해 업로드합니다. SPA 폴백(`index.html`)이 아니라 각각 `text/plain; charset=utf-8`·`application/xml`·`text/plain; charset=utf-8`로 서빙됩니다.
+  - `index.html`의 `<head>`에는 `<link rel="canonical" href="https://klovica-rental.pages.dev/" />`, OG/Twitter 태그(절대 URL), `LocalBusiness`+`Service` JSON-LD가 있고, 상단 제목은 단일 `<h1>클로비카 가전렌탈 상담</h1>`입니다.
 
 ### 3-2. GitHub Pages
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://klovica-rental.pages.dev/sitemap.xml
