@@ -1,4 +1,4 @@
-# 클로비카 가전렌탈 상담 — 실시간 AI 상담 웹앱
+# 가전핏 가전렌탈 상담 — 실시간 AI 상담 웹앱
 
 인천 서해구·청라 지역 가전렌탈 상담용 **정적 웹앱**입니다.
 서버 없이 GitHub Pages 같은 정적 호스팅에 올리면 바로 동작하고, 상담 신청은 구글 폼으로 저장됩니다.
@@ -18,7 +18,7 @@
 
 | 기능 | 설명 |
 |---|---|
-| AI 음성 안내 | 44초 한국어 여성 음성(`voice-guide.mp3`)으로 12월 코웨이 1순위 + 얼음정수기 4종·공기청정기·비데·안마의자 요금 핵심을 페이지 상단에서 바로 재생 |
+| AI 음성 안내 | 45초 한국어 여성 음성(`voice-guide.mp3`)으로 12월 코웨이 1순위 + 얼음정수기 4종·공기청정기·비데·안마의자 요금 핵심을 페이지 상단에서 바로 재생 |
 | 전화 상담 | 상단 전화 바·신청서·푸터에서 `tel:01082828502`로 바로 걸기 (전화·문자 상담). 챗봇에 "전화번호"를 물으면 같은 번호를 안내 |
 | 렌탈 품목 | 첫 질문에서 **정수기 · 공기청정기 · 비데 · 매트리스·프레임 · 안마의자 · 기타 가전** 중 선택 — 정수기는 물 기능부터, 나머지는 브랜드 → 장소·인원 → 기존 렌탈 → 관리·약정 → 예산 순서로 상담 조건을 정리 |
 | 제품 디자인 사진 | 상단 12월 요약 카드·추천 카드·비교표에 각 모델의 **실제 제품 사진** 썸네일을 넣고, 사진을 누르면 라이트박스로 크게 보기(좌우 넘김·ESC 닫기) |
@@ -37,7 +37,7 @@ index.html          앱 전체 (HTML+CSS+JS 단일 파일, 외부 라이브러�
 robots.txt          검색엔진·AI 크롤러용 robots (text/plain, sitemap 지정)
 sitemap.xml         사이트맵 (application/xml)
 llms.txt            AI 검색(ChatGPT·Perplexity 등)용 서비스·품목·요금 안내 (text/plain; charset=utf-8)
-voice-guide.mp3     AI 음성 안내 (44.6초, 2026-12-15 코웨이 1순위 4종 기준으로 재생성)
+voice-guide.mp3     AI 음성 안내 (45.3초, 2026-12-18 가전핏 리브랜딩 반영·코웨이 1순위 4종 기준)
 assets/products/    제품 디자인 사진 (제조사 공식 이미지, 760×760 정사각)
   cuckoo-cp-ahs101h.jpg   쿠쿠 제로100 슬림 플러스
   sk-wpu-iac506s.png      SK매직 MEGA ICE
@@ -106,7 +106,7 @@ worker.js           (선택) LLM 자유 대화 — Cloudflare Workers용
   - ⚠️ manifest만 보내고 파일 내용을 먼저 등록하지 않으면 "success"를 반환하면서 모든 경로가 404/500이 됩니다(이번에 실제로 겪음).
   - 이 3단계를 실행하는 헬퍼 스크립트는 작업 환경의 `scripts/deploy_pages.py`에 있습니다(토큰은 `CLOUDFLARE_API_TOKEN` 환경변수, 저장소에는 포함하지 않음).
   - **SEO·GEO 정적 파일**: `robots.txt`·`sitemap.xml`·`llms.txt`는 프로젝트 루트에 두고 `deploy_pages.py`의 `FILES`와 `CONTENT_TYPES`에 등록해 업로드합니다. SPA 폴백(`index.html`)이 아니라 각각 `text/plain; charset=utf-8`·`application/xml`·`text/plain; charset=utf-8`로 서빙됩니다.
-  - `index.html`의 `<head>`에는 `<link rel="canonical" href="https://klovica-rental.pages.dev/" />`, OG/Twitter 태그(절대 URL), `LocalBusiness`+`Service` JSON-LD가 있고, 상단 제목은 단일 `<h1>클로비카 가전렌탈 상담</h1>`입니다.
+  - `index.html`의 `<head>`에는 `<link rel="canonical" href="https://klovica-rental.pages.dev/" />`, OG/Twitter 태그(절대 URL), `LocalBusiness`+`Service` JSON-LD가 있고, 상단 제목은 단일 `<h1>가전핏 | 가전렌탈 비교·맞춤 상담</h1>`입니다.
 
 ### 3-2. GitHub Pages
 
@@ -225,5 +225,5 @@ plans: {
 - 코웨이 **얼음**정수기는 방문관리 전용이라 셀프관리 조건에서는 비교에서 빠지고, 그 사실을 카드에 안내한다(`noteCowaySelf`).
 - 1순위가 최저 총액이 아닐 때(예: 쿠쿠 셀프가 더 쌀 때)는 차액을 숨기지 않고 카드에 함께 적는다.
 - 코웨이 제품 사진: `assets/products/coway-chpi7420n.jpg`(아이콘 얼음 맥스), `coway-chp7220n.jpg`(아이콘3), `coway-chp7211n.png`(아이콘 정수기 2, 기존 자산).
-- ✅ `voice-guide.mp3`는 2026-12-15 20:45에 코웨이 1순위·얼음정수기 4종·공기청정기·비데·안마의자 기준(44.6초)으로 다시 만들어 배포했다. 스크립트 원본은 `scripts/voice-guide-script.txt`, 재생성은 `speech --file scripts/voice-guide-script.txt --voice ko-kr-assistant-3 --out voice-guide.mp3` 후 `python3 scripts/deploy_pages.py`.
+- ✅ `voice-guide.mp3`는 2026-12-18 가전핏 리브랜딩 시점에 코웨이 1순위·얼음정수기 4종·공기청정기·비데·안마의자 기준(45.3초)으로 다시 만들었다. 스크립트 원본은 `scripts/voice-guide-script.txt`, 재생성은 `speech --file scripts/voice-guide-script.txt --voice ko-kr-assistant-3 --out voice-guide.mp3` 후 `python3 scripts/deploy_pages.py`.
 - 회귀 테스트: `scripts/test_coway.py`(로컬 Playwright 필요), 배포 확인은 `https://klovica-rental.pages.dev`.
